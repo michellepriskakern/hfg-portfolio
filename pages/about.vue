@@ -180,10 +180,7 @@ const activeImg = ref<string | null>(null);
   max-width: min(72rem, 100%);
 }
 .hl {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  /* gleiche Schrift wie der Satz, nur blau und unterstrichen */
   color: var(--color-accent);
   cursor: default;
   background-image: linear-gradient(var(--color-accent), var(--color-accent));
