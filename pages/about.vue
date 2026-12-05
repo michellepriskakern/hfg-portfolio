@@ -35,17 +35,12 @@ const activeImg = ref<string | null>(null);
 <template>
   <div class="about">
     <!-- ============ Hero: Foto unter „Transparentpapier“ ============ -->
-    <section class="wrap a-hero">
-      <div class="a-photo img-frame">
+    <section class="a-hero">
+      <div class="a-photo">
         <img v-parallax="0.08" src="/img/about/skydiving.webp" width="2000" height="1016" :alt="lang === 'de' ? 'Michelle Kern beim Fallschirmsprung' : 'Michelle Kern skydiving'" fetchpriority="high" />
       </div>
-      <div class="a-paper">
-        <p class="label bracket">{{ t(about.title) }}</p>
-        <h1 class="h-xl a-title">
-          Michelle<br />Kern
-        </h1>
-        <p class="label">{{ t(site.role) }} · {{ site.location }}</p>
-      </div>
+      <h1 class="sr-only">Michelle Kern – {{ t(about.title) }}</h1>
+      <TypedClaim class="a-claim" />
     </section>
 
     <!-- ============ Statement mit hervorgehobenen Wörtern ============ -->
@@ -130,12 +125,17 @@ const activeImg = ref<string | null>(null);
 </template>
 
 <style scoped>
+/* Foto füllt den ersten Bildschirm, ohne Rand links, rechts und unten */
 .a-hero {
   position: relative;
-  padding-top: calc(var(--nav-h) + 1rem);
+  padding-top: var(--nav-h);
+  height: 100svh;
 }
 .a-photo {
-  aspect-ratio: 4 / 5;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #c9ced8;
 }
 .a-photo img {
   width: 100%;
@@ -144,35 +144,28 @@ const activeImg = ref<string | null>(null);
   object-fit: cover;
   object-position: 50% 30%;
 }
-.a-paper {
+/* leichter Verlauf unten, damit der Satz auf dem Bild lesbar bleibt */
+.a-photo::after {
+  content: "";
   position: absolute;
-  left: calc(var(--gutter) + 0.75rem);
-  right: calc(var(--gutter) + 0.75rem);
-  bottom: 0.75rem;
-  padding: clamp(1rem, 2vw, 1.75rem);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-paper) 70%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--color-surface) 60%, transparent);
-  display: grid;
-  gap: 0.75rem;
+  inset: 45% 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(15 22 45 / 0.45));
+  pointer-events: none;
 }
-.a-paper .label {
-  color: var(--color-ink);
-}
-@media (min-width: 768px) {
-  .a-photo {
-    aspect-ratio: 16 / 9;
-    max-height: calc(100svh - var(--nav-h) - 2rem);
-    width: 100%;
-  }
-  .a-paper {
-    right: auto;
-    width: min(46%, 34rem);
-    left: calc(var(--gutter) + 1.25rem);
-    bottom: 1.25rem;
-  }
+/* „Always searching for […]“ groß, unten mittig unter Michelle */
+.a-claim {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 7vh, 5rem);
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gutter));
+  color: #fff;
+  font-size: clamp(1.25rem, 5vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 24px rgb(15 22 45 / 0.25);
+  --claim-accent: color-mix(in srgb, var(--color-accent) 45%, #fff);
 }
 
 .a-statement {

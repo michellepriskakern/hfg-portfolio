@@ -13,35 +13,6 @@ useSeoMeta({
   ogTitle: "Michelle Kern – Interaction Design Portfolio",
 });
 
-/* --- Claim im Hero: Wörter werden Buchstabe für Buchstabe getippt und wieder gelöscht --- */
-const words = site.home.claimWords;
-const typed = ref(words[0]);
-const typing = ref(false);
-let alive = false;
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function typeLoop() {
-  let i = 0;
-  while (alive) {
-    await sleep(2400); // Wort stehen lassen
-    if (!alive) return;
-    typing.value = true;
-    while (alive && typed.value.length) {
-      typed.value = typed.value.slice(0, -1);
-      await sleep(35);
-    }
-    i = (i + 1) % words.length;
-    await sleep(280);
-    for (const ch of words[i]) {
-      if (!alive) return;
-      typed.value += ch;
-      await sleep(60 + Math.random() * 60);
-    }
-    typing.value = false;
-  }
-}
-
 /* --- Index-Anzeige: welches Projekt ist gerade im Blick? --- */
 const activeIndex = ref(0);
 const showIndex = ref(false);
@@ -76,11 +47,6 @@ onMounted(() => {
   window.addEventListener("scroll", onFade, { passive: true });
   window.addEventListener("resize", onFade, { passive: true });
   onFade();
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduced) {
-    alive = true;
-    typeLoop();
-  }
 
   io = new IntersectionObserver(
     (entries) => {
@@ -104,7 +70,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener("scroll", onFade);
   window.removeEventListener("resize", onFade);
-  alive = false;
   io?.disconnect();
   sectionIo?.disconnect();
 });
@@ -137,15 +102,6 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
       </h1>
       <div class="hero-side">
         <p class="hero-role">{{ t(site.home.role) }}</p>
-        <p class="hero-claim">
-          {{ t(site.home.claimLead) }}
-          <span class="hero-word serif-i">
-            <span class="sr-only">{{ words.join(", ") }}</span>
-            <span class="hero-bracket" aria-hidden="true">[</span>
-            <span class="hero-word-inner" aria-hidden="true">{{ typed || "\u200B" }}<span class="hero-caret" :class="{ 'is-typing': typing }" /></span>
-            <span class="hero-bracket" aria-hidden="true">]</span>
-          </span>
-        </p>
       </div>
     </section>
     <!-- freie Fläche über dem Intro, danach kommen die Projekte -->
@@ -267,52 +223,6 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-.hero-claim {
-  color: var(--color-muted);
-  font-size: clamp(0.9rem, 1vw, 1rem);
-  line-height: 1.4;
-}
-.hero-word {
-  display: block;
-  color: var(--color-accent);
-  font-size: 1.1em;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.intro.is-back .hero-word {
-  color: inherit;
-}
-.hero-bracket {
-  font-family: var(--font-sans);
-  font-style: normal;
-  color: var(--color-ink);
-}
-.hero-word-inner {
-  margin: 0 0.12em;
-}
-/* blinkender Cursor hinter dem getippten Wort */
-.hero-caret {
-  display: inline-block;
-  width: 1.5px;
-  height: 0.85em;
-  margin-left: 0.08em;
-  background: currentColor;
-  vertical-align: -0.08em;
-  animation: caret 1.05s steps(1) infinite;
-}
-.hero-caret.is-typing {
-  animation: none;
-}
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-caret {
-    display: none;
-  }
-}
 @media (min-width: 768px) {
   /* Name links unten, Beschreibung startet in der Mitte – unten bündig */
   .intro {
@@ -351,13 +261,6 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
     font-size: 1.6vw;
     line-height: 1.3;
     max-width: none;
-  }
-  /* „Always searching for […]“ sitzt darüber, damit der Text unten bündig bleibt */
-  .hero-claim {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    margin-bottom: 1.2rem;
   }
 }
 
