@@ -240,12 +240,17 @@ onBeforeUnmount(() => {
 }
 
 /* ---------- Kopf ---------- */
+/* Kopf füllt den ersten Bildschirm, Text sitzt unten – das Video kommt erst beim Scrollen */
 .p-head {
-  padding-top: calc(var(--nav-h) + 1rem);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-h) + 2rem);
+  padding-bottom: clamp(1.5rem, 3.2vw, 3rem);
 }
 /* großer freier Raum über dem Titel */
 .p-head-inner {
-  padding-top: clamp(3.5rem, 9vw, 9rem);
 }
 /* gleiche Größe wie „michelle priska kern“ auf der Startseite */
 .p-title {
@@ -302,7 +307,7 @@ onBeforeUnmount(() => {
 }
 
 .p-hero {
-  margin-top: clamp(2rem, 3.5vw, 3.125rem);
+  margin-top: 0;
 }
 .p-hero-frame {
   aspect-ratio: 16 / 9;
