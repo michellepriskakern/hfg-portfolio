@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
       <NuxtLink to="/#work" class="label p-back"><span aria-hidden="true">←</span> {{ t(site.ui.back) }}</NuxtLink>
 
       <div class="p-head-inner">
-      <h1 class="p-title">{{ project.title }}</h1>
+      <h1 class="p-title" :style="project.color ? { color: project.color } : undefined">{{ project.title }}</h1>
       <p class="p-sub">{{ t(project.subtitle) }}</p>
 
       <dl class="p-meta">
@@ -206,7 +206,7 @@ onBeforeUnmount(() => {
           <header class="chapter-head">
             <span class="chapter-nr serif" aria-hidden="true">+</span>
             <div>
-              <p class="label bracket">Learnings</p>
+              <p class="label bracket">{{ t(site.ui.learningsLabel) }}</p>
               <h2 class="h-lg chapter-title">{{ t(site.ui.learnings) }}</h2>
             </div>
           </header>
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
 }
 /* großer freier Raum über dem Titel */
 .p-head-inner {
-  padding-top: clamp(5rem, 16vw, 16rem);
+  padding-top: clamp(3.5rem, 9vw, 9rem);
 }
 .p-title {
   font-size: clamp(2.6rem, 4.2vw, 4.25rem);
@@ -288,10 +288,6 @@ onBeforeUnmount(() => {
   grid-column: 1 / -1;
 }
 @media (min-width: 900px) {
-  /* Titel und Infos rücken eine Spalte nach rechts ein */
-  .p-head-inner {
-    margin-left: 14%;
-  }
   .p-meta {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 2.5vw, 2.5rem);

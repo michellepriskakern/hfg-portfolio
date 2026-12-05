@@ -13,6 +13,7 @@ const project: Project = {
   duration: { de: "März – Juli 2026", en: "March – July 2026" },
   youtubeId: "rgoUpLyHYfg",
   heroVideo: true,
+  color: "#025165",
   context: {
     de: "Lean Design Project · 6. Semester · HfG Schwäbisch Gmünd, interdisziplinär mit der Hochschule Aalen",
     en: "Lean Design Project · 6th semester · HfG Schwäbisch Gmünd, interdisciplinary with Aalen University",
@@ -23,10 +24,10 @@ const project: Project = {
   ],
   tools: ["Figma", "Miro", "GenAI-Tools", "Paper Prototyping"],
   focus: [
-    { de: "User Research", en: "User research" },
+    { de: "Nutzerforschung", en: "User research" },
     { de: "Konzept", en: "Concept" },
-    { de: "Interface Design", en: "Interface design" },
-    { de: "Usability Testing", en: "Usability testing" },
+    { de: "Interface-Gestaltung", en: "Interface design" },
+    { de: "Nutzertests", en: "Usability testing" },
   ],
   disciplines: { de: "Interface · Hardware · UX", en: "Interface · Hardware · UX" },
   cover: {

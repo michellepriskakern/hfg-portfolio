@@ -148,7 +148,7 @@ export const site = {
     duration: { de: "Zeitraum", en: "Duration" } as L,
     context: { de: "Kontext", en: "Context" } as L,
     team: { de: "Team", en: "Team" } as L,
-    tools: { de: "Tools", en: "Tools" } as L,
+    tools: { de: "Werkzeuge", en: "Tools" } as L,
     focus: { de: "Schwerpunkte", en: "Focus" } as L,
     summary: { de: "Kurzfassung", en: "In short" } as L,
     challenge: { de: "Leitfrage", en: "Key question" } as L,
@@ -156,6 +156,7 @@ export const site = {
     methods: { de: "Methoden", en: "Methods" } as L,
     insights: { de: "Erkenntnisse", en: "Insights" } as L,
     learnings: { de: "Was ich mitnehme", en: "What I take away" } as L,
+    learningsLabel: { de: "Rückblick", en: "Learnings" } as L,
     video: { de: "Video", en: "Video" } as L,
     videoLoad: { de: "Video laden", en: "Load video" } as L,
     videoNote: {

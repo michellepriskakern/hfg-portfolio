@@ -51,6 +51,8 @@ export interface Project {
   youtubeId?: string;
   /** Video statt Bild als Header oben auf der Projektseite */
   heroVideo?: boolean;
+  /** Projektfarbe für den Titel, z. B. "#025165" */
+  color?: string;
   learnings?: L[];
   seoDescription: L;
 }
