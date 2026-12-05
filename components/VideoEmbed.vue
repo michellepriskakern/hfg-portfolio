@@ -2,7 +2,8 @@
 import { site } from "~/content/site";
 
 /** YouTube-Video, das erst nach einem Klick geladen wird (Datenschutz). */
-const props = defineProps<{ id: string; title: string; poster: string; vivid?: boolean }>();
+const props = defineProps<{ id: string; title: string; poster: string; vivid?: boolean; capTitle?: string; capSub?: string }>();
+const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
 const { t } = useLang();
 const loaded = ref(false);
 </script>
@@ -28,7 +29,10 @@ const loaded = ref(false);
       <HoverArrow />
       <!-- als Header: nur beim Hover eine Ebene wie bei den Projektkacheln -->
       <span v-if="vivid" class="video-cap" aria-hidden="true">
-        <span class="video-cap-title">{{ t(site.ui.videoPlay) }}</span>
+        <span class="video-cap-title">
+          <span v-for="(c, k) in chars(capTitle ?? t(site.ui.videoPlay))" :key="k" class="ch" :style="{ '--k': k }">{{ c }}</span>
+        </span>
+        <span v-if="capSub" class="video-cap-sub">{{ capSub }}</span>
       </span>
       <span v-else class="video-ui">
         <span class="video-play">▶&nbsp; {{ t(site.ui.videoLoad) }}</span>
@@ -80,6 +84,9 @@ const loaded = ref(false);
   inset: 0;
   display: grid;
   place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
   padding: 1.5rem;
   color: #fff;
   background: rgba(14, 14, 14, 0.34);
@@ -87,20 +94,40 @@ const loaded = ref(false);
   transition: opacity 0.5s var(--ease-fluid);
 }
 .video-cap-title {
-  font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+  font-size: clamp(2.4rem, 4.8vw, 4.8rem);
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: -0.03em;
   line-height: 1;
+}
+/* Buchstaben erscheinen nacheinander – wie bei den Projektkacheln */
+.video-cap .ch {
+  display: inline-block;
+  opacity: 0;
   transform: translateY(0.35em);
-  transition: transform 0.6s var(--ease-fluid);
+  transition:
+    opacity 0.45s var(--ease-fluid),
+    transform 0.6s var(--ease-fluid);
+  transition-delay: calc(var(--k) * 28ms);
+}
+.video-cap-sub {
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  line-height: 1.35;
+  max-width: 26rem;
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition:
+    opacity 0.5s var(--ease-fluid) 0.18s,
+    transform 0.6s var(--ease-fluid) 0.18s;
 }
 .video-poster.is-vivid:hover .video-cap,
 .video-poster.is-vivid:focus-visible .video-cap {
   opacity: 1;
 }
-.video-poster.is-vivid:hover .video-cap-title,
-.video-poster.is-vivid:focus-visible .video-cap-title {
+.video-poster.is-vivid:hover .ch,
+.video-poster.is-vivid:focus-visible .ch,
+.video-poster.is-vivid:hover .video-cap-sub,
+.video-poster.is-vivid:focus-visible .video-cap-sub {
+  opacity: 1;
   transform: none;
 }
 .video-poster:hover img {

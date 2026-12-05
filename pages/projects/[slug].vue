@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
 
     <!-- Header: Video (Klick zum Laden) oder Bild -->
     <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
-      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.videoPoster ?? project.hero.src" vivid />
+      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.videoPoster ?? project.hero.src" vivid :cap-title="project.title" :cap-sub="t(project.subtitle)" />
       <figcaption class="p-context">
         <span class="label bracket">{{ t(site.ui.context) }}</span>
         <span>{{ t(project.context) }}</span>
