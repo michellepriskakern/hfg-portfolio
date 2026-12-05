@@ -57,7 +57,6 @@ onBeforeUnmount(() => {
 
     <!-- ============ Kopf ============ -->
     <header class="wrap p-head">
-      <NuxtLink to="/#work" class="label p-back"><span aria-hidden="true">←</span> {{ t(site.ui.back) }}</NuxtLink>
 
       <div class="p-head-inner">
       <h1 class="p-title" :style="project.color ? { color: project.color } : undefined">{{ project.title }}</h1>
@@ -95,7 +94,7 @@ onBeforeUnmount(() => {
 
     <!-- Header: Video (Klick zum Laden) oder Bild -->
     <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
-      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.hero.src" vivid />
+      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.videoPoster ?? project.hero.src" vivid />
     </figure>
     <figure v-else class="wrap p-hero">
       <div class="img-frame p-hero-frame">
@@ -243,15 +242,6 @@ onBeforeUnmount(() => {
 /* ---------- Kopf ---------- */
 .p-head {
   padding-top: calc(var(--nav-h) + 1rem);
-}
-.p-back {
-  display: inline-flex;
-  gap: 0.5rem;
-  padding: 0.4rem 0;
-  transition: color 0.3s var(--ease-fluid);
-}
-.p-back:hover {
-  color: var(--color-ink);
 }
 /* großer freier Raum über dem Titel */
 .p-head-inner {
