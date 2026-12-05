@@ -11,6 +11,8 @@ const project: Project = {
   },
   year: "2026",
   duration: { de: "März – Juli 2026", en: "March – July 2026" },
+  youtubeId: "rgoUpLyHYfg",
+  heroVideo: true,
   context: {
     de: "Lean Design Project · 6. Semester · HfG Schwäbisch Gmünd, interdisziplinär mit der Hochschule Aalen",
     en: "Lean Design Project · 6th semester · HfG Schwäbisch Gmünd, interdisciplinary with Aalen University",

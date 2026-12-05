@@ -49,6 +49,8 @@ export interface Project {
   challenge: L;
   chapters: Chapter[];
   youtubeId?: string;
+  /** Video statt Bild als Header oben auf der Projektseite */
+  heroVideo?: boolean;
   learnings?: L[];
   seoDescription: L;
 }

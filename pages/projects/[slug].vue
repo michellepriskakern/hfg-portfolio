@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { findProject, projects } from "~/content/projects";
+import { findProject } from "~/content/projects";
 import { site } from "~/content/site";
 
 const route = useRoute();
@@ -10,7 +10,6 @@ if (!project) {
   throw createError({ statusCode: 404, statusMessage: "Page not found", fatal: true });
 }
 
-const index = projects.findIndex((p) => p.slug === project.slug);
 const nr = (i: number) => String(i + 1).padStart(2, "0");
 
 useSeoMeta({
@@ -60,14 +59,11 @@ onBeforeUnmount(() => {
     <header class="wrap p-head">
       <NuxtLink to="/#work" class="label p-back"><span aria-hidden="true">←</span> {{ t(site.ui.back) }}</NuxtLink>
 
-      <div class="p-title-row">
-        <span class="label bracket">{{ nr(index) }} / {{ nr(projects.length - 1) }}</span>
-        <span class="label">{{ project.year }}</span>
-      </div>
-      <h1 class="display p-title">{{ project.title }}</h1>
-      <p class="serif-i p-sub">{{ t(project.subtitle) }}</p>
+      <div class="p-head-inner">
+      <h1 class="p-title">{{ project.title }}</h1>
+      <p class="p-sub">{{ t(project.subtitle) }}</p>
 
-      <dl class="p-meta rule">
+      <dl class="p-meta">
         <div>
           <dt class="label bracket">{{ t(site.ui.duration) }}</dt>
           <dd>{{ t(project.duration) }}</dd>
@@ -94,9 +90,14 @@ onBeforeUnmount(() => {
           <dd>{{ t(project.context) }}</dd>
         </div>
       </dl>
+      </div>
     </header>
 
-    <figure class="wrap p-hero">
+    <!-- Header: Video (Klick zum Laden) oder Bild -->
+    <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
+      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.hero.src" vivid />
+    </figure>
+    <figure v-else class="wrap p-hero">
       <div class="img-frame p-hero-frame">
         <img v-parallax="0.07" :src="project.hero.src" :width="project.hero.w" :height="project.hero.h" :alt="t(project.hero.alt)" fetchpriority="high" />
       </div>
@@ -190,7 +191,7 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <section v-if="project.youtubeId" id="video" class="chapter rule">
+        <section v-if="project.youtubeId && !project.heroVideo" id="video" class="chapter rule">
           <header class="chapter-head">
             <span class="chapter-nr serif" aria-hidden="true">▶</span>
             <div>
@@ -241,7 +242,7 @@ onBeforeUnmount(() => {
 
 /* ---------- Kopf ---------- */
 .p-head {
-  padding-top: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3.5rem));
+  padding-top: calc(var(--nav-h) + 1rem);
 }
 .p-back {
   display: inline-flex;
@@ -252,29 +253,33 @@ onBeforeUnmount(() => {
 .p-back:hover {
   color: var(--color-ink);
 }
-.p-title-row {
-  display: flex;
-  justify-content: space-between;
-  margin-top: clamp(2rem, 6vw, 5rem);
+/* großer freier Raum über dem Titel */
+.p-head-inner {
+  padding-top: clamp(5rem, 16vw, 16rem);
 }
 .p-title {
-  margin-top: 0.5rem;
-  font-size: clamp(3.4rem, 17vw, 16rem);
+  font-size: clamp(2.6rem, 4.2vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 .p-sub {
-  font-size: clamp(1.5rem, 3.6vw, 3.25rem);
-  line-height: 1.1;
-  margin-top: 0.5rem;
-  max-width: 22ch;
+  margin-top: 0.4rem;
+  font-size: clamp(1.25rem, 2.3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-muted);
+  max-width: 34ch;
 }
 .p-meta {
-  margin-top: clamp(2rem, 5vw, 4rem);
-  padding-top: 1rem;
+  margin-top: clamp(3rem, 7vw, 6.25rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1.5rem;
+  gap: 1.5rem 1.5rem;
   font-size: 0.95rem;
+  line-height: 1.4;
 }
 .p-meta dd {
   margin-top: 0.3rem;
@@ -283,13 +288,18 @@ onBeforeUnmount(() => {
   grid-column: 1 / -1;
 }
 @media (min-width: 900px) {
+  /* Titel und Infos rücken eine Spalte nach rechts ein */
+  .p-head-inner {
+    margin-left: 14%;
+  }
   .p-meta {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
   }
 }
 
 .p-hero {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.125rem);
 }
 .p-hero-frame {
   aspect-ratio: 16 / 9;

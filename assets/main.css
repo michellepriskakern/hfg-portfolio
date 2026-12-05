@@ -104,8 +104,8 @@ img {
 }
 
 .serif-i {
+  /* keine kursiven Schnitte – Klasse bleibt nur für Schrift/Gewicht */
   font-family: var(--font-serif);
-  font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
   text-transform: none;

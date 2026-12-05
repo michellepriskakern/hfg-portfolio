@@ -2,7 +2,7 @@
 import { site } from "~/content/site";
 
 /** YouTube-Video, das erst nach einem Klick geladen wird (Datenschutz). */
-const props = defineProps<{ id: string; title: string; poster: string }>();
+const props = defineProps<{ id: string; title: string; poster: string; vivid?: boolean }>();
 const { t } = useLang();
 const loaded = ref(false);
 </script>
@@ -16,7 +16,7 @@ const loaded = ref(false);
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowfullscreen
     />
-    <button v-else type="button" class="video-poster" @click="loaded = true">
+    <button v-else type="button" class="video-poster" :class="{ 'is-vivid': vivid }" @click="loaded = true">
       <img :src="poster" alt="" loading="lazy" />
       <HoverArrow />
       <span class="video-ui">
@@ -52,6 +52,10 @@ const loaded = ref(false);
   object-fit: cover;
   filter: grayscale(1) brightness(0.55);
   transition: filter 0.5s var(--ease-fluid), transform 0.9s var(--ease-fluid);
+}
+/* als Header: Bild in Farbe, nur leicht abgedunkelt */
+.video-poster.is-vivid img {
+  filter: brightness(0.8);
 }
 .video-poster:hover img {
   filter: grayscale(0) brightness(0.6);
