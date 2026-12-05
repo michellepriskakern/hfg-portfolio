@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
           <dt class="label bracket">{{ t(site.ui.team) }}</dt>
           <dd>
             <template v-for="(m, i) in project.team" :key="m.name">
-              <a v-if="m.url" :href="m.url" target="_blank" rel="noopener" class="link-u">{{ m.name }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></a>
+              <a v-if="m.url" :href="m.url" target="_blank" rel="noopener" class="link-u">{{ m.name }}<HoverArrow class="hover-arrow--inline hover-arrow--text p-team-arrow" /></a>
               <span v-else>{{ m.name }}</span><span v-if="i < project.team.length - 1">, </span>
             </template>
           </dd>
@@ -247,15 +247,32 @@ onBeforeUnmount(() => {
 .p-head-inner {
   padding-top: clamp(3.5rem, 9vw, 9rem);
 }
+/* gleiche Größe wie „michelle priska kern“ auf der Startseite */
 .p-title {
-  font-size: clamp(2.6rem, 4.2vw, 4.25rem);
+  font-size: clamp(3rem, 16.5vw, 7rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em;
   overflow-wrap: anywhere;
 }
+@media (min-width: 768px) {
+  .p-title {
+    font-size: clamp(5rem, 7.6vw, 10rem);
+  }
+}
+@media (min-width: 1024px) {
+  .p-title {
+    font-size: 9.85vw;
+  }
+}
+/* Pfeil direkt am Namen, mit etwas Luft zum Komma */
+.p-team-arrow {
+  margin-left: 0.1em;
+  margin-right: 0.2em;
+}
 .p-sub {
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
   font-size: clamp(1.25rem, 2.3vw, 2.25rem);
   font-weight: 400;
   line-height: 1.15;
