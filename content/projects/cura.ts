@@ -23,7 +23,7 @@ const project: Project = {
     { name: "Vanessa Hiller", url: "https://vanessahiller.de" },
     { name: "Hannes Uhl" },
   ],
-  tools: ["Figma", "Miro", "GenAI-Tools", "Paper Prototyping"],
+  tools: ["Figma", "Miro", "ChatGPT", "Paper Prototyping"],
   focus: [
     { de: "User Research", en: "User research" },
     { de: "Konzept", en: "Concept" },
