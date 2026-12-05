@@ -25,10 +25,10 @@ const project: Project = {
   ],
   tools: ["Figma", "Miro", "GenAI-Tools", "Paper Prototyping"],
   focus: [
-    { de: "Nutzerforschung", en: "User research" },
+    { de: "User Research", en: "User research" },
     { de: "Konzept", en: "Concept" },
-    { de: "Interface-Gestaltung", en: "Interface design" },
-    { de: "Nutzertests", en: "Usability testing" },
+    { de: "Interface Design", en: "Interface design" },
+    { de: "Usability Testing", en: "Usability testing" },
   ],
   disciplines: { de: "Interface · Hardware · UX", en: "Interface · Hardware · UX" },
   cover: {
