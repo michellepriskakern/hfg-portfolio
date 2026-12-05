@@ -159,6 +159,7 @@ export const site = {
     learningsLabel: { de: "Rückblick", en: "Learnings" } as L,
     video: { de: "Video", en: "Video" } as L,
     videoLoad: { de: "Video laden", en: "Load video" } as L,
+    videoPlay: { de: "Video abspielen", en: "Play video" } as L,
     videoNote: {
       de: "Mit dem Laden des Videos wird eine Verbindung zu YouTube hergestellt. Mehr dazu in der Datenschutzerklärung.",
       en: "Loading the video connects to YouTube. See the privacy policy for details.",

@@ -84,10 +84,6 @@ onBeforeUnmount(() => {
           <dt class="label bracket">{{ t(site.ui.focus) }}</dt>
           <dd>{{ project.focus.map((f) => t(f)).join(", ") }}</dd>
         </div>
-        <div class="p-meta-wide">
-          <dt class="label bracket">{{ t(site.ui.context) }}</dt>
-          <dd>{{ t(project.context) }}</dd>
-        </div>
       </dl>
       </div>
     </header>
@@ -95,12 +91,20 @@ onBeforeUnmount(() => {
     <!-- Header: Video (Klick zum Laden) oder Bild -->
     <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
       <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.videoPoster ?? project.hero.src" vivid />
+      <figcaption class="p-context">
+        <span class="label bracket">{{ t(site.ui.context) }}</span>
+        <span>{{ t(project.context) }}</span>
+      </figcaption>
     </figure>
     <figure v-else class="wrap p-hero">
       <div class="img-frame p-hero-frame">
         <img v-parallax="0.07" :src="project.hero.src" :width="project.hero.w" :height="project.hero.h" :alt="t(project.hero.alt)" fetchpriority="high" />
       </div>
-      <figcaption v-if="project.hero.caption" class="label p-cap">{{ t(project.hero.caption) }}</figcaption>
+      <p v-if="project.hero.caption" class="label p-cap">{{ t(project.hero.caption) }}</p>
+      <figcaption class="p-context">
+        <span class="label bracket">{{ t(site.ui.context) }}</span>
+        <span>{{ t(project.context) }}</span>
+      </figcaption>
     </figure>
 
     <!-- ============ Kurzfassung ============ -->
@@ -296,8 +300,14 @@ onBeforeUnmount(() => {
 .p-meta dd {
   margin-top: 0.3rem;
 }
-.p-meta-wide {
-  grid-column: 1 / -1;
+.p-context {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 @media (min-width: 900px) {
   .p-meta {

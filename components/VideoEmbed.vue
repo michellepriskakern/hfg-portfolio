@@ -16,10 +16,21 @@ const loaded = ref(false);
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowfullscreen
     />
-    <button v-else type="button" class="video-poster" :class="{ 'is-vivid': vivid }" @click="loaded = true">
+    <button
+      v-else
+      type="button"
+      class="video-poster"
+      :class="{ 'is-vivid': vivid }"
+      :aria-label="vivid ? `${t(site.ui.videoPlay)} (YouTube)` : undefined"
+      @click="loaded = true"
+    >
       <img :src="poster" alt="" loading="lazy" />
       <HoverArrow />
-      <span class="video-ui">
+      <!-- als Header: nur beim Hover eine Ebene wie bei den Projektkacheln -->
+      <span v-if="vivid" class="video-cap" aria-hidden="true">
+        <span class="video-cap-title">{{ t(site.ui.videoPlay) }}</span>
+      </span>
+      <span v-else class="video-ui">
         <span class="video-play">▶&nbsp; {{ t(site.ui.videoLoad) }}</span>
         <span class="video-note">{{ t(site.ui.videoNote) }}</span>
       </span>
@@ -53,9 +64,44 @@ const loaded = ref(false);
   filter: grayscale(1) brightness(0.55);
   transition: filter 0.5s var(--ease-fluid), transform 0.9s var(--ease-fluid);
 }
-/* als Header: Bild in Farbe, nur leicht abgedunkelt */
+/* als Header: Bild in Farbe, ohne Knopf – beim Hover wie die Projektkacheln */
 .video-poster.is-vivid img {
-  filter: brightness(0.8);
+  filter: none;
+  transition: scale 0.9s var(--ease-fluid);
+}
+.video-poster.is-vivid:hover img,
+.video-poster.is-vivid:focus-visible img {
+  filter: none;
+  transform: none;
+  scale: 1.04;
+}
+.video-cap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  color: #fff;
+  background: rgba(14, 14, 14, 0.34);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-fluid);
+}
+.video-cap-title {
+  font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transform: translateY(0.35em);
+  transition: transform 0.6s var(--ease-fluid);
+}
+.video-poster.is-vivid:hover .video-cap,
+.video-poster.is-vivid:focus-visible .video-cap {
+  opacity: 1;
+}
+.video-poster.is-vivid:hover .video-cap-title,
+.video-poster.is-vivid:focus-visible .video-cap-title {
+  transform: none;
 }
 .video-poster:hover img {
   filter: grayscale(0) brightness(0.6);
