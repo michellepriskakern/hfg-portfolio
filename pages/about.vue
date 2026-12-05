@@ -148,15 +148,16 @@ const activeImg = ref<string | null>(null);
 .a-photo::after {
   content: "";
   position: absolute;
-  inset: 45% 0 0;
+  inset: 35% 0 0;
   background: linear-gradient(to bottom, transparent, rgb(15 22 45 / 0.45));
   pointer-events: none;
 }
-/* „Always searching for […]“ groß, unten mittig unter Michelle */
+/* „Always searching for […]“ groß, mittig kurz unterhalb von Michelle
+   (Bild füllt die Höhe, daher liegt ihr Körper immer bei ca. 46 % der Fotohöhe) */
 .a-claim {
   position: absolute;
   left: 50%;
-  bottom: clamp(2rem, 7vh, 5rem);
+  top: calc(var(--nav-h) + (100% - var(--nav-h)) * 0.5);
   translate: -50% 0;
   width: max-content;
   max-width: calc(100vw - 2 * var(--gutter));
