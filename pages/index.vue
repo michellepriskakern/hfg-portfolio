@@ -335,7 +335,8 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
   }
   .hero-name {
     font-size: 9.85vw;
-    line-height: 0.74;
+    /* genug Abstand, dass der i-Punkt von „priska“ nicht in „michelle“ ragt */
+    line-height: 0.9;
   }
   .hero-side {
     position: relative;
