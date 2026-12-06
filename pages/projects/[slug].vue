@@ -26,8 +26,11 @@ const sections = computed(() => [
   /* Kurzfassung nur, wenn es keinen Problem-Abschnitt gibt – sonst doppelt */
   ...(project.intro || !project.problem ? [{ id: "intro", nav: t(project.intro ? site.ui.project : site.ui.summary) }] : []),
   ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
-  { id: "question", nav: t(site.ui.questionZero) },
-  ...project.chapters.map((c) => ({ id: c.id, nav: t(c.nav) })),
+  ...(!project.questionAfter ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
+  ...project.chapters.flatMap((c) => [
+    { id: c.id, nav: t(c.nav) },
+    ...(c.id === project.questionAfter ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
+  ]),
   ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
@@ -156,8 +159,8 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <!-- Leitfrage / Question Zero -->
-        <section id="question" data-chapter class="blk">
+        <!-- Leitfrage / Question Zero (ohne questionAfter direkt nach dem Problem) -->
+        <section v-if="!project.questionAfter" id="question" data-chapter class="blk">
           <header class="blk-head">
             <p class="label bracket">{{ t(site.ui.questionZero) }}</p>
             <h2 class="blk-title">{{ t(site.ui.questionTitle) }}</h2>
@@ -166,7 +169,8 @@ onBeforeUnmount(() => {
         </section>
 
         <!-- Kapitel -->
-        <section v-for="c in project.chapters" :id="c.id" :key="c.id" data-chapter class="blk">
+        <template v-for="c in project.chapters" :key="c.id">
+        <section :id="c.id" data-chapter class="blk">
           <header class="blk-head">
             <p class="label bracket">{{ t(c.nav) }}</p>
             <h2 class="blk-title">{{ t(c.title) }}</h2>
@@ -207,6 +211,14 @@ onBeforeUnmount(() => {
             </figure>
           </div>
         </section>
+        <section v-if="c.id === project.questionAfter" id="question" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.questionZero) }}</p>
+            <h2 class="blk-title">{{ t(site.ui.questionTitle) }}</h2>
+          </header>
+          <p v-reveal class="blk-full statement">„{{ t(project.questionZero ?? project.challenge) }}“</p>
+        </section>
+        </template>
 
         <section v-if="project.youtubeId && !project.heroVideo" id="video" data-chapter class="blk">
           <header class="blk-head">

@@ -53,6 +53,8 @@ export interface Project {
   problem?: { text: L[]; fact?: L; factSource?: L };
   /** Leitfrage / Question Zero; ohne Angabe wird challenge genutzt */
   questionZero?: L;
+  /** Kapitel-id, nach dem die Question Zero erscheint; ohne Angabe direkt nach dem Problem */
+  questionAfter?: string;
   chapters: Chapter[];
   youtubeId?: string;
   /** Video statt Bild als Header oben auf der Projektseite */
