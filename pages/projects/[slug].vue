@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="p-grid p-challenge-row">
         <h2 class="label bracket">{{ t(site.ui.challenge) }}</h2>
-        <blockquote v-reveal class="box p-challenge">
+        <blockquote v-reveal class="p-challenge">
           <p class="serif p-challenge-text">{{ t(project.challenge) }}</p>
         </blockquote>
       </div>
@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="p-chapters">
-        <section v-for="(c, i) in project.chapters" :id="c.id" :key="c.id" data-chapter class="chapter rule">
+        <section v-for="(c, i) in project.chapters" :id="c.id" :key="c.id" data-chapter class="chapter">
           <header class="chapter-head">
             <span class="chapter-nr serif" aria-hidden="true">{{ nr(i) }}</span>
             <div>
@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
           <div v-if="c.insights?.length" class="chapter-block">
             <h3 class="label">{{ t(site.ui.insights) }}</h3>
             <ul class="insights">
-              <li v-for="(ins, k) in c.insights" :key="k" v-reveal="k * 80" class="box insight">
+              <li v-for="(ins, k) in c.insights" :key="k" v-reveal="k * 80" class="insight">
                 <span class="label">{{ nr(k) }}</span>
                 <h4 class="insight-title">{{ t(ins.title) }}</h4>
                 <p>{{ t(ins.text) }}</p>
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <section v-if="project.youtubeId && !project.heroVideo" id="video" class="chapter rule">
+        <section v-if="project.youtubeId && !project.heroVideo" id="video" class="chapter">
           <header class="chapter-head">
             <span class="chapter-nr serif" aria-hidden="true">▶</span>
             <div>
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
           <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.cover.src" />
         </section>
 
-        <section v-if="project.learnings?.length" class="chapter rule">
+        <section v-if="project.learnings?.length" class="chapter">
           <header class="chapter-head">
             <span class="chapter-nr serif" aria-hidden="true">+</span>
             <div>
@@ -369,17 +369,11 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 0.25rem;
   height: 100%;
-  border: 1px solid var(--color-ink);
-  border-radius: 14px;
-  padding: 0.8rem 0.9rem;
-  transition: background 0.3s var(--ease-fluid), color 0.3s var(--ease-fluid);
+  padding: 0.2rem 0;
+  transition: color 0.3s var(--ease-fluid);
 }
 .p-step:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.p-step:hover .label {
-  color: inherit;
+  color: var(--color-accent);
 }
 .p-step-name {
   font-weight: 500;
@@ -557,5 +551,22 @@ onBeforeUnmount(() => {
   .p-index a.is-active .p-index-nr::after {
     content: "]";
   }
+}
+
+/* Fließtext in der Mitte wie bei vanessahiller.de: 18 px, Zeilenabstand 1,45 */
+.p-grid .lead,
+.learnings .lead,
+.chapter-text,
+.p-challenge-text {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+.p-challenge-text {
+  font-weight: 500;
+}
+.insight p {
+  font-size: 1rem;
+  line-height: 1.45;
 }
 </style>
