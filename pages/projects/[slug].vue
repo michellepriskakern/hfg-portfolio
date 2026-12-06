@@ -23,14 +23,15 @@ useSeoMeta({
 /* --- Kapitel-Index: zeigt, wo man gerade ist --- */
 /* Abschnitte für den Index links: Einstieg, Problem, Leitfrage, Kapitel, Rückblick */
 const sections = computed(() => [
-  { id: "intro", nav: t(site.ui.summary) },
+  /* Kurzfassung nur, wenn es keinen Problem-Abschnitt gibt – sonst doppelt */
+  ...(!project.problem ? [{ id: "intro", nav: t(site.ui.summary) }] : []),
   ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
   { id: "question", nav: t(site.ui.questionZero) },
   ...project.chapters.map((c) => ({ id: c.id, nav: t(c.nav) })),
   ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
-const activeChapter = ref("intro");
+const activeChapter = ref(project.problem ? "problem" : "intro");
 const progress = ref(0);
 let io: IntersectionObserver | undefined;
 
@@ -131,7 +132,7 @@ onBeforeUnmount(() => {
 
       <div class="p-col">
         <!-- Worum es geht -->
-        <section id="intro" data-chapter class="blk">
+        <section v-if="!project.problem" id="intro" data-chapter class="blk">
           <header class="blk-head">
             <p class="label bracket">{{ t(site.ui.summary) }}</p>
             <h2 class="blk-title">{{ t(site.ui.introTitle) }}</h2>
