@@ -24,14 +24,14 @@ useSeoMeta({
 /* Abschnitte für den Index links: Einstieg, Problem, Leitfrage, Kapitel, Rückblick */
 const sections = computed(() => [
   /* Kurzfassung nur, wenn es keinen Problem-Abschnitt gibt – sonst doppelt */
-  ...(!project.problem ? [{ id: "intro", nav: t(site.ui.summary) }] : []),
+  ...(project.intro || !project.problem ? [{ id: "intro", nav: t(project.intro ? site.ui.project : site.ui.summary) }] : []),
   ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
   { id: "question", nav: t(site.ui.questionZero) },
   ...project.chapters.map((c) => ({ id: c.id, nav: t(c.nav) })),
   ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
-const activeChapter = ref(project.problem ? "problem" : "intro");
+const activeChapter = ref(project.intro || !project.problem ? "intro" : "problem");
 const progress = ref(0);
 let io: IntersectionObserver | undefined;
 
@@ -132,13 +132,16 @@ onBeforeUnmount(() => {
 
       <div class="p-col">
         <!-- Worum es geht -->
-        <section v-if="!project.problem" id="intro" data-chapter class="blk">
+        <section v-if="project.intro || !project.problem" id="intro" data-chapter class="blk">
           <header class="blk-head">
-            <p class="label bracket">{{ t(site.ui.summary) }}</p>
-            <h2 class="blk-title">{{ t(site.ui.introTitle) }}</h2>
+            <p class="label bracket">{{ t(project.intro ? site.ui.project : site.ui.summary) }}</p>
+            <h2 class="blk-title">{{ project.intro ? t(project.intro.title) : t(site.ui.introTitle) }}</h2>
           </header>
           <div class="blk-text" v-reveal>
-            <p>{{ t(project.summary) }}</p>
+            <template v-if="project.intro">
+              <p v-for="(para, k) in project.intro.text" :key="k">{{ t(para) }}</p>
+            </template>
+            <p v-else>{{ t(project.summary) }}</p>
           </div>
         </section>
 

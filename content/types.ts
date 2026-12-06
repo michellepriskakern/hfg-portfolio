@@ -47,6 +47,8 @@ export interface Project {
   hero: Img;
   summary: L;
   challenge: L;
+  /** Einstieg oben: Aufgabe und was das Projekt ist (wie bei timbluthardt.de/spot) */
+  intro?: { title: L; text: L[] };
   /** Warum das Thema relevant ist – erscheint vor der Leitfrage */
   problem?: { text: L[]; fact?: L; factSource?: L };
   /** Leitfrage / Question Zero; ohne Angabe wird challenge genutzt */

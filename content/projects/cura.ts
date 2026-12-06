@@ -61,6 +61,22 @@ const project: Project = {
     de: "Wie kann die Kontrollsicherheit beim Stellen von Medikamenten im Altenheim gewährleistet werden, wenn das Vier-Augen-Prinzip wegen Personalmangel und Zeitdruck regelmäßig ausfällt?",
     en: "How can medication be checked reliably in care homes when the four-eyes principle regularly fails because of staff shortages and time pressure?",
   },
+  intro: {
+    title: {
+      de: "cura – ein intelligenter Assistent für das sichere Befüllen von Medikamenten-Dispensern",
+      en: "cura – an intelligent assistant for safely filling medication dispensers",
+    },
+    text: [
+      {
+        de: "Im Lean Design Project des 6. Semesters haben wir interdisziplinär mit der Hochschule Aalen ein Thema aus dem Gesundheitsbereich bearbeitet. Ausgehend von einem AI Design Sprint grenzten wir das Feld auf das Medikamentenmanagement in Altenheimen ein und entschieden uns dort für den kritischsten Schritt: das Befüllen der Dispenser.",
+        en: "In the Lean Design Project of our 6th semester we worked on a health topic together with Aalen University. Starting from an AI design sprint, we narrowed the field down to medication management in care homes and chose its most critical step: filling the dispensers.",
+      },
+      {
+        de: "Daraus entstand cura – ein Assistenzsystem, das den Dispenser erkennt, den aktuellen Medikationsplan zeigt und per Kamera prüft, ob die richtigen Tabletten im richtigen Fach liegen. So übernimmt cura die Kontrolle, für die im Alltag oft die zweite Pflegekraft fehlt.",
+        en: "The result is cura – an assistance system that recognises the dispenser, shows the current medication plan and uses a camera to check that the right tablets are in the right compartment. That way cura takes over the check for which a second nurse is often missing in everyday work.",
+      },
+    ],
+  },
   problem: {
     text: [
       {
