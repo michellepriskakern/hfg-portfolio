@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
           </div>
           <figure v-if="project.problem.fact" v-reveal class="blk-full fact">
             <p class="fact-text" :style="project.color ? { color: project.color } : undefined">{{ t(project.problem.fact) }}</p>
-            <figcaption v-if="project.problem.factSource" class="label">{{ t(project.problem.factSource) }}</figcaption>
+            <figcaption v-if="project.problem.factSource" class="label bracket">{{ t(project.problem.factSource) }}</figcaption>
           </figure>
         </section>
 
@@ -408,27 +408,34 @@ onBeforeUnmount(() => {
 
 /* Leitsatz über die ganze Breite – Question Zero und Zitate */
 .statement {
-  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-size: 1.375rem;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 48rem;
+  justify-self: center;
 }
 .statement--quote footer {
   margin-top: 0.9rem;
 }
 
 /* Zahl/Fakt zum Problem */
+/* wie der Leitsatz bei timbluthardt.de/spot: mittig, 22 px */
 .fact {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.9rem;
+  justify-items: center;
+  text-align: center;
+  justify-self: center;
+  max-width: 48rem;
 }
 .fact-text {
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  max-width: 24ch;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
