@@ -539,6 +539,12 @@ onBeforeUnmount(() => {
   }
   .p-index a.is-active .p-index-nr::after {
     content: "]";
+  }  /* Label über der Überschrift steht schon im Index links – auf dem Desktop ausblenden */
+  .blk-head .label {
+    display: none;
+  }
+  .blk-title {
+    margin-top: 0;
   }
 }
 </style>
