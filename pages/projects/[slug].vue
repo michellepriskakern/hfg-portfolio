@@ -373,20 +373,26 @@ onBeforeUnmount(() => {
   gap: 1.25rem 2rem;
   align-items: start;
 }
+/* Größen wie bei timbluthardt.de/spot: Überschrift 34 px leicht, Text 18/27 px, Leitsatz 22/33 px */
 .blk-title {
   margin-top: 0.6rem;
-  font-size: clamp(1.6rem, 2.4vw, 2.125rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: 2.125rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .blk-text {
   display: grid;
-  gap: 1.1rem;
+  gap: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.5;
   max-width: 36rem;
+}
+@media (max-width: 599px) {
+  .blk-title {
+    font-size: 1.75rem;
+  }
 }
 .blk-full {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
@@ -460,13 +466,13 @@ onBeforeUnmount(() => {
 }
 .insight-title {
   font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 500;
+  line-height: 1.5;
 }
 .insight p {
   color: #3d3c39;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 @media (min-width: 700px) {
   .insights {
