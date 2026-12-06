@@ -72,14 +72,6 @@ const project: Project = {
         en: "That is why we focused on filling the dispensers. If medication is sorted in wrongly, incompletely or in the wrong dose and nobody notices, the consequences for residents can be serious. The four-eyes principle is meant to catch these errors – but in everyday work it regularly falls through because of staff shortages and time pressure.",
       },
     ],
-    fact: {
-      de: "Jede:r zweite Altenheimbewohner:in erleidet innerhalb von zwei Monaten einen Medikationsfehler.",
-      en: "Every second care-home resident experiences a medication error within two months.",
-    },
-    factSource: {
-      de: "Studie des Instituts für Gesundheitsökonomie und Klinische Epidemiologie",
-      en: "Study by the Institute for Health Economics and Clinical Epidemiology",
-    },
   },
   questionZero: {
     de: "Wie können wir Pflegekräfte beim Stellen von Medikamenten, das derzeit anhand ausgedruckter Medikationspläne erfolgt, durch eine KI-basierte Echtzeiterkennung mit automatischem Abgleich zum Medikationsplan unterstützen, um Zeitdruck zu reduzieren und eine zusätzliche Qualitätskontrolle mit sofortiger Fehlererkennung zu ermöglichen?",

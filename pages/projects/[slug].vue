@@ -151,10 +151,6 @@ onBeforeUnmount(() => {
           <div class="blk-text" v-reveal>
             <p v-for="(para, k) in project.problem.text" :key="k">{{ t(para) }}</p>
           </div>
-          <figure v-if="project.problem.fact" v-reveal class="blk-full fact">
-            <p class="fact-text" :style="project.color ? { color: project.color } : undefined">{{ t(project.problem.fact) }}</p>
-            <figcaption v-if="project.problem.factSource" class="label bracket">{{ t(project.problem.factSource) }}</figcaption>
-          </figure>
         </section>
 
         <!-- Leitfrage / Question Zero -->
@@ -428,23 +424,6 @@ onBeforeUnmount(() => {
 }
 
 /* Zahl/Fakt zum Problem */
-/* wie der Leitsatz bei timbluthardt.de/spot: mittig, 22 px */
-.fact {
-  display: grid;
-  gap: 0.9rem;
-  justify-items: center;
-  text-align: center;
-  justify-self: center;
-  max-width: 48rem;
-}
-.fact-text {
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
 .blk-methods {
   margin-top: 0.6rem;
 }

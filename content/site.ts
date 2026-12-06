@@ -155,7 +155,7 @@ export const site = {
     problem: { de: "Problem", en: "Problem" } as L,
     problemTitle: { de: "Warum das Thema relevant ist", en: "Why it matters" } as L,
     questionZero: { de: "Question Zero", en: "Question zero" } as L,
-    questionTitle: { de: "Unsere Leitfrage", en: "Our guiding question" } as L,
+    questionTitle: { de: "Question Zero", en: "Question Zero" } as L,
     challenge: { de: "Leitfrage", en: "Key question" } as L,
     process: { de: "Prozess", en: "Process" } as L,
     methods: { de: "Methoden", en: "Methods" } as L,
