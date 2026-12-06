@@ -2,17 +2,18 @@
 import { site } from "~/content/site";
 
 /** YouTube-Video, das erst nach einem Klick geladen wird (Datenschutz). */
-const props = defineProps<{ id: string; title: string; poster: string; vivid?: boolean; capTitle?: string; capSub?: string }>();
+/** direct: YouTube-Player sofort zeigen (mit eigenem Play-Button), ohne Klick-zum-Laden. */
+const props = defineProps<{ id: string; title: string; poster: string; vivid?: boolean; direct?: boolean; capTitle?: string; capSub?: string }>();
 const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
 const { t } = useLang();
-const loaded = ref(false);
+const loaded = ref(!!props.direct);
 </script>
 
 <template>
   <div class="video img-frame">
     <iframe
       v-if="loaded"
-      :src="`https://www.youtube-nocookie.com/embed/${props.id}?autoplay=1&rel=0`"
+      :src="`https://www.youtube-nocookie.com/embed/${props.id}?rel=0${props.direct ? '' : '&autoplay=1'}`"
       :title="title"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowfullscreen
