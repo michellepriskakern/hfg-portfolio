@@ -61,6 +61,30 @@ const project: Project = {
     de: "Wie kann die Kontrollsicherheit beim Stellen von Medikamenten im Altenheim gewährleistet werden, wenn das Vier-Augen-Prinzip wegen Personalmangel und Zeitdruck regelmäßig ausfällt?",
     en: "How can medication be checked reliably in care homes when the four-eyes principle regularly fails because of staff shortages and time pressure?",
   },
+  problem: {
+    text: [
+      {
+        de: "Pflegefachkräfte in Altenheimen setzen täglich komplexe Medikationspläne um – unter hohem Zeitdruck und immer wieder unterbrochen von Telefonaten, Rückfragen und anderen Aufgaben. Diese Mischung aus hoher kognitiver Belastung und äußeren Störungen führt dazu, dass beim Stellen und Dosieren von Medikamenten Fehler entstehen.",
+        en: "Nurses in care homes work through complex medication plans every day – under heavy time pressure and constantly interrupted by phone calls, questions and other tasks. This mix of high cognitive load and outside distractions leads to errors when medication is prepared and dosed.",
+      },
+      {
+        de: "Wir haben uns deshalb auf das Befüllen der Dispenser konzentriert. Werden Medikamente falsch, unvollständig oder falsch dosiert einsortiert und bleibt das unbemerkt, kann das schwerwiegende Folgen für die Bewohner:innen haben. Eigentlich soll das Vier-Augen-Prinzip solche Fehler abfangen – im Alltag fällt es wegen Personalmangel und Zeitdruck aber regelmäßig aus.",
+        en: "That is why we focused on filling the dispensers. If medication is sorted in wrongly, incompletely or in the wrong dose and nobody notices, the consequences for residents can be serious. The four-eyes principle is meant to catch these errors – but in everyday work it regularly falls through because of staff shortages and time pressure.",
+      },
+    ],
+    fact: {
+      de: "Jede:r zweite Altenheimbewohner:in erleidet innerhalb von zwei Monaten einen Medikationsfehler.",
+      en: "Every second care-home resident experiences a medication error within two months.",
+    },
+    factSource: {
+      de: "Studie des Instituts für Gesundheitsökonomie und Klinische Epidemiologie",
+      en: "Study by the Institute for Health Economics and Clinical Epidemiology",
+    },
+  },
+  questionZero: {
+    de: "Wie können wir Pflegekräfte beim Stellen von Medikamenten, das derzeit anhand ausgedruckter Medikationspläne erfolgt, durch eine KI-basierte Echtzeiterkennung mit automatischem Abgleich zum Medikationsplan unterstützen, um Zeitdruck zu reduzieren und eine zusätzliche Qualitätskontrolle mit sofortiger Fehlererkennung zu ermöglichen?",
+    en: "How might we support nurses in preparing medication – currently done from printed medication plans – with AI-based real-time recognition that automatically checks against the medication plan, in order to reduce time pressure and add a quality check that spots errors instantly?",
+  },
   chapters: [
     {
       id: "sprint",

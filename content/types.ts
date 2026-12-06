@@ -47,6 +47,10 @@ export interface Project {
   hero: Img;
   summary: L;
   challenge: L;
+  /** Warum das Thema relevant ist – erscheint vor der Leitfrage */
+  problem?: { text: L[]; fact?: L; factSource?: L };
+  /** Leitfrage / Question Zero; ohne Angabe wird challenge genutzt */
+  questionZero?: L;
   chapters: Chapter[];
   youtubeId?: string;
   /** Video statt Bild als Header oben auf der Projektseite */

@@ -21,7 +21,16 @@ useSeoMeta({
 });
 
 /* --- Kapitel-Index: zeigt, wo man gerade ist --- */
-const activeChapter = ref(project.chapters[0]?.id ?? "");
+/* Abschnitte für den Index links: Einstieg, Problem, Leitfrage, Kapitel, Rückblick */
+const sections = computed(() => [
+  { id: "intro", nav: t(site.ui.summary) },
+  ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
+  { id: "question", nav: t(site.ui.questionZero) },
+  ...project.chapters.map((c) => ({ id: c.id, nav: t(c.nav) })),
+  ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
+  ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
+]);
+const activeChapter = ref("intro");
 const progress = ref(0);
 let io: IntersectionObserver | undefined;
 
@@ -107,68 +116,73 @@ onBeforeUnmount(() => {
       </figcaption>
     </figure>
 
-    <!-- ============ Kurzfassung ============ -->
-    <section class="wrap p-intro">
-      <div class="p-grid">
-        <h2 class="label bracket">{{ t(site.ui.summary) }}</h2>
-        <p v-reveal class="lead">{{ t(project.summary) }}</p>
-      </div>
-      <div class="p-grid p-challenge-row">
-        <h2 class="label bracket">{{ t(site.ui.challenge) }}</h2>
-        <blockquote v-reveal class="p-challenge">
-          <p class="serif p-challenge-text">{{ t(project.challenge) }}</p>
-        </blockquote>
-      </div>
-
-      <!-- Prozess auf einen Blick -->
-      <div class="p-grid p-steps-row">
-        <h2 class="label bracket">{{ t(site.ui.process) }}</h2>
-        <ol class="p-steps">
-          <li v-for="(c, i) in project.chapters" :key="c.id">
-            <a :href="'#' + c.id" class="p-step">
-              <span class="label">{{ nr(i) }}</span>
-              <span class="p-step-name">{{ t(c.nav) }}</span>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ Kapitel ============ -->
+    <!-- ============ Inhalt: Index links, Spalte rechts (Aufbau nach timbluthardt.de/spot) ============ -->
     <div class="wrap p-body">
       <nav class="p-index" :aria-label="t(site.ui.process)">
         <ol>
-          <li v-for="(c, i) in project.chapters" :key="c.id">
-            <a :href="'#' + c.id" :class="{ 'is-active': activeChapter === c.id }" :aria-current="activeChapter === c.id ? 'step' : undefined">
+          <li v-for="(sec, i) in sections" :key="sec.id">
+            <a :href="'#' + sec.id" :class="{ 'is-active': activeChapter === sec.id }" :aria-current="activeChapter === sec.id ? 'step' : undefined">
               <span class="p-index-nr">{{ nr(i) }}</span>
-              <span>{{ t(c.nav) }}</span>
+              <span>{{ sec.nav }}</span>
             </a>
           </li>
         </ol>
       </nav>
 
-      <div class="p-chapters">
-        <section v-for="(c, i) in project.chapters" :id="c.id" :key="c.id" data-chapter class="chapter">
-          <header class="chapter-head">
-            <span class="chapter-nr serif" aria-hidden="true">{{ nr(i) }}</span>
-            <div>
-              <p class="label bracket">{{ t(c.nav) }}</p>
-              <h2 class="h-lg chapter-title">{{ t(c.title) }}</h2>
-            </div>
+      <div class="p-col">
+        <!-- Worum es geht -->
+        <section id="intro" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.summary) }}</p>
+            <h2 class="blk-title">{{ t(site.ui.introTitle) }}</h2>
+          </header>
+          <div class="blk-text" v-reveal>
+            <p>{{ t(project.summary) }}</p>
+          </div>
+        </section>
+
+        <!-- Problem: warum das Thema relevant ist -->
+        <section v-if="project.problem" id="problem" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.problem) }}</p>
+            <h2 class="blk-title">{{ t(site.ui.problemTitle) }}</h2>
+          </header>
+          <div class="blk-text" v-reveal>
+            <p v-for="(para, k) in project.problem.text" :key="k">{{ t(para) }}</p>
+          </div>
+          <figure v-if="project.problem.fact" v-reveal class="blk-full fact">
+            <p class="fact-text" :style="project.color ? { color: project.color } : undefined">{{ t(project.problem.fact) }}</p>
+            <figcaption v-if="project.problem.factSource" class="label">{{ t(project.problem.factSource) }}</figcaption>
+          </figure>
+        </section>
+
+        <!-- Leitfrage / Question Zero -->
+        <section id="question" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.questionZero) }}</p>
+            <h2 class="blk-title">{{ t(site.ui.questionTitle) }}</h2>
+          </header>
+          <p v-reveal class="blk-full statement">„{{ t(project.questionZero ?? project.challenge) }}“</p>
+        </section>
+
+        <!-- Kapitel -->
+        <section v-for="c in project.chapters" :id="c.id" :key="c.id" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(c.nav) }}</p>
+            <h2 class="blk-title">{{ t(c.title) }}</h2>
           </header>
 
-          <div class="chapter-text" v-reveal>
+          <div class="blk-text" v-reveal>
             <p v-for="(para, k) in c.text" :key="k">{{ t(para) }}</p>
+            <div v-if="c.methods?.length" class="blk-methods">
+              <h3 class="label">{{ t(site.ui.methods) }}</h3>
+              <ul class="chips">
+                <li v-for="(m, k) in c.methods" :key="k" class="chip">{{ t(m) }}</li>
+              </ul>
+            </div>
           </div>
 
-          <div v-if="c.methods?.length" class="chapter-block">
-            <h3 class="label">{{ t(site.ui.methods) }}</h3>
-            <ul class="chips">
-              <li v-for="(m, k) in c.methods" :key="k" class="chip">{{ t(m) }}</li>
-            </ul>
-          </div>
-
-          <div v-if="c.insights?.length" class="chapter-block">
+          <div v-if="c.insights?.length" class="blk-full">
             <h3 class="label">{{ t(site.ui.insights) }}</h3>
             <ul class="insights">
               <li v-for="(ins, k) in c.insights" :key="k" v-reveal="k * 80" class="insight">
@@ -179,44 +193,40 @@ onBeforeUnmount(() => {
             </ul>
           </div>
 
-          <blockquote v-if="c.quote" v-reveal class="chapter-quote">
-            <p class="serif-i">„{{ t(c.quote.text) }}“</p>
+          <blockquote v-if="c.quote" v-reveal class="blk-full statement statement--quote">
+            <p>„{{ t(c.quote.text) }}“</p>
             <footer v-if="c.quote.source" class="label">— {{ t(c.quote.source) }}</footer>
           </blockquote>
 
-          <div v-if="c.images?.length" class="figures" :class="{ 'figures--single': c.images.length === 1 }">
+          <div v-if="c.images?.length" class="blk-full figures" :class="{ 'figures--single': c.images.length === 1 }">
             <figure v-for="img in c.images" :key="img.src" v-reveal>
               <div class="img-frame">
                 <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
               </div>
-              <figcaption v-if="img.caption" class="label p-cap">{{ t(img.caption) }}</figcaption>
+              <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
             </figure>
           </div>
         </section>
 
-        <section v-if="project.youtubeId && !project.heroVideo" id="video" class="chapter">
-          <header class="chapter-head">
-            <span class="chapter-nr serif" aria-hidden="true">▶</span>
-            <div>
-              <p class="label bracket">{{ t(site.ui.video) }}</p>
-              <h2 class="h-lg chapter-title">{{ project.title }} {{ lang === "de" ? "im Film" : "on film" }}</h2>
-            </div>
+        <section v-if="project.youtubeId && !project.heroVideo" id="video" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.video) }}</p>
+            <h2 class="blk-title">{{ project.title }} {{ lang === "de" ? "im Film" : "on film" }}</h2>
           </header>
-          <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.cover.src" />
+          <div class="blk-full">
+            <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.cover.src" />
+          </div>
         </section>
 
-        <section v-if="project.learnings?.length" class="chapter">
-          <header class="chapter-head">
-            <span class="chapter-nr serif" aria-hidden="true">+</span>
-            <div>
-              <p class="label bracket">{{ t(site.ui.learningsLabel) }}</p>
-              <h2 class="h-lg chapter-title">{{ t(site.ui.learnings) }}</h2>
-            </div>
+        <section v-if="project.learnings?.length" id="learnings" data-chapter class="blk">
+          <header class="blk-head">
+            <p class="label bracket">{{ t(site.ui.learningsLabel) }}</p>
+            <h2 class="blk-title">{{ t(site.ui.learnings) }}</h2>
           </header>
-          <ol class="learnings">
+          <ol class="blk-text learnings">
             <li v-for="(l, k) in project.learnings" :key="k" v-reveal="k * 80">
               <span class="label">{{ nr(k) }}</span>
-              <p class="lead">{{ t(l) }}</p>
+              <p>{{ t(l) }}</p>
             </li>
           </ol>
         </section>
@@ -340,99 +350,89 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ---------- Kurzfassung ---------- */
-.p-intro {
-  margin-top: clamp(3.5rem, 8vw, 7rem);
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-}
-.p-grid {
-  display: grid;
-  gap: 0.9rem;
-}
-.p-grid .lead {
-  max-width: 46rem;
-}
-.p-challenge {
-  max-width: 46rem;
-}
-.p-challenge-text {
-  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
-  line-height: 1.2;
-}
-.p-steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-.p-step {
-  display: grid;
-  gap: 0.25rem;
-  height: 100%;
-  padding: 0.2rem 0;
-  transition: color 0.3s var(--ease-fluid);
-}
-.p-step:hover {
-  color: var(--color-accent);
-}
-.p-step-name {
-  font-weight: 500;
-  line-height: 1.2;
-}
-@media (min-width: 900px) {
-  .p-grid {
-    grid-template-columns: 1fr 3fr;
-    gap: 1.5rem;
-  }
-  .p-steps {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-@media (min-width: 600px) and (max-width: 899px) {
-  .p-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* ---------- Kapitel ---------- */
+/* ---------- Inhalt: Aufbau nach timbluthardt.de/spot ----------
+   Links Überschrift, rechts Fließtext (18 px), Bilder und Leitsätze über die ganze Spalte. */
 .p-body {
-  margin-top: clamp(4rem, 8vw, 7rem);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
   display: grid;
   gap: 2rem;
 }
 .p-index {
   display: none;
 }
-.chapter {
-  padding-top: 1.25rem;
-  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
-}
-.chapter-head {
+.p-col {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem clamp(1rem, 2.5vw, 2.5rem);
+  gap: clamp(4.5rem, 9vw, 7rem);
+  width: 100%;
+  max-width: 60rem;
+  justify-self: center;
+}
+.blk {
+  display: grid;
+  gap: 1.25rem 2rem;
   align-items: start;
 }
-.chapter-nr {
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
-  line-height: 0.8;
-  color: var(--color-accent);
-  min-width: 1.5ch;
+.blk-title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.chapter-title {
-  margin-top: 0.5rem;
-  max-width: 24ch;
-}
-.chapter-text {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  max-width: 42rem;
+.blk-text {
   display: grid;
-  gap: 1rem;
-  font-size: 1.08rem;
-  line-height: 1.6;
+  gap: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  max-width: 36rem;
 }
-.chapter-block {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+.blk-full {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 900px) {
+  .blk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .blk-head {
+    grid-column: 1;
+  }
+  .blk-text {
+    grid-column: 2;
+  }
+  .blk-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Leitsatz über die ganze Breite – Question Zero und Zitate */
+.statement {
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.statement--quote footer {
+  margin-top: 0.9rem;
+}
+
+/* Zahl/Fakt zum Problem */
+.fact {
+  display: grid;
+  gap: 0.8rem;
+}
+.fact-text {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.blk-methods {
+  margin-top: 0.6rem;
 }
 .chips {
   display: flex;
@@ -442,8 +442,8 @@ onBeforeUnmount(() => {
 }
 .insights {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 0.7rem;
+  gap: 1.5rem 2rem;
+  margin-top: 0.9rem;
 }
 .insight {
   display: grid;
@@ -451,35 +451,22 @@ onBeforeUnmount(() => {
   align-content: start;
 }
 .insight-title {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 .insight p {
   color: #3d3c39;
-  font-size: 0.97rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 @media (min-width: 700px) {
   .insights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.chapter-quote {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  max-width: 50rem;
-  padding-left: clamp(1rem, 2vw, 1.75rem);
-  border-left: 2px solid var(--color-accent);
-}
-.chapter-quote p {
-  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
-  line-height: 1.15;
-}
-.chapter-quote footer {
-  margin-top: 0.9rem;
-}
+
 .figures {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
   display: grid;
   gap: 1.25rem;
   align-items: start;
@@ -487,20 +474,22 @@ onBeforeUnmount(() => {
 .figures img {
   width: 100%;
 }
+.p-cap {
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
 @media (min-width: 700px) {
   .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .figures--single {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 52rem;
   }
 }
+
 .learnings {
-  margin-top: 1.5rem;
-  display: grid;
-  gap: 1.25rem;
-  max-width: 46rem;
+  list-style: none;
 }
 .learnings li {
   display: grid;
@@ -511,8 +500,8 @@ onBeforeUnmount(() => {
 /* Desktop: Index links, bleibt beim Scrollen stehen */
 @media (min-width: 1024px) {
   .p-body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: 1.5rem;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2rem;
     align-items: start;
   }
   .p-index {
@@ -551,22 +540,5 @@ onBeforeUnmount(() => {
   .p-index a.is-active .p-index-nr::after {
     content: "]";
   }
-}
-
-/* Fließtext in der Mitte wie bei vanessahiller.de: 18 px, Zeilenabstand 1,45 */
-.p-grid .lead,
-.learnings .lead,
-.chapter-text,
-.p-challenge-text {
-  font-size: 1.125rem;
-  line-height: 1.45;
-  letter-spacing: normal;
-}
-.p-challenge-text {
-  font-weight: 500;
-}
-.insight p {
-  font-size: 1rem;
-  line-height: 1.45;
 }
 </style>
