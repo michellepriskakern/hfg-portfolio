@@ -10,7 +10,7 @@ const project: Project = {
     en: "An intelligent assistant for filling medication dispensers",
   },
   year: "2026",
-  duration: { de: "März – Juli 2026", en: "March – July 2026" },
+  duration: { de: "März bis Juli 2026", en: "March to July 2026" },
   youtubeId: "rgoUpLyHYfg",
   heroVideo: true,
   videoPoster: "/img/cura/video-cover.webp",
@@ -50,8 +50,8 @@ const project: Project = {
     },
   },
   summary: {
-    de: "Pflegekräfte setzen täglich komplexe Medikationspläne um – unter Zeitdruck und mit ständigen Unterbrechungen. cura begleitet das Befüllen der Wochen-Dispenser: Das Gerät erkennt den Dispenser, zeigt den aktuellen Medikationsplan und prüft per Kamera, ob die richtigen Tabletten im richtigen Fach liegen.",
-    en: "Nurses work through complex medication plans every day – under time pressure and with constant interruptions. cura supports the filling of weekly dispensers: the device recognises the dispenser, shows the current medication plan and uses a camera to check that the right tablets are in the right compartment.",
+    de: "Pflegekräfte setzen täglich komplexe Medikationspläne um, unter Zeitdruck und mit ständigen Unterbrechungen. cura begleitet das Befüllen der Wochen-Dispenser: Das Gerät erkennt den Dispenser, zeigt den aktuellen Medikationsplan und prüft per Kamera, ob die richtigen Tabletten im richtigen Fach liegen.",
+    en: "Nurses work through complex medication plans every day, under time pressure and with constant interruptions. cura supports the filling of weekly dispensers: the device recognises the dispenser, shows the current medication plan and uses a camera to check that the right tablets are in the right compartment.",
   },
   challenge: {
     de: "Wie kann die Kontrollsicherheit beim Stellen von Medikamenten im Altenheim gewährleistet werden, wenn das Vier-Augen-Prinzip wegen Personalmangel und Zeitdruck regelmäßig ausfällt?",
@@ -60,14 +60,14 @@ const project: Project = {
   problem: {
     text: [
       {
-        de: "Pflegekräfte in Altenheimen stellen täglich Medikamente für viele Bewohner:innen – unter Zeitdruck und ständig unterbrochen. Beim Befüllen der Dispenser entstehen so Fehler, die schwere Folgen haben können. Das Vier-Augen-Prinzip soll sie abfangen, fällt im Alltag aber wegen Personalmangel oft aus.",
-        en: "Nurses in care homes prepare medication for many residents every day – under time pressure and constantly interrupted. This leads to errors when filling dispensers, which can have serious consequences. The four-eyes principle is meant to catch them, but often falls through because of staff shortages.",
+        de: "Pflegekräfte in Altenheimen stellen täglich Medikamente für viele Bewohner:innen, unter Zeitdruck und ständig unterbrochen. Beim Befüllen der Dispenser entstehen so Fehler, die schwere Folgen haben können. Das Vier-Augen-Prinzip soll sie abfangen, fällt im Alltag aber wegen Personalmangel oft aus.",
+        en: "Nurses in care homes prepare medication for many residents every day, under time pressure and constantly interrupted. This leads to errors when filling dispensers, which can have serious consequences. The four-eyes principle is meant to catch them, but often falls through because of staff shortages.",
       },
     ],
   },
   questionZero: {
     de: "Wie können wir Pflegekräfte beim Stellen von Medikamenten, das derzeit anhand ausgedruckter Medikationspläne erfolgt, durch eine KI-basierte Echtzeiterkennung mit automatischem Abgleich zum Medikationsplan unterstützen, um Zeitdruck zu reduzieren und eine zusätzliche Qualitätskontrolle mit sofortiger Fehlererkennung zu ermöglichen?",
-    en: "How might we support nurses in preparing medication – currently done from printed medication plans – with AI-based real-time recognition that automatically checks against the medication plan, in order to reduce time pressure and add a quality check that spots errors instantly?",
+    en: "How might we support nurses in preparing medication, which is currently done from printed medication plans, with AI-based real-time recognition that automatically checks against the medication plan, in order to reduce time pressure and add a quality check that spots errors instantly?",
   },
   chapters: [
     {
@@ -150,8 +150,8 @@ const project: Project = {
           en: "Our one-week design sprint first looked at older people who sort their own medication into dispensers at home. The interviews showed that filling is error-prone, similar tablets get mixed up and changes to the plan cause uncertainty. This is where we saw the potential of the topic.",
         },
         {
-          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer – also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. In zwei Pflegeeinrichtungen haben wir hospitiert und Pflegefachkräfte interviewt.",
-          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater – so we looked at the medication process in care homes. In two care facilities we shadowed and interviewed nurses.",
+          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer. Also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. In zwei Pflegeeinrichtungen haben wir hospitiert und Pflegefachkräfte interviewt.",
+          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater, so we looked at the medication process in care homes. In two care facilities we shadowed and interviewed nurses.",
         },
       ],
       methods: [
@@ -191,12 +191,12 @@ const project: Project = {
       title: { de: "Von der Idee zum Gerät", en: "From idea to device" },
       text: [
         {
-          de: "Wir sammelten Konzeptideen auf Post-its – von einem Redesign der Pflegesoftware über eine AR-Brille bis zum autonomen Medikamentenwagen. Vollautomatische Lösungen hätten das Problem nur verlagert, also setzten wir auf einen Assistenten, der beim Befüllen mitschaut. Erste Skizzen klärten, wo Kamera, Bildschirm und Dispenser sitzen.",
-          en: "We collected concept ideas on sticky notes – from a redesign of the care software and AR glasses to an autonomous medication cart. Fully automated solutions would only have moved the problem, so we chose an assistant that watches while the nurse fills. First sketches worked out where camera, screen and dispenser sit.",
+          de: "Wir sammelten Konzeptideen auf Post-its: von einem Redesign der Pflegesoftware über eine AR-Brille bis zum autonomen Medikamentenwagen. Vollautomatische Lösungen hätten das Problem nur verlagert, also setzten wir auf einen Assistenten, der beim Befüllen mitschaut. Erste Skizzen klärten, wo Kamera, Bildschirm und Dispenser sitzen.",
+          en: "We collected concept ideas on sticky notes: from a redesign of the care software and AR glasses to an autonomous medication cart. Fully automated solutions would only have moved the problem, so we chose an assistant that watches while the nurse fills. First sketches worked out where camera, screen and dispenser sit.",
         },
         {
-          de: "Das Interface entwickelte sich von einer Tabelle zum digitalen Dispenser, der so ausgerichtet ist wie der echte. Das Gehäuse entstand erst aus Pappe und Holz, dann als 3D-gedruckter Bügel, der die Hände zum Befüllen frei lässt.",
-          en: "The interface evolved from a table to a digital dispenser oriented like the real one. The housing started in cardboard and wood, then became a 3D-printed arm that leaves the hands free for filling.",
+          de: "Das Interface entwickelte sich von einer Tabelle zum digitalen Dispenser, der so ausgerichtet ist wie der echte. Das Gehäuse entwickelten wir vom Paper Prototype über ein Modell aus Pappe und Holz zum 3D-Modell in Fusion 360. Gedruckt haben wir es im 3D-Drucker: ein geschwungener Bügel mit Halterung für Bildschirm und Kamera und einem NFC-Leser unter der Sensorfläche.",
+          en: "The interface evolved from a table to a digital dispenser oriented like the real one. We developed the housing from a paper prototype and a cardboard and wood model to a 3D model in Fusion 360. We then 3D-printed it: a curved arm holding the screen and camera, with an NFC reader under the sensor surface.",
         },
       ],
       images: [
@@ -232,8 +232,8 @@ const project: Project = {
           w: 2000,
           h: 1125,
           alt: {
-            de: "Finales Gehäuse neben dem ersten Modell aus Pappe und Holz",
-            en: "Final housing next to the first cardboard and wood model",
+            de: "3D-gedrucktes Gehäuse neben dem Modell aus Pappe und Holz",
+            en: "3D-printed housing next to the cardboard and wood model",
           },
         },
       ],
@@ -244,20 +244,20 @@ const project: Project = {
       title: { de: "Getestet, wo gestellt wird", en: "Tested where the work happens" },
       text: [
         {
-          de: "Wir haben den Prototyp im Dienstzimmer eines Altenheims getestet – mit einer Pflegefachkraft, die seit sieben Jahren Dispenser befüllt und kontrolliert. Statt Tabletten nutzten wir M&M’s, die Aufgaben kamen aus ihrem Alltag: Schicht starten, Dispenser befüllen, einen Herstellerwechsel eintragen und auf einen absichtlich falsch einsortierten Wirkstoff reagieren. Zwei Kameras zeichneten Hände und Gesicht auf, eine Person steuerte den Prototyp per Wizard of Oz.",
-          en: "We tested the prototype in the staff room of a care home – with a nurse who has filled and checked dispensers for seven years. We used M&M’s instead of tablets, and the tasks came from her daily work: start the shift, fill a dispenser, record a change of manufacturer and react to a tablet deliberately put in the wrong compartment. Two cameras recorded hands and face, and one of us ran the prototype using the Wizard of Oz method.",
+          de: "Wir haben den Prototyp im Dienstzimmer eines Altenheims getestet, mit einer Pflegefachkraft, die seit sieben Jahren Dispenser befüllt und kontrolliert. Statt Tabletten nutzten wir M&M’s, die Aufgaben kamen aus ihrem Alltag: Schicht starten, Dispenser befüllen, einen Herstellerwechsel eintragen und auf einen absichtlich falsch einsortierten Wirkstoff reagieren. Zwei Kameras zeichneten Hände und Gesicht auf, eine Person steuerte den Prototyp per Wizard of Oz.",
+          en: "We tested the prototype in the staff room of a care home with a nurse who has filled and checked dispensers for seven years. We used M&M’s instead of tablets, and the tasks came from her daily work: start the shift, fill a dispenser, record a change of manufacturer and react to a tablet deliberately put in the wrong compartment. Two cameras recorded hands and face, and one of us ran the prototype using the Wizard of Oz method.",
         },
         {
-          de: "Der Test war so wertvoll, weil er Dinge zeigte, die wir am Schreibtisch nie bemerkt hätten. Die Pflegekraft stellte den Dispenser sofort hochkant hin – so befüllt sie im Alltag reihenweise nach Einnahmezeit und behält Name und Wochentage im Blick. Diese Ausrichtung haben wir ins finale Design übernommen. Gleichzeitig bestätigte sie, dass ein ganz neuer, digitaler Medikationsplan verstanden wird.",
-          en: "The test was so valuable because it showed things we would never have noticed at our desks. The nurse immediately placed the dispenser upright – that is how she fills row by row by time of day while keeping the name and weekdays in view. We adopted this orientation in the final design. At the same time she confirmed that a completely new, digital medication plan is understood.",
+          de: "Der Test war so wertvoll, weil er Dinge zeigte, die wir am Schreibtisch nie bemerkt hätten. Die Pflegekraft stellte den Dispenser sofort hochkant hin. So befüllt sie im Alltag reihenweise nach Einnahmezeit und behält Name und Wochentage im Blick. Diese Ausrichtung haben wir ins finale Design übernommen. Gleichzeitig bestätigte sie, dass ein ganz neuer, digitaler Medikationsplan verstanden wird.",
+          en: "The test was so valuable because it showed things we would never have noticed at our desks. The nurse immediately placed the dispenser upright. That is how she fills row by row by time of day while keeping the name and weekdays in view. We adopted this orientation in the final design. At the same time she confirmed that a completely new, digital medication plan is understood.",
         },
       ],
       insights: [
         {
           title: { de: "Der Dispenser steht hochkant", en: "The dispenser stands upright" },
           text: {
-            de: "Das passt zur gewohnten Befüllung nach Einnahmezeit – das Interface folgt jetzt dieser Ausrichtung.",
-            en: "It matches the familiar way of filling by time of day – the interface now follows this orientation.",
+            de: "Das passt zur gewohnten Befüllung nach Einnahmezeit. Das Interface folgt jetzt dieser Ausrichtung.",
+            en: "It matches the familiar way of filling by time of day. The interface now follows this orientation.",
           },
         },
         {

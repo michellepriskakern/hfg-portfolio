@@ -13,9 +13,9 @@ if (!project) {
 const nr = (i: number) => String(i + 1).padStart(2, "0");
 
 useSeoMeta({
-  title: () => `${project.title} – ${t(project.subtitle)} | Michelle Kern`,
+  title: () => `${project.title}: ${t(project.subtitle)} | Michelle Kern`,
   description: () => t(project.seoDescription),
-  ogTitle: () => `${project.title} – ${t(project.subtitle)}`,
+  ogTitle: () => `${project.title}: ${t(project.subtitle)}`,
   ogDescription: () => t(project.seoDescription),
   ogImage: `https://www.michellekern.de${project.cover.src}`,
 });
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
 
     <!-- Header: Video (Klick zum Laden) oder Bild -->
     <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
-      <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.videoPoster ?? project.hero.src" direct />
+      <VideoEmbed :id="project.youtubeId" :title="project.title + ' Video'" :poster="project.videoPoster ?? project.hero.src" direct />
       <figcaption class="p-context">
         <span class="label bracket">{{ t(site.ui.context) }}</span>
         <span>{{ t(project.context) }}</span>
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
 
           <blockquote v-if="c.quote" v-reveal class="blk-full statement statement--quote">
             <p>„{{ t(c.quote.text) }}“</p>
-            <footer v-if="c.quote.source" class="label">— {{ t(c.quote.source) }}</footer>
+            <footer v-if="c.quote.source" class="label">{{ t(c.quote.source) }}</footer>
           </blockquote>
 
           <div v-if="c.images?.length" class="blk-full figures" :class="{ 'figures--single': c.images.length === 1 }">
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
             <h2 class="blk-title">{{ project.title }} {{ lang === "de" ? "im Film" : "on film" }}</h2>
           </header>
           <div class="blk-full">
-            <VideoEmbed :id="project.youtubeId" :title="project.title + ' – Video'" :poster="project.cover.src" />
+            <VideoEmbed :id="project.youtubeId" :title="project.title + ' Video'" :poster="project.cover.src" />
           </div>
         </section>
 
