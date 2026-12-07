@@ -107,18 +107,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Indikator rechts: ein Strich pro Abschnitt, aktiver Strich lang -->
-    <nav class="p-rail" :class="{ 'is-on': pastHead }" :aria-label="lang === 'de' ? 'Abschnitte' : 'Sections'">
-      <a
-        v-for="(sec, i) in sections"
-        :key="sec.id"
-        :href="'#' + sec.id"
-        :class="{ 'is-active': activeChapter === sec.id, 'is-done': i < activeIndex }"
-        :aria-current="activeChapter === sec.id ? 'step' : undefined"
-      >
-        <span class="p-rail-label">{{ sec.nav }}</span>
-      </a>
-    </nav>
 
     <!-- ============ Kopf ============ -->
     <header class="wrap p-head">
@@ -363,65 +351,6 @@ onBeforeUnmount(() => {
   transform: translateY(-0.4em);
 }
 
-/* ---------- Indikator rechts ---------- */
-.p-rail {
-  position: fixed;
-  right: clamp(0.5rem, 1.3vw, 1.25rem);
-  top: 50%;
-  z-index: 45;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-  transform: translateY(-50%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease-fluid);
-}
-.p-rail.is-on {
-  opacity: 1;
-  pointer-events: auto;
-}
-.p-rail a {
-  position: relative;
-  display: block;
-  width: 3px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--color-line);
-  transition: height 0.45s var(--ease-fluid), background 0.3s;
-}
-.p-rail a::before {
-  content: "";
-  position: absolute;
-  inset: -3px -10px;
-}
-.p-rail a.is-done {
-  background: color-mix(in srgb, var(--p-color) 35%, var(--color-line));
-}
-.p-rail a.is-active {
-  height: 38px;
-  background: var(--p-color);
-}
-.p-rail-label {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translate(0.4rem, -50%);
-  white-space: nowrap;
-  font-size: 0.8rem;
-  color: var(--color-ink);
-  background: var(--color-paper);
-  padding: 0.15rem 0.4rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.3s var(--ease-fluid);
-}
-.p-rail a:hover .p-rail-label,
-.p-rail a:focus-visible .p-rail-label {
-  opacity: 1;
-  transform: translate(0, -50%);
-}
 
 /* ---------- Kopf ---------- */
 /* Kopf füllt den ersten Bildschirm, Text sitzt unten – das Video kommt erst beim Scrollen */
@@ -722,7 +651,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 0;
   border: 0;
-  background: none;
+  background: none !important;
   cursor: zoom-in;
 }
 .zoomable img {

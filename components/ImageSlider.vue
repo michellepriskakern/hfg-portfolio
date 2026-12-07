@@ -32,6 +32,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 
 <template>
   <div class="slider" :aria-label="lang === 'de' ? 'Bildergalerie' : 'Image gallery'" role="group">
+    <div class="slider-stage">
     <div
       ref="track"
       class="slider-track"
@@ -51,32 +52,32 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" draggable="false" />
       </button>
     </div>
+    <button v-if="active > 0" type="button" class="slider-arrow slider-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click="go(active - 1)">←</button>
+    <button v-if="active < images.length - 1" type="button" class="slider-arrow slider-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click="go(active + 1)">→</button>
+    </div>
 
-    <div class="slider-bar">
-      <div class="slider-dots">
-        <button
-          v-for="(img, i) in images"
-          :key="i"
-          type="button"
-          class="slider-dot"
-          :class="{ 'is-active': i === active }"
-          :aria-label="(lang === 'de' ? 'Bild ' : 'Image ') + (i + 1)"
-          :aria-current="i === active ? 'true' : undefined"
-          @click="go(i)"
-        />
-      </div>
-      <div class="slider-nav">
-        <span class="slider-count">{{ active + 1 }} / {{ images.length }}</span>
-        <button type="button" class="slider-arrow" :disabled="active === 0" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click="go(active - 1)">←</button>
-        <button type="button" class="slider-arrow" :disabled="active === images.length - 1" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click="go(active + 1)">→</button>
-      </div>
+    <div class="slider-dots">
+      <button
+        v-for="(img, i) in images"
+        :key="i"
+        type="button"
+        class="slider-dot"
+        :class="{ 'is-active': i === active }"
+        :aria-label="(lang === 'de' ? 'Bild ' : 'Image ') + (i + 1)"
+        :aria-current="i === active ? 'true' : undefined"
+        @click="go(i)"
+      />
     </div>
   </div>
 </template>
 
 <style scoped>
+.slider-stage {
+  position: relative;
+}
 .slider-track {
   display: flex;
+  align-items: center;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -91,86 +92,78 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 }
 .slide {
   flex: 0 0 100%;
-  aspect-ratio: 16 / 10;
+  display: flex;
+  justify-content: center;
   scroll-snap-align: start;
   padding: 0;
   border: 0;
-  background: #f0f0f0;
+  background: none;
   cursor: zoom-in;
-  overflow: hidden;
 }
 .slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  height: auto;
   user-select: none;
-  transition: transform 0.6s var(--ease-fluid);
 }
-.slide:hover img {
-  transform: scale(1.015);
-}
-.slider-bar {
-  margin-top: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.slider-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.slider-dot {
-  width: 10px;
-  height: 15px;
-  padding: 0;
+/* Pfeile liegen am Bildrand und erscheinen beim Überfahren */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem;
   border: 0;
   background: none;
-  cursor: pointer;
-  position: relative;
-  transition: width 0.45s var(--ease-fluid);
-}
-.slider-dot::before {
-  content: "";
-  position: absolute;
-  inset: 6px 0;
-  border-radius: 2px;
-  background: var(--color-line);
-  transition: background 0.3s;
-}
-.slider-dot.is-active {
-  width: 36px;
-}
-.slider-dot.is-active::before {
-  background: var(--p-color, var(--color-ink));
-}
-.slider-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-.slider-count {
-  margin-right: 0.4rem;
-  font-variant-numeric: tabular-nums;
-}
-.slider-arrow {
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  background: none;
+  font-size: 2rem;
+  line-height: 1;
   color: var(--color-ink);
   cursor: pointer;
-  transition: border-color 0.2s, opacity 0.2s;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.35s var(--ease-fluid);
 }
-.slider-arrow:hover:not(:disabled) {
-  border-color: var(--color-ink);
+.slider-arrow--prev {
+  left: 0.5rem;
 }
-.slider-arrow:disabled {
-  opacity: 0.3;
-  cursor: default;
+.slider-arrow--next {
+  right: 0.5rem;
+}
+.slider-stage:hover .slider-arrow,
+.slider-arrow:focus-visible {
+  opacity: 1;
+}
+.slider-arrow--next:hover {
+  transform: translate(3px, -50%);
+}
+.slider-arrow--prev:hover {
+  transform: translate(-3px, -50%);
+}
+@media (hover: none) {
+  .slider-arrow {
+    display: none;
+  }
+}
+/* Indikator: aktives Bild als langer Strich, sonst Punkte */
+.slider-dots {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.slider-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-ink);
+  cursor: pointer;
+  transition: width 0.45s var(--ease-fluid);
+}
+.slider-dot.is-active {
+  width: 38px;
+  height: 3px;
 }
 </style>
