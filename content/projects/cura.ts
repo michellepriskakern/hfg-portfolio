@@ -150,8 +150,8 @@ const project: Project = {
           en: "Our one-week design sprint first looked at older people who sort their own medication into dispensers at home. The interviews showed that filling is error-prone, similar tablets get mixed up and changes to the plan cause uncertainty. This is where we saw the potential of the topic.",
         },
         {
-          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer – also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. Im St. Ludwig Haus in Schwäbisch Gmünd und im Haus Elim in Leutenbach haben wir hospitiert und Pflegefachkräfte interviewt. Den Prototyp testeten wir schließlich im Dienstzimmer eines Altenheims in Schwäbisch Gmünd.",
-          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater – so we looked at the medication process in care homes. At St. Ludwig Haus in Schwäbisch Gmünd and Haus Elim in Leutenbach we shadowed and interviewed nurses. Finally, we tested the prototype in the staff room of a care home in Schwäbisch Gmünd.",
+          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer – also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. In zwei Pflegeeinrichtungen haben wir hospitiert und Pflegefachkräfte interviewt.",
+          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater – so we looked at the medication process in care homes. In two care facilities we shadowed and interviewed nurses.",
         },
       ],
       methods: [
@@ -160,7 +160,6 @@ const project: Project = {
         { de: "GenAI Sprint", en: "GenAI sprint" },
         { de: "Hospitation", en: "Shadowing" },
         { de: "Experteninterviews", en: "Expert interviews" },
-        { de: "Usability Test", en: "Usability test" },
       ],
       insights: [
         {
@@ -178,10 +177,10 @@ const project: Project = {
           },
         },
         {
-          title: { de: "Fehler brauchen einen nächsten Schritt", en: "Errors need a next step" },
+          title: { de: "Die zweite Kontrolle fehlt oft", en: "The second check is often missing" },
           text: {
-            de: "Im Test suchte die Pflegekraft nach einem Weg, die Fehlermeldung zu schließen, statt das Fach zu korrigieren.",
-            en: "In the test, the nurse looked for a way to close the error message instead of correcting the compartment.",
+            de: "Das Vier-Augen-Prinzip ist vorgesehen, fällt wegen Personalmangel aber regelmäßig aus.",
+            en: "The four-eyes principle is intended, but regularly drops out because of staff shortages.",
           },
         },
       ],
@@ -189,14 +188,36 @@ const project: Project = {
     {
       id: "design",
       nav: { de: "Design", en: "Design" },
-      title: { de: "Vom Entwurf zum Gerät", en: "From draft to device" },
+      title: { de: "Von der Idee zum Gerät", en: "From idea to device" },
       text: [
         {
-          de: "Das Interface entwickelte sich von einer Tabelle zum digitalen Dispenser, der so ausgerichtet ist wie der echte. Das Gehäuse entstand erst aus Pappe und Holz, dann als geschwungener Bügel, der die Hände zum Befüllen frei lässt.",
-          en: "The interface evolved from a table to a digital dispenser oriented like the real one. The housing started in cardboard and wood, then became a curved arm that leaves the hands free for filling.",
+          de: "Wir sammelten Konzeptideen auf Post-its – von einem Redesign der Pflegesoftware über eine AR-Brille bis zum autonomen Medikamentenwagen. Vollautomatische Lösungen hätten das Problem nur verlagert, also setzten wir auf einen Assistenten, der beim Befüllen mitschaut. Erste Skizzen klärten, wo Kamera, Bildschirm und Dispenser sitzen.",
+          en: "We collected concept ideas on sticky notes – from a redesign of the care software and AR glasses to an autonomous medication cart. Fully automated solutions would only have moved the problem, so we chose an assistant that watches while the nurse fills. First sketches worked out where camera, screen and dispenser sit.",
+        },
+        {
+          de: "Das Interface entwickelte sich von einer Tabelle zum digitalen Dispenser, der so ausgerichtet ist wie der echte. Das Gehäuse entstand erst aus Pappe und Holz, dann als 3D-gedruckter Bügel, der die Hände zum Befüllen frei lässt.",
+          en: "The interface evolved from a table to a digital dispenser oriented like the real one. The housing started in cardboard and wood, then became a 3D-printed arm that leaves the hands free for filling.",
         },
       ],
       images: [
+        {
+          src: "/img/cura/concept-ideas.webp",
+          w: 1720,
+          h: 1840,
+          alt: {
+            de: "Konzeptideen auf Post-its: Software-Redesign, Mediscan, Medibox, Medivision und weitere",
+            en: "Concept ideas on sticky notes: software redesign, Mediscan, Medibox, Medivision and more",
+          },
+        },
+        {
+          src: "/img/cura/concept-sketch.webp",
+          w: 630,
+          h: 634,
+          alt: {
+            de: "Skizzen von Gerätevarianten mit Kamera, Bildschirm und Dispenser",
+            en: "Sketches of device variants with camera, screen and dispenser",
+          },
+        },
         {
           src: "/img/cura/process-interface.webp",
           w: 2000,
@@ -213,6 +234,71 @@ const project: Project = {
           alt: {
             de: "Finales Gehäuse neben dem ersten Modell aus Pappe und Holz",
             en: "Final housing next to the first cardboard and wood model",
+          },
+        },
+      ],
+    },
+    {
+      id: "test",
+      nav: { de: "Usability Test", en: "Usability test" },
+      title: { de: "Getestet, wo gestellt wird", en: "Tested where the work happens" },
+      text: [
+        {
+          de: "Wir haben den Prototyp im Dienstzimmer eines Altenheims getestet – mit einer Pflegefachkraft, die seit sieben Jahren Dispenser befüllt und kontrolliert. Statt Tabletten nutzten wir M&M’s, die Aufgaben kamen aus ihrem Alltag: Schicht starten, Dispenser befüllen, einen Herstellerwechsel eintragen und auf einen absichtlich falsch einsortierten Wirkstoff reagieren. Zwei Kameras zeichneten Hände und Gesicht auf, eine Person steuerte den Prototyp per Wizard of Oz.",
+          en: "We tested the prototype in the staff room of a care home – with a nurse who has filled and checked dispensers for seven years. We used M&M’s instead of tablets, and the tasks came from her daily work: start the shift, fill a dispenser, record a change of manufacturer and react to a tablet deliberately put in the wrong compartment. Two cameras recorded hands and face, and one of us ran the prototype using the Wizard of Oz method.",
+        },
+        {
+          de: "Der Test war so wertvoll, weil er Dinge zeigte, die wir am Schreibtisch nie bemerkt hätten. Die Pflegekraft stellte den Dispenser sofort hochkant hin – so befüllt sie im Alltag reihenweise nach Einnahmezeit und behält Name und Wochentage im Blick. Diese Ausrichtung haben wir ins finale Design übernommen. Gleichzeitig bestätigte sie, dass ein ganz neuer, digitaler Medikationsplan verstanden wird.",
+          en: "The test was so valuable because it showed things we would never have noticed at our desks. The nurse immediately placed the dispenser upright – that is how she fills row by row by time of day while keeping the name and weekdays in view. We adopted this orientation in the final design. At the same time she confirmed that a completely new, digital medication plan is understood.",
+        },
+      ],
+      insights: [
+        {
+          title: { de: "Der Dispenser steht hochkant", en: "The dispenser stands upright" },
+          text: {
+            de: "Das passt zur gewohnten Befüllung nach Einnahmezeit – das Interface folgt jetzt dieser Ausrichtung.",
+            en: "It matches the familiar way of filling by time of day – the interface now follows this orientation.",
+          },
+        },
+        {
+          title: { de: "Fehler brauchen einen nächsten Schritt", en: "Errors need a next step" },
+          text: {
+            de: "Die Fehlermeldung wurde verstanden, aber sie suchte, wie man sie schließt. Jetzt führt cura Schritt für Schritt durch die Korrektur.",
+            en: "The error message was understood, but she looked for a way to close it. Now cura guides through the correction step by step.",
+          },
+        },
+        {
+          title: { de: "Jede Aktion braucht Feedback", en: "Every action needs feedback" },
+          text: {
+            de: "Nach einer Änderung war unklar, ob sie gespeichert ist. Eine klare Bestätigung schafft Sicherheit.",
+            en: "After a change it was unclear whether it was saved. A clear confirmation creates certainty.",
+          },
+        },
+      ],
+      quote: {
+        text: {
+          de: "Da sieht man das auf einen Blick. Vor allem wenn man im Urlaub ist, weil solche Informationen gehen in der Übergabe unter.",
+          en: "You can see it at a glance. Especially when you've been on holiday, because that kind of information gets lost in the handover.",
+        },
+        source: { de: "Pflegefachkraft im Usability Test", en: "Nurse in the usability test" },
+      },
+      images: [
+        {
+          src: "/img/cura/testing.webp",
+          w: 1500,
+          h: 2000,
+          alt: {
+            de: "Testaufbau im Dienstzimmer: Kamera vor dem Prototyp, daneben Schalen mit M&M’s",
+            en: "Test set-up in the staff room: camera in front of the prototype, bowls of M&M’s next to it",
+          },
+        },
+        {
+          src: "/img/cura/prototype.webp",
+          w: 2000,
+          h: 1500,
+          alt: {
+            de: "Prototyp mit Tablet, Wochen-Dispenser und Schalen mit M&M’s auf einem runden Tisch",
+            en: "Prototype with tablet, weekly dispenser and bowls of M&M’s on a round table",
           },
         },
       ],

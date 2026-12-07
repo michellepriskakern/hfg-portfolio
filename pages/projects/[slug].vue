@@ -58,7 +58,21 @@ onMounted(() => {
   onScroll();
 });
 
+/* --- Lightbox: Bild anklicken = groß ansehen --- */
+const zoom = ref<{ src: string; alt: string } | null>(null);
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === "Escape") zoom.value = null;
+};
+watch(zoom, (z) => {
+  if (!import.meta.client) return;
+  document.documentElement.style.overflow = z ? "hidden" : "";
+  if (z) window.addEventListener("keydown", onKey);
+  else window.removeEventListener("keydown", onKey);
+});
+
 onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKey);
+  document.documentElement.style.overflow = "";
   io?.disconnect();
   window.removeEventListener("scroll", onScroll);
 });
@@ -204,9 +218,9 @@ onBeforeUnmount(() => {
 
           <div v-if="c.images?.length" class="blk-full figures" :class="{ 'figures--single': c.images.length === 1 }">
             <figure v-for="img in c.images" :key="img.src" v-reveal>
-              <div class="img-frame">
+              <button type="button" class="img-frame zoomable" :aria-label="(lang === 'de' ? 'Bild vergrößern: ' : 'Enlarge image: ') + t(img.alt)" @click="zoom = { src: img.src, alt: t(img.alt) }">
                 <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
-              </div>
+              </button>
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
             </figure>
           </div>
@@ -246,6 +260,15 @@ onBeforeUnmount(() => {
     </div>
 
     <NextProjects :current="project.slug" />
+
+    <Teleport to="body">
+      <Transition name="lb">
+        <div v-if="zoom" class="lightbox" role="dialog" aria-modal="true" :aria-label="zoom.alt" @click="zoom = null">
+          <img :src="zoom.src" :alt="zoom.alt" />
+          <button type="button" class="lightbox-close" :aria-label="lang === 'de' ? 'Schließen' : 'Close'" @click.stop="zoom = null">×</button>
+        </div>
+      </Transition>
+    </Teleport>
   </article>
 </template>
 
@@ -554,5 +577,66 @@ onBeforeUnmount(() => {
   .blk-title {
     margin-top: 0;
   }
+}
+
+/* ---------- Bilder vergrößern ---------- */
+.zoomable {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.zoomable img {
+  transition: opacity 0.2s ease;
+}
+.zoomable:hover img {
+  opacity: 0.92;
+}
+.zoomable:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+</style>
+
+<style>
+/* Lightbox liegt per Teleport im body, daher nicht scoped */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(255, 255, 255, 0.97);
+  cursor: zoom-out;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 2rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.lb-enter-active,
+.lb-leave-active {
+  transition: opacity 0.2s ease;
+}
+.lb-enter-from,
+.lb-leave-to {
+  opacity: 0;
 }
 </style>
