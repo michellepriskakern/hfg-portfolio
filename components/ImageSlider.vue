@@ -123,8 +123,8 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 }
 .slider-dot {
   width: 10px;
-  height: 3px;
-  padding: 6px 0;
+  height: 15px;
+  padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
