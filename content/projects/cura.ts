@@ -143,40 +143,45 @@ const project: Project = {
     {
       id: "prozess",
       nav: { de: "Prozess", en: "Process" },
-      title: { de: "Nicht die Kompetenz ist das Problem", en: "Competence is not the problem" },
+      title: { de: "Vom Zuhause ins Pflegeheim", en: "From home to the care home" },
       text: [
         {
-          de: "Nach einem AI Design Sprint haben wir Pflegekräfte im Altenheim beim Stellen begleitet und interviewt. Den Assistenten testeten wir als Paper Prototype mit einer Pflegekraft in einem Pflegeheim in Schwäbisch Gmünd.",
-          en: "After an AI design sprint we shadowed and interviewed nurses in a care home. We tested the assistant as a paper prototype with a nurse in a care home in Schwäbisch Gmünd.",
+          de: "Im einwöchigen Design Sprint ging es zuerst um ältere Menschen, die ihre Medikamente zu Hause selbst in Dispenser sortieren. Die Interviews zeigten: Das Befüllen ist fehleranfällig, ähnliche Tabletten werden verwechselt, und Änderungen im Plan verunsichern. Hier haben wir das Potenzial des Themas entdeckt.",
+          en: "Our one-week design sprint first looked at older people who sort their own medication into dispensers at home. The interviews showed that filling is error-prone, similar tablets get mixed up and changes to the plan cause uncertainty. This is where we saw the potential of the topic.",
+        },
+        {
+          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer – also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. Im St. Ludwig Haus in Schwäbisch Gmünd und im Haus Elim in Leutenbach haben wir hospitiert und Pflegefachkräfte interviewt. Den Prototyp testeten wir schließlich im Dienstzimmer eines Altenheims in Schwäbisch Gmünd.",
+          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater – so we looked at the medication process in care homes. At St. Ludwig Haus in Schwäbisch Gmünd and Haus Elim in Leutenbach we shadowed and interviewed nurses. Finally, we tested the prototype in the staff room of a care home in Schwäbisch Gmünd.",
         },
       ],
       methods: [
         { de: "Design Sprint", en: "Design sprint" },
-        { de: "Shadowing", en: "Shadowing" },
         { de: "Interviews", en: "Interviews" },
-        { de: "Crazy 8s", en: "Crazy 8s" },
-        { de: "Wizard of Oz", en: "Wizard of Oz" },
+        { de: "GenAI Sprint", en: "GenAI sprint" },
+        { de: "Hospitation", en: "Shadowing" },
+        { de: "Experteninterviews", en: "Expert interviews" },
+        { de: "Usability Test", en: "Usability test" },
       ],
       insights: [
         {
-          title: { de: "Der Kontext macht Fehler", en: "The context causes errors" },
+          title: { de: "Das Befüllen ist die Fehlerquelle", en: "Filling is where errors happen" },
           text: {
-            de: "Zeitdruck, Unterbrechungen und Personalmangel – nicht fehlendes Wissen.",
-            en: "Time pressure, interruptions and staff shortages – not a lack of knowledge.",
+            de: "Zu Hause wie im Heim: Jede Tablette dem richtigen Fach zuzuordnen braucht volle Konzentration.",
+            en: "At home and in the care home alike, matching every tablet to the right compartment takes full concentration.",
           },
         },
         {
-          title: { de: "Medienbrüche kosten Aufmerksamkeit", en: "Media breaks cost attention" },
+          title: { de: "Unterbrechungen gehören zum Alltag", en: "Interruptions are part of the job" },
           text: {
-            de: "Der Blick springt zwischen Papierplan, Laptop und Dispenser.",
-            en: "Attention jumps between paper plan, laptop and dispenser.",
+            de: "Im Pflegeheim wurde die Kontrolle immer wieder durch Telefonate unterbrochen. Personalmangel verstärkt das Risiko.",
+            en: "In the care home, checking was interrupted again and again by phone calls. Staff shortages increase the risk.",
           },
         },
         {
           title: { de: "Fehler brauchen einen nächsten Schritt", en: "Errors need a next step" },
           text: {
-            de: "Im Test wurde klar: Eine Meldung muss zeigen, was jetzt zu tun ist.",
-            en: "The test made it clear: a message has to show what to do next.",
+            de: "Im Test suchte die Pflegekraft nach einem Weg, die Fehlermeldung zu schließen, statt das Fach zu korrigieren.",
+            en: "In the test, the nurse looked for a way to close the error message instead of correcting the compartment.",
           },
         },
       ],
