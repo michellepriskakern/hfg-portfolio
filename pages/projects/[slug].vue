@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { findProject } from "~/content/projects";
 import { site } from "~/content/site";
+import type { Img } from "~/content/types";
 
 const route = useRoute();
 const { t, lang } = useLang();
@@ -35,13 +36,13 @@ const sections = computed(() => [
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
 const activeChapter = ref(project.intro || !project.problem ? "intro" : "problem");
-const progress = ref(0);
+const activeIndex = computed(() => Math.max(0, sections.value.findIndex((s) => s.id === activeChapter.value)));
+/* Mitlaufende Anzeige erst, wenn der Kopf aus dem Bild ist */
+const pastHead = ref(false);
 let io: IntersectionObserver | undefined;
 
 const onScroll = () => {
-  const doc = document.documentElement;
-  const max = doc.scrollHeight - window.innerHeight;
-  progress.value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  pastHead.value = window.scrollY > window.innerHeight * 0.75;
 };
 
 onMounted(() => {
@@ -56,12 +57,25 @@ onMounted(() => {
   document.querySelectorAll<HTMLElement>("[data-chapter]").forEach((el) => io?.observe(el));
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  /* Platz für die mitlaufende Abschnittsanzeige beim Springen per Anker */
+  document.documentElement.style.scrollPaddingTop = "calc(var(--nav-h) + 4.5rem)";
 });
 
-/* --- Lightbox: Bild anklicken = groß ansehen --- */
-const zoom = ref<{ src: string; alt: string } | null>(null);
+/* --- Lightbox: Bild anklicken = groß ansehen, mit Pfeilen blättern --- */
+const zoom = ref<{ images: Img[]; index: number } | null>(null);
+const zoomImg = computed(() => (zoom.value ? zoom.value.images[zoom.value.index] : null));
+const openZoom = (images: Img[], index: number) => {
+  zoom.value = { images, index };
+};
+const step = (d: number) => {
+  if (!zoom.value) return;
+  const n = zoom.value.images.length;
+  zoom.value = { ...zoom.value, index: (zoom.value.index + d + n) % n };
+};
 const onKey = (e: KeyboardEvent) => {
   if (e.key === "Escape") zoom.value = null;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
 };
 watch(zoom, (z) => {
   if (!import.meta.client) return;
@@ -73,14 +87,38 @@ watch(zoom, (z) => {
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKey);
   document.documentElement.style.overflow = "";
+  document.documentElement.style.scrollPaddingTop = "";
   io?.disconnect();
   window.removeEventListener("scroll", onScroll);
 });
 </script>
 
 <template>
-  <article v-if="project" class="project">
-    <div class="progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress})` }" /></div>
+  <article v-if="project" class="project" :style="{ '--p-color': project.color ?? 'var(--color-ink)' }">
+    <!-- Mitlaufende Anzeige: Projekt und aktueller Abschnitt -->
+    <div class="p-sticky" :class="{ 'is-on': pastHead }" aria-hidden="true">
+      <div class="wrap p-sticky-inner">
+        <span class="p-sticky-title">{{ project.title }}</span>
+        <span class="p-sticky-sec">
+          <Transition name="sec" mode="out-in">
+            <span :key="activeChapter">{{ nr(activeIndex) }} {{ sections[activeIndex]?.nav }}</span>
+          </Transition>
+        </span>
+      </div>
+    </div>
+
+    <!-- Indikator rechts: ein Strich pro Abschnitt, aktiver Strich lang -->
+    <nav class="p-rail" :class="{ 'is-on': pastHead }" :aria-label="lang === 'de' ? 'Abschnitte' : 'Sections'">
+      <a
+        v-for="(sec, i) in sections"
+        :key="sec.id"
+        :href="'#' + sec.id"
+        :class="{ 'is-active': activeChapter === sec.id, 'is-done': i < activeIndex }"
+        :aria-current="activeChapter === sec.id ? 'step' : undefined"
+      >
+        <span class="p-rail-label">{{ sec.nav }}</span>
+      </a>
+    </nav>
 
     <!-- ============ Kopf ============ -->
     <header class="wrap p-head">
@@ -216,9 +254,10 @@ onBeforeUnmount(() => {
             <footer v-if="c.quote.source" class="label">{{ t(c.quote.source) }}</footer>
           </blockquote>
 
-          <div v-if="c.images?.length" class="blk-full figures" :class="{ 'figures--single': c.images.length === 1 }">
-            <figure v-for="img in c.images" :key="img.src" v-reveal>
-              <button type="button" class="img-frame zoomable" :aria-label="(lang === 'de' ? 'Bild vergrößern: ' : 'Enlarge image: ') + t(img.alt)" @click="zoom = { src: img.src, alt: t(img.alt) }">
+          <ImageSlider v-if="c.images && c.images.length > 1" v-reveal class="blk-full" :images="c.images" @open="(i) => openZoom(c.images!, i)" />
+          <div v-else-if="c.images?.length" class="blk-full figures figures--single">
+            <figure v-for="(img, k) in c.images" :key="img.src" v-reveal>
+              <button type="button" class="img-frame zoomable" :aria-label="(lang === 'de' ? 'Bild vergrößern: ' : 'Enlarge image: ') + t(img.alt)" @click="openZoom(c.images!, k)">
                 <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
               </button>
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
@@ -263,9 +302,14 @@ onBeforeUnmount(() => {
 
     <Teleport to="body">
       <Transition name="lb">
-        <div v-if="zoom" class="lightbox" role="dialog" aria-modal="true" :aria-label="zoom.alt" @click="zoom = null">
-          <img :src="zoom.src" :alt="zoom.alt" />
+        <div v-if="zoom && zoomImg" class="lightbox" role="dialog" aria-modal="true" :aria-label="t(zoomImg.alt)" @click="zoom = null">
+          <img :key="zoomImg.src" :src="zoomImg.src" :alt="t(zoomImg.alt)" />
           <button type="button" class="lightbox-close" :aria-label="lang === 'de' ? 'Schließen' : 'Close'" @click.stop="zoom = null">×</button>
+          <template v-if="zoom.images.length > 1">
+            <button type="button" class="lightbox-arrow lightbox-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click.stop="step(-1)">←</button>
+            <button type="button" class="lightbox-arrow lightbox-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click.stop="step(1)">→</button>
+            <span class="lightbox-count">{{ zoom.index + 1 }} / {{ zoom.images.length }}</span>
+          </template>
         </div>
       </Transition>
     </Teleport>
@@ -273,19 +317,110 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.progress {
+/* ---------- Mitlaufende Abschnittsanzeige ---------- */
+.p-sticky {
   position: fixed;
   inset: var(--nav-h) 0 auto 0;
-  height: 2px;
-  z-index: 49;
+  z-index: 45;
+  background: var(--color-paper);
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 0.35s var(--ease-fluid), transform 0.45s var(--ease-fluid);
 }
-.progress span {
+.p-sticky.is-on {
+  opacity: 1;
+  transform: none;
+}
+.p-sticky-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.85rem;
+}
+.p-sticky-title {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--p-color);
+}
+.p-sticky-sec {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+.sec-enter-active,
+.sec-leave-active {
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-fluid);
+}
+.sec-enter-from {
+  opacity: 0;
+  transform: translateY(0.4em);
+}
+.sec-leave-to {
+  opacity: 0;
+  transform: translateY(-0.4em);
+}
+
+/* ---------- Indikator rechts ---------- */
+.p-rail {
+  position: fixed;
+  right: clamp(0.5rem, 1.3vw, 1.25rem);
+  top: 50%;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-fluid);
+}
+.p-rail.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.p-rail a {
+  position: relative;
   display: block;
-  height: 100%;
-  background: var(--color-accent);
-  transform-origin: left;
-  transform: scaleX(0);
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--color-line);
+  transition: height 0.45s var(--ease-fluid), background 0.3s;
+}
+.p-rail a::before {
+  content: "";
+  position: absolute;
+  inset: -3px -10px;
+}
+.p-rail a.is-done {
+  background: color-mix(in srgb, var(--p-color) 35%, var(--color-line));
+}
+.p-rail a.is-active {
+  height: 38px;
+  background: var(--p-color);
+}
+.p-rail-label {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translate(0.4rem, -50%);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  padding: 0.15rem 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.3s var(--ease-fluid);
+}
+.p-rail a:hover .p-rail-label,
+.p-rail a:focus-visible .p-rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 /* ---------- Kopf ---------- */
@@ -538,7 +673,7 @@ onBeforeUnmount(() => {
   .p-index {
     display: block;
     position: sticky;
-    top: calc(var(--nav-h) + 2rem);
+    top: calc(var(--nav-h) + 6rem);
   }
   .p-index ol {
     display: grid;
@@ -548,7 +683,7 @@ onBeforeUnmount(() => {
     display: flex;
     gap: 0.75rem;
     padding: 0.3rem 0;
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--color-muted);
     transition: color 0.3s var(--ease-fluid), transform 0.4s var(--ease-fluid);
   }
@@ -564,6 +699,8 @@ onBeforeUnmount(() => {
   }
   .p-index a.is-active {
     transform: translateX(0.5rem);
+    color: var(--p-color);
+    font-weight: 600;
   }
   .p-index a.is-active .p-index-nr::before {
     content: "[";
@@ -630,6 +767,36 @@ onBeforeUnmount(() => {
   border: 0;
   cursor: pointer;
   color: inherit;
+}
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.lightbox-arrow:hover {
+  border-color: var(--color-ink);
+}
+.lightbox-arrow--prev {
+  left: clamp(0.5rem, 2vw, 1.5rem);
+}
+.lightbox-arrow--next {
+  right: clamp(0.5rem, 2vw, 1.5rem);
+}
+.lightbox-count {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--color-muted);
 }
 .lb-enter-active,
 .lb-leave-active {
