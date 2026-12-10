@@ -59,6 +59,8 @@ export interface Project {
   questionZero?: L;
   /** Kapitel-id, nach dem die Question Zero erscheint; ohne Angabe direkt nach dem Problem */
   questionAfter?: string;
+  /** Question Zero nicht im Index zeigen; beim Scrollen wird dieses Kapitel markiert */
+  questionParent?: string;
   chapters: Chapter[];
   youtubeId?: string;
   /** Video statt Bild als Header oben auf der Projektseite */
