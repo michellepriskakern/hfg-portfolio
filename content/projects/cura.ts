@@ -101,12 +101,12 @@ const project: Project = {
       title: { de: "Ein zweites Paar Augen am Arbeitsplatz", en: "A second pair of eyes at the workstation" },
       text: [
         {
-          de: "cura steht dort, wo Medikamente gestellt werden, und begleitet die Pflegekraft, statt sie zu ersetzen. Das System besteht aus einer Sensorfläche, die den Dispenser per NFC erkennt, einer Kamera mit KI-gestützter Tablettenerkennung und einem Interface, das mit der elektronischen Patientenakte verbunden ist.",
-          en: "cura sits where medication is prepared and supports the nurse instead of replacing her. The system consists of a sensor surface that recognises the dispenser via NFC, a camera with AI-based tablet recognition and an interface connected to the electronic patient record.",
+          de: "cura steht dort, wo Medikamente gestellt werden, und begleitet die Pflegekraft, statt sie zu ersetzen. Das System besteht aus einer Sensorfläche, die den Dispenser per NFC erkennt, einer Kamera mit KI-gestützter Tablettenerkennung und einem Bildschirm, der durch den Prozess führt.",
+          en: "cura sits where medication is prepared and supports the nurse instead of replacing her. The system consists of a sensor surface that recognises the dispenser via NFC, a camera with AI-based tablet recognition and a screen that guides through the process.",
         },
         {
-          de: "Die Kontrolle passiert direkt beim Befüllen, ohne zusätzlichen Arbeitsschritt. Der Startbildschirm zeigt den Fortschritt der Schicht und neue Änderungen vom Arzt, in der Bewohnerübersicht ist sofort markiert, bei wem sich der Plan geändert hat. Zum Schluss wird alles automatisch dokumentiert.",
-          en: "Checking happens while filling, without an extra step. The home screen shows the shift's progress and new changes from the doctor, and the resident overview marks straight away whose plan has changed. At the end, everything is documented automatically.",
+          de: "cura ist mit der elektronischen Bewohnerakte des Pflegeheims verbunden und greift dadurch auf aktuelle Bewohner- und Medikationsdaten zu. Änderungen durch Ärzte werden automatisch synchronisiert und direkt im System angezeigt. Voraussetzung dafür ist eine zuverlässige und fehlerfreie Funktion der E-Akte sowie eine kontinuierliche Aktualisierung der hinterlegten Daten.",
+          en: "cura is connected to the care home's electronic resident record and so accesses up-to-date resident and medication data. Changes made by doctors are synchronised automatically and shown in the system straight away. This requires the electronic record to work reliably and without errors, and the stored data to be kept up to date continuously.",
         },
       ],
       images: [
@@ -137,8 +137,8 @@ const project: Project = {
       title: { de: "Ein Schritt nach dem anderen", en: "One step at a time" },
       text: [
         {
-          de: "Sobald ein Dispenser auf der Sensorfläche steht, startet der Befüllprozess von selbst. cura bestätigt Bewohner:in und Zeitraum, etwa wenn wegen eines Reha-Aufenthalts nur für wenige Tage gestellt wird.",
-          en: "As soon as a dispenser is placed on the sensor surface, filling starts by itself. cura confirms the resident and the period, for example when medication is only needed for a few days because of a rehab stay.",
+          de: "Sobald ein Dispenser auf die Sensorfläche gestellt wird, erkennt das System die zugehörigen Bewohnerdaten und zeigt den aktuellen Medikationsplan an. Während des Befüllens überprüft eine integrierte Kamera die eingelegten Tabletten und weist direkt auf Abweichungen hin, zum Beispiel auf fehlende, zu viele oder falsch einsortierte Medikamente.",
+          en: "As soon as a dispenser is placed on the sensor surface, the system recognises the resident and shows the current medication plan. While filling, an integrated camera checks the tablets and points out deviations straight away, for example missing, extra or misplaced medication.",
         },
         {
           de: "Der Medikationsplan passt sich dem aktuellen Schritt an: Ein Medikament steht im Fokus, daneben zeigt ein digitales Abbild des Dispensers Fächer und Dosierung. Die kräftigen Farben der echten Becher haben wir bewusst nicht übernommen, weil Farbe im Interface für Fehlermeldungen reserviert ist.",
@@ -182,12 +182,16 @@ const project: Project = {
       title: { de: "Fehler dort zeigen, wo sie passieren", en: "Showing errors where they happen" },
       text: [
         {
-          de: "cura unterscheidet drei Fehler: falsches Medikament, falsches Fach und falsche Dosierung. Erkennt die Kamera eine Abweichung, legt sich eine Meldung über den Plan. Sie zeigt, welche Tablette erkannt wurde, welche erwartet war und in welchem Fach der Fehler liegt.",
-          en: "cura distinguishes three errors: wrong medication, wrong compartment and wrong dosage. When the camera detects a deviation, a message appears over the plan. It shows which tablet was detected, which one was expected and which compartment is affected.",
+          de: "Fehler werden direkt während des Befüllprozesses erkannt und sofort auf dem Display angezeigt. So kann die Pflegefachkraft die Abweichung nachvollziehen und korrigieren, bevor es weitergeht. cura unterscheidet drei Fehler: falsches Medikament, falsches Fach und falsche Dosierung.",
+          en: "Errors are detected during filling and shown on the display immediately, so the nurse can understand and correct the deviation before continuing. cura distinguishes three errors: wrong medication, wrong compartment and wrong dosage.",
         },
         {
-          de: "Die Meldung verschwindet, sobald die Tablette im Dispenser korrigiert ist. So geht der Befüllprozess nie mit einem Fehler weiter. Über mehrere Varianten haben wir Farbe, Gewichtung und Anordnung angepasst, bis „Erkannt“ und „Erwartet“ auf einen Blick zu unterscheiden waren.",
-          en: "The message disappears as soon as the tablet is corrected in the dispenser, so filling never continues with an error. Across several variants we adjusted colour, emphasis and layout until “detected” and “expected” could be told apart at a glance.",
+          de: "Dahinter steckt die Kamera über dem Dispenser. Ein KI-Modell wertet ihr Bild aus und gleicht jede Tablette anhand von Form und Farbe mit den hinterlegten Merkmalen der Medikamente ab. Passt eine Tablette mit hoher Wahrscheinlichkeit nicht zum Plan, meldet cura eine Abweichung.",
+          en: "Behind this is the camera above the dispenser. An AI model analyses its image and compares every tablet by shape and colour with the stored characteristics of the medication. If a tablet is very likely not to match the plan, cura reports a deviation.",
+        },
+        {
+          de: "Die Meldung führt Schritt für Schritt durch die Korrektur. Sie zeigt, welches Fach betroffen ist, welcher Fehler vorliegt und was als Nächstes zu tun ist. Sobald die Tablette im Dispenser korrigiert ist, verschwindet sie. So geht der Befüllprozess nie mit einem Fehler weiter.",
+          en: "The message guides step by step through the correction. It shows which compartment is affected, what the error is and what to do next. As soon as the tablet is corrected in the dispenser, it disappears, so filling never continues with an error.",
         },
       ],
       images: [
@@ -200,35 +204,13 @@ const project: Project = {
             en: "Error message “Wrong medication detected” with correction steps",
           },
         },
-      ],
-    },
-    {
-      id: "technik",
-      sub: true,
-      nav: { de: "Technik", en: "Technology" },
-      title: { de: "Was im Gerät steckt", en: "What is inside the device" },
-      text: [
-        {
-          de: "Unter jeder Tablettenbox klebt ein NFC-Tag mit einer Patienten-ID. Ein ESP32 mit RC522-Modul liest ihn aus, ein Python-Skript öffnet daraufhin automatisch den passenden Medikationsplan im Prototyp. In 15 von 15 Testdurchläufen hat das zuverlässig funktioniert.",
-          en: "Each tablet box carries an NFC tag with a patient ID on its underside. An ESP32 with an RC522 module reads it, and a Python script then automatically opens the matching medication plan in the prototype. This worked reliably in 15 out of 15 test runs.",
-        },
-        {
-          de: "Für die Tablettenerkennung sitzt eine OAK-D Pro Wide Kamera über dem Dispenser. Wir haben zwei KI-Ansätze erprobt: ein eigenes YOLOv8-Modell, trainiert auf einem in Roboflow annotierten Datensatz mit M&M’s als Tabletten, und ein multimodales Sprachmodell (Gemini) für die Farb- und Formerkennung.",
-          en: "For tablet recognition, an OAK-D Pro Wide camera sits above the dispenser. We tried two AI approaches: our own YOLOv8 model, trained on a dataset annotated in Roboflow with M&M’s standing in for tablets, and a multimodal language model (Gemini) for colour and shape recognition.",
-        },
-        {
-          de: "Beide erkannten die Becher nahezu perfekt, die Tabletten selbst aber kaum. Der Grund lag im Aufbau: Schatten der Becherwände, eine zu niedrige, unbeleuchtete Kamera und zu wenige Trainingsbilder. Als Nächstes braucht es deshalb mehr Trainingsdaten, schattenfreies Licht, eine höhere Kameraposition und die Anbindung an die elektronische Patientenakte über den Standard HL7 FHIR.",
-          en: "Both recognised the cups almost perfectly, but hardly the tablets themselves. The reason was the set-up: shadows from the cup walls, a camera placed too low without lighting, and too few training images. The next steps are therefore more training data, shadow-free lighting, a higher camera position and a connection to the electronic patient record via the HL7 FHIR standard.",
-        },
-      ],
-      images: [
         {
           src: "/img/cura/detection.webp",
           w: 1906,
           h: 914,
           alt: {
-            de: "Annotation in Roboflow mit Live-Kamerabild des Dispensers und erkannten Bechern",
-            en: "Annotation in Roboflow with a live camera image of the dispenser and detected cups",
+            de: "Kamerabild des Dispensers mit KI-Erkennung der Fächer, Annotation in Roboflow",
+            en: "Camera image of the dispenser with AI detection of the compartments, annotation in Roboflow",
           },
         },
       ],
