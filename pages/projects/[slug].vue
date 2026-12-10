@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { findProject } from "~/content/projects";
 import { site } from "~/content/site";
-import type { Img } from "~/content/types";
 
 const route = useRoute();
 const { t, lang } = useLang();
@@ -36,7 +35,6 @@ const sections = computed(() => [
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
 const activeChapter = ref(project.intro || !project.problem ? "intro" : "problem");
-const activeIndex = computed(() => Math.max(0, sections.value.findIndex((s) => s.id === activeChapter.value)));
 /* Mitlaufende Anzeige erst, wenn der Kopf aus dem Bild ist */
 const pastHead = ref(false);
 let io: IntersectionObserver | undefined;
@@ -61,32 +59,7 @@ onMounted(() => {
   document.documentElement.style.scrollPaddingTop = "calc(var(--nav-h) + 4.5rem)";
 });
 
-/* --- Lightbox: Bild anklicken = groß ansehen, mit Pfeilen blättern --- */
-const zoom = ref<{ images: Img[]; index: number } | null>(null);
-const zoomImg = computed(() => (zoom.value ? zoom.value.images[zoom.value.index] : null));
-const openZoom = (images: Img[], index: number) => {
-  zoom.value = { images, index };
-};
-const step = (d: number) => {
-  if (!zoom.value) return;
-  const n = zoom.value.images.length;
-  zoom.value = { ...zoom.value, index: (zoom.value.index + d + n) % n };
-};
-const onKey = (e: KeyboardEvent) => {
-  if (e.key === "Escape") zoom.value = null;
-  if (e.key === "ArrowRight") step(1);
-  if (e.key === "ArrowLeft") step(-1);
-};
-watch(zoom, (z) => {
-  if (!import.meta.client) return;
-  document.documentElement.style.overflow = z ? "hidden" : "";
-  if (z) window.addEventListener("keydown", onKey);
-  else window.removeEventListener("keydown", onKey);
-});
-
 onBeforeUnmount(() => {
-  window.removeEventListener("keydown", onKey);
-  document.documentElement.style.overflow = "";
   document.documentElement.style.scrollPaddingTop = "";
   io?.disconnect();
   window.removeEventListener("scroll", onScroll);
@@ -95,15 +68,10 @@ onBeforeUnmount(() => {
 
 <template>
   <article v-if="project" class="project" :style="{ '--p-color': project.color ?? 'var(--color-ink)' }">
-    <!-- Mitlaufende Anzeige: Projekt und aktueller Abschnitt -->
+    <!-- Mitlaufende Anzeige: nur Projekttitel (Abschnitt steht im Index links) -->
     <div class="p-sticky" :class="{ 'is-on': pastHead }" aria-hidden="true">
       <div class="wrap p-sticky-inner">
         <span class="p-sticky-title">{{ project.title }}</span>
-        <span class="p-sticky-sec">
-          <Transition name="sec" mode="out-in">
-            <span :key="activeChapter">{{ nr(activeIndex) }} {{ sections[activeIndex]?.nav }}</span>
-          </Transition>
-        </span>
       </div>
     </div>
 
@@ -144,20 +112,12 @@ onBeforeUnmount(() => {
     <!-- Header: Video (Klick zum Laden) oder Bild -->
     <figure v-if="project.heroVideo && project.youtubeId" class="wrap p-hero">
       <VideoEmbed :id="project.youtubeId" :title="project.title + ' Video'" :poster="project.videoPoster ?? project.hero.src" direct />
-      <figcaption class="p-context">
-        <span class="label bracket">{{ t(site.ui.context) }}</span>
-        <span>{{ t(project.context) }}</span>
-      </figcaption>
     </figure>
     <figure v-else class="wrap p-hero">
       <div class="img-frame p-hero-frame">
         <img v-parallax="0.07" :src="project.hero.src" :width="project.hero.w" :height="project.hero.h" :alt="t(project.hero.alt)" fetchpriority="high" />
       </div>
       <p v-if="project.hero.caption" class="label p-cap">{{ t(project.hero.caption) }}</p>
-      <figcaption class="p-context">
-        <span class="label bracket">{{ t(site.ui.context) }}</span>
-        <span>{{ t(project.context) }}</span>
-      </figcaption>
     </figure>
 
     <!-- ============ Inhalt: Index links, Spalte rechts (Aufbau nach timbluthardt.de/spot) ============ -->
@@ -242,12 +202,12 @@ onBeforeUnmount(() => {
             <footer v-if="c.quote.source" class="label">{{ t(c.quote.source) }}</footer>
           </blockquote>
 
-          <ImageSlider v-if="c.images && c.images.length > 1" v-reveal class="blk-full" :images="c.images" @open="(i) => openZoom(c.images!, i)" />
+          <ImageSlider v-if="c.images && c.images.length > 1" v-reveal class="blk-full" :images="c.images" />
           <div v-else-if="c.images?.length" class="blk-full figures figures--single">
             <figure v-for="(img, k) in c.images" :key="img.src" v-reveal>
-              <button type="button" class="img-frame zoomable" :aria-label="(lang === 'de' ? 'Bild vergrößern: ' : 'Enlarge image: ') + t(img.alt)" @click="openZoom(c.images!, k)">
+              <div class="img-frame">
                 <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
-              </button>
+              </div>
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
             </figure>
           </div>
@@ -288,19 +248,6 @@ onBeforeUnmount(() => {
 
     <NextProjects :current="project.slug" />
 
-    <Teleport to="body">
-      <Transition name="lb">
-        <div v-if="zoom && zoomImg" class="lightbox" role="dialog" aria-modal="true" :aria-label="t(zoomImg.alt)" @click="zoom = null">
-          <img :key="zoomImg.src" :src="zoomImg.src" :alt="t(zoomImg.alt)" />
-          <button type="button" class="lightbox-close" :aria-label="lang === 'de' ? 'Schließen' : 'Close'" @click.stop="zoom = null">×</button>
-          <template v-if="zoom.images.length > 1">
-            <button type="button" class="lightbox-arrow lightbox-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click.stop="step(-1)">←</button>
-            <button type="button" class="lightbox-arrow lightbox-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click.stop="step(1)">→</button>
-            <span class="lightbox-count">{{ zoom.index + 1 }} / {{ zoom.images.length }}</span>
-          </template>
-        </div>
-      </Transition>
-    </Teleport>
   </article>
 </template>
 
@@ -333,22 +280,6 @@ onBeforeUnmount(() => {
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--p-color);
-}
-.p-sticky-sec {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-.sec-enter-active,
-.sec-leave-active {
-  transition: opacity 0.2s ease, transform 0.25s var(--ease-fluid);
-}
-.sec-enter-from {
-  opacity: 0;
-  transform: translateY(0.4em);
-}
-.sec-leave-to {
-  opacity: 0;
-  transform: translateY(-0.4em);
 }
 
 
@@ -408,15 +339,6 @@ onBeforeUnmount(() => {
 }
 .p-meta dd {
   margin-top: 0.3rem;
-}
-.p-context {
-  margin-top: 0.9rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 1rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
 }
 @media (min-width: 900px) {
   .p-meta {
@@ -645,94 +567,5 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ---------- Bilder vergrößern ---------- */
-.zoomable {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none !important;
-  cursor: zoom-in;
-}
-.zoomable img {
-  transition: opacity 0.2s ease;
-}
-.zoomable:hover img {
-  opacity: 0.92;
-}
-.zoomable:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-}
 </style>
 
-<style>
-/* Lightbox liegt per Teleport im body, daher nicht scoped */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1rem, 4vw, 3rem);
-  background: rgba(255, 255, 255, 0.97);
-  cursor: zoom-out;
-}
-.lightbox img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-.lightbox-close {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  font-size: 2rem;
-  line-height: 1;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: inherit;
-}
-.lightbox-arrow {
-  position: absolute;
-  top: 50%;
-  width: 3rem;
-  height: 3rem;
-  transform: translateY(-50%);
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-.lightbox-arrow:hover {
-  border-color: var(--color-ink);
-}
-.lightbox-arrow--prev {
-  left: clamp(0.5rem, 2vw, 1.5rem);
-}
-.lightbox-arrow--next {
-  right: clamp(0.5rem, 2vw, 1.5rem);
-}
-.lightbox-count {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-.lb-enter-active,
-.lb-leave-active {
-  transition: opacity 0.2s ease;
-}
-.lb-enter-from,
-.lb-leave-to {
-  opacity: 0;
-}
-</style>

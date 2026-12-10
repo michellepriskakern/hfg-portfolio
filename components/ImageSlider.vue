@@ -1,10 +1,10 @@
 <script setup lang="ts">
-/* Bildergalerie für Projektkapitel: ein Bild pro Ansicht, wischen oder Pfeile,
-   Indikator unten (aktiver Strich lang), Klick öffnet die Lightbox */
+/* Bildergalerie für Projektkapitel: ein Bild pro Ansicht. Wischen, Pfeile am Rand
+   oder Klick aufs Bild blättert weiter (nach dem letzten wieder zum ersten).
+   Indikator unten: aktives Bild als langer Strich. */
 import type { Img } from "~/content/types";
 
 const props = defineProps<{ images: Img[] }>();
-const emit = defineEmits<{ open: [index: number] }>();
 const { t, lang } = useLang();
 
 const track = ref<HTMLElement | null>(null);
@@ -27,6 +27,9 @@ const go = (i: number) => {
   el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
 };
 
+/* Klick aufs Bild: weiter, am Ende zurück zum Anfang */
+const next = () => go(active.value >= props.images.length - 1 ? 0 : active.value + 1);
+
 onBeforeUnmount(() => cancelAnimationFrame(raf));
 </script>
 
@@ -41,19 +44,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
       @keydown.left.prevent="go(active - 1)"
       @keydown.right.prevent="go(active + 1)"
     >
-      <button
-        v-for="(img, i) in images"
+      <div
+        v-for="img in images"
         :key="img.src"
-        type="button"
         class="slide"
-        :aria-label="(lang === 'de' ? 'Bild vergrößern: ' : 'Enlarge image: ') + t(img.alt)"
-        @click="emit('open', i)"
+        @click="next"
       >
         <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" draggable="false" />
-      </button>
+      </div>
     </div>
-    <button v-if="active > 0" type="button" class="slider-arrow slider-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click="go(active - 1)">←</button>
-    <button v-if="active < images.length - 1" type="button" class="slider-arrow slider-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click="go(active + 1)">→</button>
+    <button v-if="active > 0" type="button" class="slider-arrow slider-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click="go(active - 1)"><svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M1 8 H30 M23 1 L30 8 L23 15" /></svg></button>
+    <button v-if="active < images.length - 1" type="button" class="slider-arrow slider-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click="go(active + 1)"><svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M1 8 H30 M23 1 L30 8 L23 15" /></svg></button>
     </div>
 
     <div class="slider-dots">
@@ -98,7 +99,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
   padding: 0;
   border: 0;
   background: none;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 .slide img {
   display: block;
@@ -108,20 +109,35 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
   height: auto;
   user-select: none;
 }
-/* Pfeile liegen am Bildrand und erscheinen beim Überfahren */
+/* Pfeile liegen am Bildrand und erscheinen beim Überfahren –
+   gleicher dünner Strich wie der Hover-Pfeil im restlichen UI */
 .slider-arrow {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  padding: 0.5rem;
+  display: flex;
+  padding: 0.75rem 0.5rem;
   border: 0;
   background: none;
-  font-size: 2rem;
-  line-height: 1;
   color: var(--color-ink);
   cursor: pointer;
   opacity: 0;
+  transform: translateY(-50%);
   transition: opacity 0.25s, transform 0.35s var(--ease-fluid);
+}
+.slider-arrow svg {
+  display: block;
+  width: 32px;
+  height: 16px;
+}
+.slider-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.slider-arrow--prev svg {
+  transform: scaleX(-1);
 }
 .slider-arrow--prev {
   left: 0.5rem;
