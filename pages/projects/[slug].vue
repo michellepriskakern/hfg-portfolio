@@ -28,12 +28,18 @@ const sections = computed(() => [
   ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
   ...(!project.questionAfter ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
   ...project.chapters.flatMap((c) => [
-    { id: c.id, nav: t(c.nav) },
+    ...(c.sub ? [] : [{ id: c.id, nav: t(c.nav) }]),
     ...(c.id === project.questionAfter ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
   ]),
   ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
 ]);
+/* Übergeordnetes Kapitel eines Unterabschnitts: das letzte Kapitel davor ohne sub */
+const parentOf = (id: string) => {
+  const i = project.chapters.findIndex((c) => c.id === id);
+  for (let k = i - 1; k >= 0; k--) if (!project.chapters[k].sub) return project.chapters[k].id;
+  return undefined;
+};
 const activeChapter = ref(project.intro || !project.problem ? "intro" : "problem");
 /* Mitlaufende Anzeige erst, wenn der Kopf aus dem Bild ist */
 const pastHead = ref(false);
@@ -47,7 +53,8 @@ onMounted(() => {
   io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) activeChapter.value = (e.target as HTMLElement).id;
+        /* Unterabschnitte melden ihr übergeordnetes Kapitel */
+        if (e.isIntersecting) activeChapter.value = (e.target as HTMLElement).dataset.parent || (e.target as HTMLElement).id;
       }
     },
     { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
@@ -170,7 +177,7 @@ onBeforeUnmount(() => {
 
         <!-- Kapitel -->
         <template v-for="c in project.chapters" :key="c.id">
-        <section :id="c.id" data-chapter class="blk">
+        <section :id="c.id" data-chapter :data-parent="c.sub ? parentOf(c.id) : undefined" class="blk">
           <header class="blk-head">
             <p class="label bracket">{{ t(c.nav) }}</p>
             <h2 class="blk-title">{{ t(c.title) }}</h2>

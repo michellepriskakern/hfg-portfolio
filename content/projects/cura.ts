@@ -140,6 +140,7 @@ const project: Project = {
     },
     {
       id: "befuellen",
+      sub: true,
       nav: { de: "Befüllen", en: "Filling" },
       title: { de: "Ein Schritt nach dem anderen", en: "One step at a time" },
       text: [
@@ -175,6 +176,7 @@ const project: Project = {
     },
     {
       id: "fehler",
+      sub: true,
       nav: { de: "Fehlermeldungen", en: "Error messages" },
       title: { de: "Fehler dort zeigen, wo sie passieren", en: "Showing errors where they happen" },
       text: [
@@ -201,6 +203,7 @@ const project: Project = {
     },
     {
       id: "technik",
+      sub: true,
       nav: { de: "Technik", en: "Technology" },
       title: { de: "Was im Gerät steckt", en: "What is inside the device" },
       text: [

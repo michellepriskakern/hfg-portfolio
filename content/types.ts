@@ -20,6 +20,8 @@ export interface Chapter {
   id: string;
   /** Name in der Kapitel-Navigation */
   nav: L;
+  /** Unterabschnitt: erscheint nicht im Index links, zählt dort zum vorherigen Kapitel */
+  sub?: boolean;
   title: L;
   text: L[];
   /** eingesetzte Methoden – erscheinen als Chips */
