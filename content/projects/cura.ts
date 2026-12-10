@@ -111,15 +111,6 @@ const project: Project = {
       ],
       images: [
         {
-          src: "/img/cura/result-done.webp",
-          w: 2000,
-          h: 1125,
-          alt: {
-            de: "cura: Tablet auf weißem Ständer über dem Wochen-Dispenser, daneben Medikamentenpackungen",
-            en: "cura: a tablet on a white stand above the weekly dispenser, medication packs next to it",
-          },
-        },
-        {
           src: "/img/cura/result-home.webp",
           w: 2000,
           h: 1125,
@@ -171,6 +162,15 @@ const project: Project = {
           alt: {
             de: "Hände befüllen den Wochen-Dispenser auf der Sensorfläche von cura",
             en: "Hands filling the weekly dispenser on cura's sensor surface",
+          },
+        },
+        {
+          src: "/img/cura/result-done.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "Abschluss-Screen „Wochen-Dispenser erfolgreich befüllt“ über dem befüllten Dispenser",
+            en: "Final screen “Weekly dispenser filled successfully” above the filled dispenser",
           },
         },
       ],
