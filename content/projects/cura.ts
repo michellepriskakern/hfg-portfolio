@@ -57,11 +57,35 @@ const project: Project = {
     de: "Wie kann die Kontrollsicherheit beim Stellen von Medikamenten im Altenheim gewährleistet werden, wenn das Vier-Augen-Prinzip wegen Personalmangel und Zeitdruck regelmäßig ausfällt?",
     en: "How can medication be checked reliably in care homes when the four-eyes principle regularly fails because of staff shortages and time pressure?",
   },
+  intro: {
+    title: {
+      de: "cura, ein Assistent für das sichere Stellen von Medikamenten",
+      en: "cura, an assistant for preparing medication safely",
+    },
+    text: [
+      {
+        de: "cura unterstützt Pflegekräfte im Altenheim beim Befüllen der Wochen-Dispenser. Das Gerät erkennt den Dispenser, zeigt den passenden Medikationsplan und prüft per Kamera, ob jede Tablette im richtigen Fach liegt.",
+        en: "cura supports nurses in care homes when filling weekly dispensers. The device recognises the dispenser, shows the matching medication plan and uses a camera to check that every tablet is in the right compartment.",
+      },
+      {
+        de: "Entstanden ist cura im Lean Design Project im 6. Semester an der HfG Schwäbisch Gmünd, gemeinsam mit der Hochschule Aalen. In fünf Monaten haben wir das Thema erforscht, das Gerät gestaltet, die Technik prototypisch umgesetzt und mit einer Pflegefachkraft getestet.",
+        en: "cura was created in the Lean Design Project in the 6th semester at HfG Schwäbisch Gmünd, together with Aalen University. In five months we researched the topic, designed the device, built a technical prototype and tested it with a nurse.",
+      },
+    ],
+  },
   problem: {
     text: [
       {
         de: "Pflegekräfte in Altenheimen stellen täglich Medikamente für viele Bewohner:innen, unter Zeitdruck und ständig unterbrochen. Beim Befüllen der Dispenser entstehen so Fehler, die schwere Folgen haben können. Das Vier-Augen-Prinzip soll sie abfangen, fällt im Alltag aber wegen Personalmangel oft aus.",
         en: "Nurses in care homes prepare medication for many residents every day, under time pressure and constantly interrupted. This leads to errors when filling dispensers, which can have serious consequences. The four-eyes principle is meant to catch them, but often falls through because of staff shortages.",
+      },
+      {
+        de: "Auf das Thema sind wir in einem Design Sprint mit älteren Menschen gestoßen, die ihre Medikamente zu Hause selbst sortieren. Schon dort wurden ähnliche Tabletten verwechselt, und Änderungen im Plan verunsicherten. Im Pflegeheim sind Verantwortung, Menge und Zeitdruck noch größer. Deshalb haben wir in zwei Pflegeeinrichtungen hospitiert und Pflegefachkräfte interviewt.",
+        en: "We came across the topic in a design sprint with older people who sort their own medication at home. Even there, similar tablets were mixed up and changes to the plan caused uncertainty. In care homes, responsibility, volume and time pressure are even greater, so we shadowed and interviewed nurses in two care facilities.",
+      },
+      {
+        de: "Dabei zeigte sich: Die Fehler entstehen beim Befüllen, die Kontrolle wird immer wieder durch Telefonate unterbrochen, und die zweite Kontrolle fehlt oft ganz.",
+        en: "What we saw: errors happen while filling, checking is interrupted again and again by phone calls, and the second check is often missing entirely.",
       },
     ],
   },
@@ -76,15 +100,24 @@ const project: Project = {
       title: { de: "Ein zweites Paar Augen am Arbeitsplatz", en: "A second pair of eyes at the workstation" },
       text: [
         {
-          de: "cura steht dort, wo Medikamente gestellt werden, und begleitet die Pflegekraft, statt sie zu ersetzen. Das System besteht aus einer Sensorfläche, die den Dispenser per NFC erkennt, einer Kamera mit KI-gestützter Tablettenerkennung und einem Interface, das mit der elektronischen Bewohnerakte verbunden ist.",
-          en: "cura sits where medication is prepared and supports the nurse instead of replacing her. The system consists of a sensor surface that recognises the dispenser via NFC, a camera with AI-based tablet recognition and an interface connected to the electronic resident record.",
+          de: "cura steht dort, wo Medikamente gestellt werden, und begleitet die Pflegekraft, statt sie zu ersetzen. Das System besteht aus einer Sensorfläche, die den Dispenser per NFC erkennt, einer Kamera mit KI-gestützter Tablettenerkennung und einem Interface, das mit der elektronischen Patientenakte verbunden ist.",
+          en: "cura sits where medication is prepared and supports the nurse instead of replacing her. The system consists of a sensor surface that recognises the dispenser via NFC, a camera with AI-based tablet recognition and an interface connected to the electronic patient record.",
         },
         {
-          de: "Der Startbildschirm zeigt den Fortschritt der Schicht und neue Änderungen vom Arzt. In der Bewohnerübersicht ist sofort markiert, bei wem sich der Plan geändert hat.",
-          en: "The home screen shows the shift's progress and new changes from the doctor. The resident overview marks straight away whose plan has changed.",
+          de: "Die Kontrolle passiert direkt beim Befüllen, ohne zusätzlichen Arbeitsschritt. Der Startbildschirm zeigt den Fortschritt der Schicht und neue Änderungen vom Arzt, in der Bewohnerübersicht ist sofort markiert, bei wem sich der Plan geändert hat. Zum Schluss wird alles automatisch dokumentiert.",
+          en: "Checking happens while filling, without an extra step. The home screen shows the shift's progress and new changes from the doctor, and the resident overview marks straight away whose plan has changed. At the end, everything is documented automatically.",
         },
       ],
       images: [
+        {
+          src: "/img/cura/result-done.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "cura: Tablet auf weißem Ständer über dem Wochen-Dispenser, daneben Medikamentenpackungen",
+            en: "cura: a tablet on a white stand above the weekly dispenser, medication packs next to it",
+          },
+        },
         {
           src: "/img/cura/result-home.webp",
           w: 2000,
@@ -108,15 +141,15 @@ const project: Project = {
     {
       id: "befuellen",
       nav: { de: "Befüllen", en: "Filling" },
-      title: { de: "Geführt befüllen, Fehler sofort sehen", en: "Guided filling, errors spotted instantly" },
+      title: { de: "Ein Schritt nach dem anderen", en: "One step at a time" },
       text: [
         {
-          de: "Wird ein Dispenser auf die Sensorfläche gestellt, öffnet cura den aktuellen Plan. Ein Medikament nach dem anderen steht im Fokus, ein digitales Abbild des Dispensers zeigt die richtigen Fächer.",
-          en: "When a dispenser is placed on the sensor surface, cura opens the current plan. One medication at a time is in focus, and a digital twin of the dispenser shows the right compartments.",
+          de: "Sobald ein Dispenser auf der Sensorfläche steht, startet der Befüllprozess von selbst. cura bestätigt Bewohner:in und Zeitraum, etwa wenn wegen eines Reha-Aufenthalts nur für wenige Tage gestellt wird.",
+          en: "As soon as a dispenser is placed on the sensor surface, filling starts by itself. cura confirms the resident and the period, for example when medication is only needed for a few days because of a rehab stay.",
         },
         {
-          de: "Die Kamera prüft jedes Fach. Liegt eine Tablette falsch, fehlt eine oder ist eine zu viel, zeigt cura sofort das betroffene Fach und den nächsten Schritt. Zum Schluss wird alles automatisch in der Pflegedokumentation gespeichert.",
-          en: "The camera checks every compartment. If a tablet is in the wrong place, missing or one too many, cura immediately shows the affected compartment and the next step. At the end, everything is saved to the care documentation automatically.",
+          de: "Der Medikationsplan passt sich dem aktuellen Schritt an: Ein Medikament steht im Fokus, daneben zeigt ein digitales Abbild des Dispensers Fächer und Dosierung. Die kräftigen Farben der echten Becher haben wir bewusst nicht übernommen, weil Farbe im Interface für Fehlermeldungen reserviert ist.",
+          en: "The medication plan adapts to the current step: one medication is in focus, and a digital twin of the dispenser shows compartments and dosage. We deliberately did not copy the strong colours of the real cups, because colour in the interface is reserved for error messages.",
         },
       ],
       images: [
@@ -130,6 +163,32 @@ const project: Project = {
           },
         },
         {
+          src: "/img/cura/result-filling-hands.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "Hände befüllen den Wochen-Dispenser auf der Sensorfläche von cura",
+            en: "Hands filling the weekly dispenser on cura's sensor surface",
+          },
+        },
+      ],
+    },
+    {
+      id: "fehler",
+      nav: { de: "Fehlermeldungen", en: "Error messages" },
+      title: { de: "Fehler dort zeigen, wo sie passieren", en: "Showing errors where they happen" },
+      text: [
+        {
+          de: "cura unterscheidet drei Fehler: falsches Medikament, falsches Fach und falsche Dosierung. Erkennt die Kamera eine Abweichung, legt sich eine Meldung über den Plan. Sie zeigt, welche Tablette erkannt wurde, welche erwartet war und in welchem Fach der Fehler liegt.",
+          en: "cura distinguishes three errors: wrong medication, wrong compartment and wrong dosage. When the camera detects a deviation, a message appears over the plan. It shows which tablet was detected, which one was expected and which compartment is affected.",
+        },
+        {
+          de: "Die Meldung verschwindet, sobald die Tablette im Dispenser korrigiert ist. So geht der Befüllprozess nie mit einem Fehler weiter. Über mehrere Varianten haben wir Farbe, Gewichtung und Anordnung angepasst, bis „Erkannt“ und „Erwartet“ auf einen Blick zu unterscheiden waren.",
+          en: "The message disappears as soon as the tablet is corrected in the dispenser, so filling never continues with an error. Across several variants we adjusted colour, emphasis and layout until “detected” and “expected” could be told apart at a glance.",
+        },
+      ],
+      images: [
+        {
           src: "/img/cura/result-error.webp",
           w: 2000,
           h: 1125,
@@ -138,65 +197,68 @@ const project: Project = {
             en: "Error message “Wrong medication detected” with correction steps",
           },
         },
-      ],
-    },
-    {
-      id: "prozess",
-      nav: { de: "Prozess", en: "Process" },
-      title: { de: "Vom Zuhause ins Pflegeheim", en: "From home to the care home" },
-      text: [
         {
-          de: "Im einwöchigen Design Sprint ging es zuerst um ältere Menschen, die ihre Medikamente zu Hause selbst in Dispenser sortieren. Die Interviews zeigten: Das Befüllen ist fehleranfällig, ähnliche Tabletten werden verwechselt, und Änderungen im Plan verunsichern. Hier haben wir das Potenzial des Themas entdeckt.",
-          en: "Our one-week design sprint first looked at older people who sort their own medication into dispensers at home. The interviews showed that filling is error-prone, similar tablets get mixed up and changes to the plan cause uncertainty. This is where we saw the potential of the topic.",
-        },
-        {
-          de: "Im anschließenden GenAI Sprint verglichen wir den privaten Haushalt mit der professionellen Pflege. Dort sind Verantwortung, Menge und Zeitdruck deutlich größer. Also haben wir uns den Medikamentenprozess im Pflegeheim angeschaut. In zwei Pflegeeinrichtungen haben wir hospitiert und Pflegefachkräfte interviewt.",
-          en: "In the following GenAI sprint we compared private households with professional care, where responsibility, volume and time pressure are much greater, so we looked at the medication process in care homes. In two care facilities we shadowed and interviewed nurses.",
-        },
-      ],
-      methods: [
-        { de: "Design Sprint", en: "Design sprint" },
-        { de: "Interviews", en: "Interviews" },
-        { de: "GenAI Sprint", en: "GenAI sprint" },
-        { de: "Hospitation", en: "Shadowing" },
-        { de: "Experteninterviews", en: "Expert interviews" },
-      ],
-      insights: [
-        {
-          title: { de: "Das Befüllen ist die Fehlerquelle", en: "Filling is where errors happen" },
-          text: {
-            de: "Zu Hause wie im Heim: Jede Tablette dem richtigen Fach zuzuordnen braucht volle Konzentration.",
-            en: "At home and in the care home alike, matching every tablet to the right compartment takes full concentration.",
+          src: "/img/cura/screen-error.webp",
+          w: 1194,
+          h: 829,
+          alt: {
+            de: "Fehlermeldung „Falsches Fach detektiert“ mit erkanntem und erwartetem Fach",
+            en: "Error message “Wrong compartment detected” with detected and expected compartment",
           },
         },
         {
-          title: { de: "Unterbrechungen gehören zum Alltag", en: "Interruptions are part of the job" },
-          text: {
-            de: "Im Pflegeheim wurde die Kontrolle immer wieder durch Telefonate unterbrochen. Personalmangel verstärkt das Risiko.",
-            en: "In the care home, checking was interrupted again and again by phone calls. Staff shortages increase the risk.",
-          },
-        },
-        {
-          title: { de: "Die zweite Kontrolle fehlt oft", en: "The second check is often missing" },
-          text: {
-            de: "Das Vier-Augen-Prinzip ist vorgesehen, fällt wegen Personalmangel aber regelmäßig aus.",
-            en: "The four-eyes principle is intended, but regularly drops out because of staff shortages.",
+          src: "/img/cura/error-iterations.webp",
+          w: 1584,
+          h: 748,
+          alt: {
+            de: "Sechs Varianten der Fehlermeldung im Vergleich",
+            en: "Six variants of the error message side by side",
           },
         },
       ],
     },
     {
-      id: "design",
-      nav: { de: "Design", en: "Design" },
-      title: { de: "Von der Idee zum Gerät", en: "From idea to device" },
+      id: "technik",
+      nav: { de: "Technik", en: "Technology" },
+      title: { de: "Was im Gerät steckt", en: "What is inside the device" },
       text: [
         {
-          de: "Wir sammelten Konzeptideen auf Post-its: von einem Redesign der Pflegesoftware über eine AR-Brille bis zum autonomen Medikamentenwagen. Vollautomatische Lösungen hätten das Problem nur verlagert, also setzten wir auf einen Assistenten, der beim Befüllen mitschaut. Erste Skizzen klärten, wo Kamera, Bildschirm und Dispenser sitzen.",
-          en: "We collected concept ideas on sticky notes: from a redesign of the care software and AR glasses to an autonomous medication cart. Fully automated solutions would only have moved the problem, so we chose an assistant that watches while the nurse fills. First sketches worked out where camera, screen and dispenser sit.",
+          de: "Unter jeder Tablettenbox klebt ein NFC-Tag mit einer Patienten-ID. Ein ESP32 mit RC522-Modul liest ihn aus, ein Python-Skript öffnet daraufhin automatisch den passenden Medikationsplan im Prototyp. In 15 von 15 Testdurchläufen hat das zuverlässig funktioniert.",
+          en: "Each tablet box carries an NFC tag with a patient ID on its underside. An ESP32 with an RC522 module reads it, and a Python script then automatically opens the matching medication plan in the prototype. This worked reliably in 15 out of 15 test runs.",
         },
         {
-          de: "Das Interface entwickelte sich von einer Tabelle zum digitalen Dispenser, der so ausgerichtet ist wie der echte. Das Gehäuse entwickelten wir vom Paper Prototype über ein Modell aus Pappe und Holz zum 3D-Modell in Fusion 360. Gedruckt haben wir es im 3D-Drucker: ein geschwungener Bügel mit Halterung für Bildschirm und Kamera und einem NFC-Leser unter der Sensorfläche.",
-          en: "The interface evolved from a table to a digital dispenser oriented like the real one. We developed the housing from a paper prototype and a cardboard and wood model to a 3D model in Fusion 360. We then 3D-printed it: a curved arm holding the screen and camera, with an NFC reader under the sensor surface.",
+          de: "Für die Tablettenerkennung sitzt eine OAK-D Pro Wide Kamera über dem Dispenser. Wir haben zwei KI-Ansätze erprobt: ein eigenes YOLOv8-Modell, trainiert auf einem in Roboflow annotierten Datensatz mit M&M’s als Tabletten, und ein multimodales Sprachmodell (Gemini) für die Farb- und Formerkennung.",
+          en: "For tablet recognition, an OAK-D Pro Wide camera sits above the dispenser. We tried two AI approaches: our own YOLOv8 model, trained on a dataset annotated in Roboflow with M&M’s standing in for tablets, and a multimodal language model (Gemini) for colour and shape recognition.",
+        },
+        {
+          de: "Beide erkannten die Becher nahezu perfekt, die Tabletten selbst aber kaum. Der Grund lag im Aufbau: Schatten der Becherwände, eine zu niedrige, unbeleuchtete Kamera und zu wenige Trainingsbilder. Als Nächstes braucht es deshalb mehr Trainingsdaten, schattenfreies Licht, eine höhere Kameraposition und die Anbindung an die elektronische Patientenakte über den Standard HL7 FHIR.",
+          en: "Both recognised the cups almost perfectly, but hardly the tablets themselves. The reason was the set-up: shadows from the cup walls, a camera placed too low without lighting, and too few training images. The next steps are therefore more training data, shadow-free lighting, a higher camera position and a connection to the electronic patient record via the HL7 FHIR standard.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/cura/detection.webp",
+          w: 1906,
+          h: 914,
+          alt: {
+            de: "Annotation in Roboflow mit Live-Kamerabild des Dispensers und erkannten Bechern",
+            en: "Annotation in Roboflow with a live camera image of the dispenser and detected cups",
+          },
+        },
+      ],
+    },
+    {
+      id: "prototyp",
+      nav: { de: "Prototyp", en: "Prototype" },
+      title: { de: "Von der Skizze zum 3D-Druck", en: "From sketch to 3D print" },
+      text: [
+        {
+          de: "Wir sammelten Konzeptideen auf Post-its: von einem Redesign der Pflegesoftware über eine AR-Brille bis zum autonomen Medikamentenwagen. Vollautomatische Lösungen hätten das Problem nur verlagert, also setzten wir auf einen Assistenten, der beim Befüllen mitschaut. In Skizzen klärten wir, wo Kamera, Bildschirm und Dispenser sitzen. Der Bildschirm kam nach oben, damit die Arme beim Befüllen nie die Sicht verdecken.",
+          en: "We collected concept ideas on sticky notes: from a redesign of the care software and AR glasses to an autonomous medication cart. Fully automated solutions would only have moved the problem, so we chose an assistant that watches while the nurse fills. Sketches worked out where camera, screen and dispenser sit. The screen went on top so that arms never block the view while filling.",
+        },
+        {
+          de: "Das Gehäuse entwickelten wir vom Paper Prototype aus Kappa über ein Modell aus Pappe und Holz zum 3D-Modell in Fusion 360. Gedruckt vereint es Kamera, Display und NFC-Leser in einem Bauteil. Eine Aussparung direkt unter der Abstellfläche bringt das RFID-Modul nah genug an den Tag, ein Kabelkanal am Rücken lässt das Display im Betrieb laden.",
+          en: "We developed the housing from a paper prototype made of foam board and a cardboard and wood model to a 3D model in Fusion 360. Printed, it combines camera, display and NFC reader in one part. A recess right under the surface brings the RFID module close enough to the tag, and a cable channel at the back lets the display charge during use.",
         },
       ],
       images: [
@@ -210,21 +272,21 @@ const project: Project = {
           },
         },
         {
+          src: "/img/cura/sketches.webp",
+          w: 2000,
+          h: 1500,
+          alt: {
+            de: "Skizzenblatt mit ersten Ideen zu Erkennung, Dispenser und Bildschirm",
+            en: "Sketch sheet with first ideas on recognition, dispenser and screen",
+          },
+        },
+        {
           src: "/img/cura/concept-sketch.webp",
           w: 630,
           h: 634,
           alt: {
             de: "Skizzen von Gerätevarianten mit Kamera, Bildschirm und Dispenser",
             en: "Sketches of device variants with camera, screen and dispenser",
-          },
-        },
-        {
-          src: "/img/cura/process-interface.webp",
-          w: 2000,
-          h: 1334,
-          alt: {
-            de: "Entwicklungsstufen des Befüll-Screens von der Tabelle bis zum finalen Design",
-            en: "Stages of the filling screen from table to final design",
           },
         },
         {
@@ -241,38 +303,23 @@ const project: Project = {
     {
       id: "test",
       nav: { de: "Usability Test", en: "Usability test" },
-      title: { de: "Getestet, wo gestellt wird", en: "Tested where the work happens" },
+      title: { de: "Was wir nur im Gespräch lernen konnten", en: "What we could only learn by talking to users" },
       text: [
         {
-          de: "Wir haben den Prototyp im Dienstzimmer eines Altenheims getestet, mit einer Pflegefachkraft, die seit sieben Jahren Dispenser befüllt und kontrolliert. Statt Tabletten nutzten wir M&M’s, die Aufgaben kamen aus ihrem Alltag: Schicht starten, Dispenser befüllen, einen Herstellerwechsel eintragen und auf einen absichtlich falsch einsortierten Wirkstoff reagieren. Zwei Kameras zeichneten Hände und Gesicht auf, eine Person steuerte den Prototyp per Wizard of Oz.",
-          en: "We tested the prototype in the staff room of a care home with a nurse who has filled and checked dispensers for seven years. We used M&M’s instead of tablets, and the tasks came from her daily work: start the shift, fill a dispenser, record a change of manufacturer and react to a tablet deliberately put in the wrong compartment. Two cameras recorded hands and face, and one of us ran the prototype using the Wizard of Oz method.",
+          de: "Getestet haben wir im Dienstzimmer eines Altenheims, mit einer Pflegefachkraft, die seit sieben Jahren Dispenser befüllt. Der Prototyp war aus Kappa gebaut, die Screens liefen als Klickdummy auf einem Tablet, statt Tabletten nutzten wir M&M’s. Die Aufgaben kamen aus ihrem Alltag, eine Person steuerte den Prototyp per Wizard of Oz.",
+          en: "We tested in the staff room of a care home with a nurse who has filled dispensers for seven years. The prototype was built from foam board, the screens ran as a click dummy on a tablet, and we used M&M’s instead of tablets. The tasks came from her daily work, and one of us ran the prototype using the Wizard of Oz method.",
         },
         {
-          de: "Der Test war so wertvoll, weil er Dinge zeigte, die wir am Schreibtisch nie bemerkt hätten. Die Pflegekraft stellte den Dispenser sofort hochkant hin. So befüllt sie im Alltag reihenweise nach Einnahmezeit und behält Name und Wochentage im Blick. Diese Ausrichtung haben wir ins finale Design übernommen. Gleichzeitig bestätigte sie, dass ein ganz neuer, digitaler Medikationsplan verstanden wird.",
-          en: "The test was so valuable because it showed things we would never have noticed at our desks. The nurse immediately placed the dispenser upright. That is how she fills row by row by time of day while keeping the name and weekdays in view. We adopted this orientation in the final design. At the same time she confirmed that a completely new, digital medication plan is understood.",
-        },
-      ],
-      insights: [
-        {
-          title: { de: "Der Dispenser steht hochkant", en: "The dispenser stands upright" },
-          text: {
-            de: "Das passt zur gewohnten Befüllung nach Einnahmezeit. Das Interface folgt jetzt dieser Ausrichtung.",
-            en: "It matches the familiar way of filling by time of day. The interface now follows this orientation.",
-          },
+          de: "Sie stellte den Dispenser sofort hochkant hin, weil sie reihenweise nach Einnahmezeit befüllt und so Name und Wochentage im Blick behält. Die Fehlermeldung verstand sie, suchte aber, wie man sie schließt. Nach einer Änderung war unklar, ob sie gespeichert ist, und den Scanner fand sie erst nach kurzem Suchen.",
+          en: "She immediately placed the dispenser upright, because she fills row by row by time of day and keeps name and weekdays in view that way. She understood the error message but looked for a way to close it. After a change it was unclear whether it was saved, and she only found the scanner after a short search.",
         },
         {
-          title: { de: "Fehler brauchen einen nächsten Schritt", en: "Errors need a next step" },
-          text: {
-            de: "Die Fehlermeldung wurde verstanden, aber sie suchte, wie man sie schließt. Jetzt führt cura Schritt für Schritt durch die Korrektur.",
-            en: "The error message was understood, but she looked for a way to close it. Now cura guides through the correction step by step.",
-          },
+          de: "Daraus wurde das finale Design: Der Dispenser liegt hochkant, der Plan zeigt statt einer langen Liste nur den aktuellen Schritt, Fehler führen direkt zur Korrektur, und jede Aktion bekommt eine klare Bestätigung. Aus dem Kappa-Modell wurde das 3D-gedruckte Gerät.",
+          en: "This shaped the final design: the dispenser lies upright, the plan shows only the current step instead of a long list, errors lead straight to the correction, and every action gets a clear confirmation. The foam board model became the 3D-printed device.",
         },
         {
-          title: { de: "Jede Aktion braucht Feedback", en: "Every action needs feedback" },
-          text: {
-            de: "Nach einer Änderung war unklar, ob sie gespeichert ist. Eine klare Bestätigung schafft Sicherheit.",
-            en: "After a change it was unclear whether it was saved. A clear confirmation creates certainty.",
-          },
+          de: "Keine dieser Beobachtungen hätten wir am Schreibtisch gemacht. Ein System muss sich in bestehende Routinen einfügen, nicht umgekehrt. Welche Routinen das sind, erfährt man nur, wenn man Nutzer:innen bei der Arbeit zusieht und mit ihnen spricht.",
+          en: "We would not have made any of these observations at our desks. A system has to fit into existing routines, not the other way round, and you only learn what those routines are by watching users at work and talking to them.",
         },
       ],
       quote: {
@@ -284,6 +331,15 @@ const project: Project = {
       },
       images: [
         {
+          src: "/img/cura/prototype.webp",
+          w: 2000,
+          h: 1500,
+          alt: {
+            de: "Prototyp mit Tablet, Wochen-Dispenser und Schalen mit M&M’s auf einem runden Tisch",
+            en: "Prototype with tablet, weekly dispenser and bowls of M&M’s on a round table",
+          },
+        },
+        {
           src: "/img/cura/testing.webp",
           w: 1500,
           h: 2000,
@@ -293,25 +349,33 @@ const project: Project = {
           },
         },
         {
-          src: "/img/cura/prototype.webp",
+          src: "/img/cura/wireframes.webp",
           w: 2000,
           h: 1500,
           alt: {
-            de: "Prototyp mit Tablet, Wochen-Dispenser und Schalen mit M&M’s auf einem runden Tisch",
-            en: "Prototype with tablet, weekly dispenser and bowls of M&M’s on a round table",
+            de: "Erste Screen-Skizzen auf Papier",
+            en: "First screen sketches on paper",
+          },
+        },
+        {
+          src: "/img/cura/screen-fill.webp",
+          w: 1194,
+          h: 835,
+          alt: {
+            de: "Frühe Listenansicht des Medikationsplans",
+            en: "Early list view of the medication plan",
+          },
+        },
+        {
+          src: "/img/cura/process-interface.webp",
+          w: 2000,
+          h: 1334,
+          alt: {
+            de: "Entwicklungsstufen des Befüll-Screens von der Tabelle bis zum finalen Design",
+            en: "Stages of the filling screen from table to final design",
           },
         },
       ],
-    },
-  ],
-  learnings: [
-    {
-      de: "Erst die Zielgruppe schärfen, dann Fragen formulieren.",
-      en: "Sharpen the target group first, then write the questions.",
-    },
-    {
-      de: "Ein System muss sich in bestehende Routinen einfügen, nicht umgekehrt.",
-      en: "A system has to fit into existing routines, not the other way round.",
     },
   ],
   seoDescription: {
