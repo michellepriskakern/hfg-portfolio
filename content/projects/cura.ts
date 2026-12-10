@@ -197,24 +197,6 @@ const project: Project = {
             en: "Error message “Wrong medication detected” with correction steps",
           },
         },
-        {
-          src: "/img/cura/screen-error.webp",
-          w: 1194,
-          h: 829,
-          alt: {
-            de: "Fehlermeldung „Falsches Fach detektiert“ mit erkanntem und erwartetem Fach",
-            en: "Error message “Wrong compartment detected” with detected and expected compartment",
-          },
-        },
-        {
-          src: "/img/cura/error-iterations.webp",
-          w: 1584,
-          h: 748,
-          alt: {
-            de: "Sechs Varianten der Fehlermeldung im Vergleich",
-            en: "Six variants of the error message side by side",
-          },
-        },
       ],
     },
     {
@@ -337,33 +319,6 @@ const project: Project = {
           alt: {
             de: "Prototyp mit Tablet, Wochen-Dispenser und Schalen mit M&M’s auf einem runden Tisch",
             en: "Prototype with tablet, weekly dispenser and bowls of M&M’s on a round table",
-          },
-        },
-        {
-          src: "/img/cura/testing.webp",
-          w: 1500,
-          h: 2000,
-          alt: {
-            de: "Testaufbau im Dienstzimmer: Kamera vor dem Prototyp, daneben Schalen mit M&M’s",
-            en: "Test set-up in the staff room: camera in front of the prototype, bowls of M&M’s next to it",
-          },
-        },
-        {
-          src: "/img/cura/wireframes.webp",
-          w: 2000,
-          h: 1500,
-          alt: {
-            de: "Erste Screen-Skizzen auf Papier",
-            en: "First screen sketches on paper",
-          },
-        },
-        {
-          src: "/img/cura/screen-fill.webp",
-          w: 1194,
-          h: 835,
-          alt: {
-            de: "Frühe Listenansicht des Medikationsplans",
-            en: "Early list view of the medication plan",
           },
         },
         {
