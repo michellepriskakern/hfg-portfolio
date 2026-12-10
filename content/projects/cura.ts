@@ -141,8 +141,8 @@ const project: Project = {
           en: "As soon as a dispenser is placed on the sensor surface, the system recognises the resident and shows the current medication plan. While filling, an integrated camera checks the tablets and points out deviations straight away, for example missing, extra or misplaced medication.",
         },
         {
-          de: "Der Medikationsplan passt sich dem aktuellen Schritt an: Ein Medikament steht im Fokus, daneben zeigt ein digitales Abbild des Dispensers Fächer und Dosierung. Die kräftigen Farben der echten Becher haben wir bewusst nicht übernommen, weil Farbe im Interface für Fehlermeldungen reserviert ist.",
-          en: "The medication plan adapts to the current step: one medication is in focus, and a digital twin of the dispenser shows compartments and dosage. We deliberately did not copy the strong colours of the real cups, because colour in the interface is reserved for error messages.",
+          de: "Der Medikationsplan passt sich dem aktuellen Schritt an: Ein Medikament steht im Fokus, daneben zeigt ein digitales Abbild des Dispensers Fächer und Dosierung.",
+          en: "The medication plan adapts to the current step: one medication is in focus, and a digital twin of the dispenser shows compartments and dosage.",
         },
       ],
       images: [
@@ -186,8 +186,8 @@ const project: Project = {
           en: "Errors are detected during filling and shown on the display immediately, so the nurse can understand and correct the deviation before continuing. cura distinguishes three errors: wrong medication, wrong compartment and wrong dosage.",
         },
         {
-          de: "Dahinter steckt die Kamera über dem Dispenser. Ein KI-Modell wertet ihr Bild aus und gleicht jede Tablette anhand von Form und Farbe mit den hinterlegten Merkmalen der Medikamente ab. Passt eine Tablette mit hoher Wahrscheinlichkeit nicht zum Plan, meldet cura eine Abweichung.",
-          en: "Behind this is the camera above the dispenser. An AI model analyses its image and compares every tablet by shape and colour with the stored characteristics of the medication. If a tablet is very likely not to match the plan, cura reports a deviation.",
+          de: "Dahinter steckt eine optische Tablettenerkennung. Die Kamera über dem Dispenser erfasst jede Tablette mit Form, Farbe und Prägung sowie das Fach, in dem sie liegt. Eine KI vergleicht diese Merkmale mit einer Arzneimitteldatenbank im Hintergrund und berechnet, wie wahrscheinlich es das erwartete Medikament ist. Weil cura den Medikationsplan kennt, muss es nur zwischen den Medikamenten dieser Person unterscheiden. Viele ähnlich aussehende Tabletten fallen so von vornherein weg. Ist die Übereinstimmung zu unsicher oder stimmen Fach oder Anzahl nicht, meldet cura eine Abweichung.",
+          en: "Behind this is optical tablet recognition. The camera above the dispenser captures every tablet with its shape, colour and imprint, as well as the compartment it is in. An AI compares these features with a drug database in the background and calculates how likely it is to be the expected medication. Because cura knows the medication plan, it only has to tell apart this person's medications, which rules out many similar-looking tablets from the start. If the match is too uncertain, or the compartment or quantity is wrong, cura reports a deviation.",
         },
         {
           de: "Die Meldung führt Schritt für Schritt durch die Korrektur. Sie zeigt, welches Fach betroffen ist, welcher Fehler vorliegt und was als Nächstes zu tun ist. Sobald die Tablette im Dispenser korrigiert ist, verschwindet sie. So geht der Befüllprozess nie mit einem Fehler weiter.",
