@@ -1,10 +1,11 @@
 <script setup lang="ts">
-/* Bildergalerie für Projektkapitel: ein Bild pro Ansicht. Wischen, Pfeile am Rand
-   oder Klick aufs Bild blättert weiter (nach dem letzten wieder zum ersten).
-   Indikator unten: aktives Bild als langer Strich. */
+/* Bildergalerie für Projektkapitel: ein Bild pro Ansicht. Wischen oder Pfeile am Rand
+   blättern, Klick aufs Bild öffnet die große Ansicht. Bilder sitzen links,
+   jede Galerie startet beim ersten Bild. Indikator unten: aktives Bild als langer Strich. */
 import type { Img } from "~/content/types";
 
 const props = defineProps<{ images: Img[] }>();
+const emit = defineEmits<{ open: [index: number] }>();
 const { t, lang } = useLang();
 
 const track = ref<HTMLElement | null>(null);
@@ -27,8 +28,16 @@ const go = (i: number) => {
   el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
 };
 
-/* Klick aufs Bild: weiter, am Ende zurück zum Anfang */
-const next = () => go(active.value >= props.images.length - 1 ? 0 : active.value + 1);
+/* Immer beim ersten Bild starten, auch wenn der Browser eine alte Position wiederherstellt */
+onMounted(() => {
+  const el = track.value;
+  if (!el) return;
+  el.scrollLeft = 0;
+  active.value = 0;
+  requestAnimationFrame(() => {
+    el.scrollLeft = 0;
+  });
+});
 
 onBeforeUnmount(() => cancelAnimationFrame(raf));
 </script>
@@ -45,10 +54,11 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
       @keydown.right.prevent="go(active + 1)"
     >
       <div
-        v-for="img in images"
-        :key="img.src"
+        v-for="(img, i) in images"
+        :key="img.src || i"
         class="slide"
-        @click="next"
+        :class="{ 'slide--zoom': !img.placeholder }"
+        @click="!img.placeholder && emit('open', i)"
       >
         <div
           v-if="img.placeholder"
@@ -103,12 +113,14 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 .slide {
   flex: 0 0 100%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   scroll-snap-align: start;
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+}
+.slide--zoom {
+  cursor: zoom-in;
 }
 .slide img {
   display: block;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { findProject } from "~/content/projects";
 import { site } from "~/content/site";
+import type { Img } from "~/content/types";
 
 const route = useRoute();
 const { t, lang } = useLang();
@@ -66,7 +67,58 @@ onMounted(() => {
   document.documentElement.style.scrollPaddingTop = "calc(var(--nav-h) + 4.5rem)";
 });
 
+/* --- Große Ansicht: Klick aufs Bild öffnet sie, Wischen, Pfeile oder ←/→ blättern, Esc schließt --- */
+const zoom = ref<{ images: Img[]; index: number } | null>(null);
+const zoomImg = computed(() => (zoom.value ? zoom.value.images[zoom.value.index] : null));
+const openZoom = (images: Img[], index: number) => {
+  const real = images.filter((im) => !im.placeholder);
+  const i = real.indexOf(images[index]);
+  if (i >= 0) zoom.value = { images: real, index: i };
+};
+const step = (d: number) => {
+  if (!zoom.value) return;
+  const n = zoom.value.images.length;
+  zoom.value = { ...zoom.value, index: (zoom.value.index + d + n) % n };
+};
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === "Escape") zoom.value = null;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+};
+/* Wischen in der großen Ansicht */
+let touchX = 0;
+let touchY = 0;
+let swiped = false;
+const onTouchStart = (e: TouchEvent) => {
+  touchX = e.touches[0].clientX;
+  touchY = e.touches[0].clientY;
+  swiped = false;
+};
+const onTouchEnd = (e: TouchEvent) => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+    swiped = true;
+    step(dx < 0 ? 1 : -1);
+  }
+};
+const closeZoom = () => {
+  if (swiped) {
+    swiped = false;
+    return;
+  }
+  zoom.value = null;
+};
+watch(zoom, (z) => {
+  if (!import.meta.client) return;
+  document.documentElement.style.overflow = z ? "hidden" : "";
+  if (z) window.addEventListener("keydown", onKey);
+  else window.removeEventListener("keydown", onKey);
+});
+
 onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKey);
+  document.documentElement.style.overflow = "";
   document.documentElement.style.scrollPaddingTop = "";
   io?.disconnect();
   window.removeEventListener("scroll", onScroll);
@@ -209,10 +261,10 @@ onBeforeUnmount(() => {
             <footer v-if="c.quote.source" class="label">{{ t(c.quote.source) }}</footer>
           </blockquote>
 
-          <ImageSlider v-if="c.images && c.images.length > 1" v-reveal class="blk-full" :images="c.images" />
+          <ImageSlider v-if="c.images && c.images.length > 1" v-reveal class="blk-full" :images="c.images" @open="(i) => openZoom(c.images!, i)" />
           <div v-else-if="c.images?.length" class="blk-full figures figures--single">
             <figure v-for="(img, k) in c.images" :key="img.src" v-reveal>
-              <div class="img-frame">
+              <div class="img-frame" :class="{ zoomable: !img.placeholder }" @click="!img.placeholder && openZoom(c.images!, k)">
                 <div v-if="img.placeholder" class="img-placeholder" :style="{ aspectRatio: img.w + ' / ' + img.h }" role="img" :aria-label="t(img.alt)">
                   <span>{{ t(img.alt) }}</span>
                 </div>
@@ -258,6 +310,31 @@ onBeforeUnmount(() => {
 
     <NextProjects :current="project.slug" />
 
+
+    <Teleport to="body">
+      <Transition name="lb">
+        <div
+          v-if="zoom && zoomImg"
+          class="lightbox"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t(zoomImg.alt)"
+          @click="closeZoom"
+          @touchstart.passive="onTouchStart"
+          @touchend="onTouchEnd"
+        >
+          <img :key="zoomImg.src" :src="zoomImg.src" :alt="t(zoomImg.alt)" draggable="false" />
+          <button type="button" class="lightbox-close" :aria-label="lang === 'de' ? 'Schließen' : 'Close'" @click.stop="zoom = null">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 2 L18 18 M18 2 L2 18" /></svg>
+          </button>
+          <template v-if="zoom.images.length > 1">
+            <button type="button" class="lightbox-arrow lightbox-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click.stop="step(-1)"><svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M1 8 H30 M23 1 L30 8 L23 15" /></svg></button>
+            <button type="button" class="lightbox-arrow lightbox-arrow--next" :aria-label="lang === 'de' ? 'Nächstes Bild' : 'Next image'" @click.stop="step(1)"><svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M1 8 H30 M23 1 L30 8 L23 15" /></svg></button>
+            <span class="lightbox-count">{{ zoom.index + 1 }} / {{ zoom.images.length }}</span>
+          </template>
+        </div>
+      </Transition>
+    </Teleport>
   </article>
 </template>
 
@@ -577,5 +654,102 @@ onBeforeUnmount(() => {
   }
 }
 
+/* ---------- Bilder vergrößern ---------- */
+.zoomable {
+  cursor: zoom-in;
+}
+</style>
+
+<style>
+/* Große Ansicht liegt per Teleport im body, daher nicht scoped */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 6vw, 5rem);
+  background: rgba(255, 255, 255, 0.97);
+  cursor: zoom-out;
+  touch-action: pan-y;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+.lightbox-close,
+.lightbox-arrow {
+  position: absolute;
+  display: flex;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.lightbox-close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.lightbox-close svg {
+  width: 20px;
+  height: 20px;
+}
+.lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.35s var(--ease-fluid);
+}
+.lightbox-arrow svg {
+  width: 32px;
+  height: 16px;
+}
+.lightbox-close path,
+.lightbox-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.lightbox-arrow--prev {
+  left: clamp(0.25rem, 1.5vw, 1.5rem);
+}
+.lightbox-arrow--prev svg {
+  transform: scaleX(-1);
+}
+.lightbox-arrow--next {
+  right: clamp(0.25rem, 1.5vw, 1.5rem);
+}
+.lightbox-arrow--next:hover {
+  transform: translate(3px, -50%);
+}
+.lightbox-arrow--prev:hover {
+  transform: translate(-3px, -50%);
+}
+@media (hover: none) {
+  .lightbox-arrow {
+    display: none;
+  }
+}
+.lightbox-count {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.lb-enter-active,
+.lb-leave-active {
+  transition: opacity 0.2s ease;
+}
+.lb-enter-from,
+.lb-leave-to {
+  opacity: 0;
+}
 </style>
 
