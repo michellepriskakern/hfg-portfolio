@@ -6,6 +6,8 @@ export interface Img {
   h: number;
   alt: L;
   caption?: L;
+  /** Bild fehlt noch: zeigt einen grauen Platzhalter mit dem alt-Text */
+  placeholder?: boolean;
 }
 
 export interface Insight {

@@ -50,7 +50,16 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         class="slide"
         @click="next"
       >
-        <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" draggable="false" />
+        <div
+          v-if="img.placeholder"
+          class="img-placeholder"
+          :style="{ aspectRatio: img.w + ' / ' + img.h, width: 'min(100%, calc(78vh * ' + img.w / img.h + '))' }"
+          role="img"
+          :aria-label="t(img.alt)"
+        >
+          <span>{{ t(img.alt) }}</span>
+        </div>
+        <img v-else :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" draggable="false" />
       </div>
     </div>
     <button v-if="active > 0" type="button" class="slider-arrow slider-arrow--prev" :aria-label="lang === 'de' ? 'Vorheriges Bild' : 'Previous image'" @click="go(active - 1)"><svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M1 8 H30 M23 1 L30 8 L23 15" /></svg></button>

@@ -206,7 +206,10 @@ onBeforeUnmount(() => {
           <div v-else-if="c.images?.length" class="blk-full figures figures--single">
             <figure v-for="(img, k) in c.images" :key="img.src" v-reveal>
               <div class="img-frame">
-                <img :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
+                <div v-if="img.placeholder" class="img-placeholder" :style="{ aspectRatio: img.w + ' / ' + img.h }" role="img" :aria-label="t(img.alt)">
+                  <span>{{ t(img.alt) }}</span>
+                </div>
+                <img v-else :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
               </div>
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
             </figure>

@@ -377,6 +377,29 @@ const project: Project = {
         },
       ],
     },
+    {
+      id: "ausstellung",
+      nav: { de: "Ausstellung", en: "Exhibition" },
+      title: { de: "cura auf der Messe für Lebensqualität", en: "cura at the Messe für Lebensqualität" },
+      text: [
+        {
+          de: "cura war auf der Messe für Lebensqualität zu sehen.",
+          en: "cura was shown at the Messe für Lebensqualität.",
+        },
+      ],
+      images: [
+        {
+          src: "",
+          w: 3,
+          h: 2,
+          placeholder: true,
+          alt: {
+            de: "Platzhalter: Foto von cura auf der Messe für Lebensqualität",
+            en: "Placeholder: photo of cura at the Messe für Lebensqualität",
+          },
+        },
+      ],
+    },
   ],
   seoDescription: {
     de: "cura unterstützt Pflegekräfte beim Befüllen von Wochen-Dispensern und erkennt Fehler in Echtzeit. Research, Konzept, Interface und Usability-Test.",
