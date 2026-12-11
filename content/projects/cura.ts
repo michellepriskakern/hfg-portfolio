@@ -312,22 +312,43 @@ const project: Project = {
     {
       id: "ausstellung",
       nav: { de: "Ausstellung", en: "Exhibition" },
-      title: { de: "cura auf der Messe für Lebensqualität", en: "cura at the Messe für Lebensqualität" },
+      title: { de: "cura auf der Messe für mehr Lebensqualität im Alter", en: "cura at the fair for a better quality of life in old age" },
       text: [
         {
-          de: "cura war auf der Messe für Lebensqualität zu sehen.",
-          en: "cura was shown at the Messe für Lebensqualität.",
+          de: "Im Prediger in Schwäbisch Gmünd haben wir cura auf der Messe für mehr Lebensqualität im Alter gezeigt, als eines von vier Projekten der HfG und in Zusammenarbeit mit der Pädagogischen Hochschule Schwäbisch Gmünd.",
+          en: "At the Prediger in Schwäbisch Gmünd we showed cura at the fair for a better quality of life in old age, as one of four HfG projects and in collaboration with the University of Education Schwäbisch Gmünd.",
+        },
+        {
+          de: "Besucher:innen konnten den Prototyp selbst ausprobieren und einen Wochen-Dispenser mit 3D-gedruckten Tabletten befüllen, vom ersten Medikament bis zum Abschluss-Screen.",
+          en: "Visitors could try the prototype themselves and fill a weekly dispenser with 3D-printed tablets, from the first medication to the final screen.",
         },
       ],
       images: [
         {
-          src: "",
-          w: 3,
-          h: 2,
-          placeholder: true,
+          src: "/img/cura/messe-stand.webp",
+          w: 1600,
+          h: 2000,
           alt: {
-            de: "Platzhalter: Foto von cura auf der Messe für Lebensqualität",
-            en: "Placeholder: photo of cura at the Messe für Lebensqualität",
+            de: "Messestand im Prediger mit cura auf dem Tisch, davor Besucher:innen im Gespräch",
+            en: "Fair stand at the Prediger with cura on the table and visitors talking",
+          },
+        },
+        {
+          src: "/img/cura/messe-test.webp",
+          w: 1600,
+          h: 2000,
+          alt: {
+            de: "Eine Besucherin befüllt den Dispenser, darüber zeigt cura den nächsten Schritt",
+            en: "A visitor fills the dispenser while cura shows the next step above it",
+          },
+        },
+        {
+          src: "/img/cura/messe-besuch.webp",
+          w: 1600,
+          h: 2000,
+          alt: {
+            de: "Besucherinnen schauen auf den Abschluss-Screen „Wochen-Dispenser erfolgreich befüllt“",
+            en: "Visitors looking at the final screen “Weekly dispenser filled successfully”",
           },
         },
       ],
