@@ -10,7 +10,7 @@ const project: Project = {
   duration: { de: "Oktober 2024 bis Januar 2025", en: "October 2024 to January 2025" },
   youtubeId: "JB0M_5JVKgQ",
   heroVideo: true,
-  videoPoster: "/img/bubble/cover.webp",
+  videoPoster: "/img/bubble/poster.webp",
   color: "#4253A3",
   context: {
     de: "Invention Design 1 · 3. Semester · HfG Schwäbisch Gmünd, bei Prof. David Oswald",
@@ -111,55 +111,83 @@ const project: Project = {
       title: { de: "Drei Geräte und eine Stimme, die zuhört", en: "Three devices and a voice that listens" },
       text: [
         {
-          de: "Bubble besteht aus einer Smartwatch, einer App und einem Therapiemodus auf dem Tablet. Die Uhr erkennt kritische Momente im Alltag, die App hilft abends, sie zu verstehen, und in der Therapie werden sie gemeinsam besprochen. Im Mittelpunkt steht die KI Bubble. Sie führt durch die Reflexion, bezieht sich auf gemessene Werte und Momente und geht auf die Antworten ein. Ob man mit ihr spricht oder schreibt, entscheidet man selbst.",
-          en: "Bubble consists of a smartwatch, an app and a therapy mode on the tablet. The watch recognises critical moments in everyday life, the app helps to understand them in the evening, and in therapy they are discussed together. At the centre is the AI Bubble. It guides through the reflection, refers to measured values and moments and responds to the answers. Whether you talk or write to it is up to you.",
+          de: "Bubble besteht aus einer Smartwatch, einer App und einem Therapiemodus auf dem Tablet. Die Uhr erkennt kritische Momente im Alltag, die App hilft abends, sie zu verstehen, und in der Therapie werden sie gemeinsam besprochen. Im Mittelpunkt steht die KI Bubble. Sie führt durch die Reflexion, bezieht sich auf gemessene Werte und Momente und geht auf die Antworten ein. Als Logo ist sie blau, wenn sie spricht, legt sich ein Ring um sie, und bei kritischen Momenten wird sie rot.",
+          en: "Bubble consists of a smartwatch, an app and a therapy mode on the tablet. The watch recognises critical moments in everyday life, the app helps to understand them in the evening, and in therapy they are discussed together. At the centre is the AI Bubble. It guides through the reflection, refers to measured values and moments and responds to the answers. As a logo it is blue, when it speaks a ring forms around it, and for critical moments it turns red.",
         },
         {
-          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert.",
-          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use skills such as breathing exercises in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her.",
+          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert. Jede Funktion von Bubble antwortet auf eine Erkenntnis aus unserer Recherche.",
+          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use skills such as breathing exercises in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her. Every feature of Bubble responds to an insight from our research.",
         },
       ],
       images: [
         {
-          src: "/img/bubble/cover.webp",
-          w: 2000,
-          h: 1268,
+          src: "/img/bubble/devices.webp",
+          w: 1600,
+          h: 1600,
           alt: {
             de: "Bubble auf Tablet, Smartphone und Smartwatch",
             en: "Bubble on tablet, smartphone and smartwatch",
           },
         },
         {
-          src: "/img/bubble/bubble-styleguide.webp",
-          w: 1220,
-          h: 400,
+          src: "/img/bubble/bubble-loop.webp",
+          video: "/img/bubble/bubble-loop.mp4",
+          w: 1600,
+          h: 900,
           alt: {
-            de: "Die Figur Bubble als Logo, als sprechende Bubble in der Reflexion und in Rot für kritische Momente",
-            en: "The Bubble character as logo, as speaking Bubble in the reflection and in red for critical moments",
+            de: "Animation: Die Bubble bewegt sich weich wie eine Seifenblase",
+            en: "Animation: the Bubble moves softly like a soap bubble",
+          },
+        },
+        {
+          src: "/img/bubble/bubble-states.webp",
+          w: 2000,
+          h: 633,
+          alt: {
+            de: "Drei Zustände der Bubble: Logo, sprechende Bubble in der Reflexion und rote Bubble für kritische Momente",
+            en: "Three states of the Bubble: logo, speaking Bubble in the reflection and red Bubble for critical moments",
           },
         },
       ],
     },
     {
-      id: "smartwatch",
+      id: "umfeld",
       sub: true,
-      nav: { de: "Smartwatch", en: "Smartwatch" },
-      title: { de: "Kritische Momente früh erkennen", en: "Recognising critical moments early" },
+      nav: { de: "Umfeld", en: "The people around" },
+      title: { de: "Diskret bleiben und trotzdem Hilfe holen", en: "Staying discreet and still getting help" },
       text: [
         {
-          de: "Die Smartwatch misst Herzfrequenz, Stresslevel, Körpertemperatur und Hautleitwert. Steigen die Werte, vibriert sie und fragt, wie es einem geht. Weil es vielen Betroffenen wichtig ist, dass das Umfeld nichts mitbekommt, lässt sich ein Nicht-stören-Modus einschalten. Auf Wunsch geht dabei eine kurze Nachricht an eine hinterlegte Vertrauensperson, etwa an die Lehrerin, dass man gerade nicht angesprochen werden möchte.",
-          en: "The smartwatch measures heart rate, stress level, body temperature and skin conductance. When the values rise, it vibrates and asks how you are. Because many affected people do not want those around them to notice, a do-not-disturb mode can be switched on. If desired, a short message goes to a stored trusted person, such as the teacher, saying that you would rather not be spoken to right now.",
+          de: "Vielen Betroffenen ist wichtig, dass ihr Umfeld nichts von ihrem Leiden mitbekommt, gerade in Schule oder Beruf. Gleichzeitig kann eine Vertrauensperson kritische Momente entschärfen. Die Smartwatch verbindet beides. Sie misst Herzfrequenz, Stresslevel, Körpertemperatur und Hautleitwert und erkennt, wenn sich ein kritischer Moment anbahnt.",
+          en: "Many affected people do not want those around them to notice their suffering, especially at school or work. At the same time, a trusted person can defuse critical moments. The smartwatch combines both. It measures heart rate, stress level, body temperature and skin conductance and recognises when a critical moment is building up.",
         },
         {
-          de: "Danach erinnert die Uhr daran, den eigenen Skill anzuwenden, und zeigt die aktuellen Werte. Wie sie sich über den Tag entwickeln, sieht man in der App.",
-          en: "The watch then reminds you to use your skill and shows the current values. How they develop over the day can be seen in the app.",
+          de: "Dann fragt sie, ob der Nicht-stören-Modus aktiviert werden soll. Mit einem Tippen geht eine kurze Nachricht an eine Person, die vorher in der App hinterlegt wurde. Im Unterricht erfährt so die Lehrerin, dass Leyla gerade nicht angesprochen werden möchte, ohne dass die Klasse etwas davon merkt.",
+          en: "It then asks whether do-not-disturb mode should be switched on. With a tap, a short message goes to a person stored in the app beforehand. In class, the teacher learns that Leyla would rather not be spoken to right now, without the rest of the class noticing.",
         },
       ],
       images: [
         {
-          src: "/img/bubble/smartwatch.webp",
+          src: "/img/bubble/classroom-watch.webp",
+          w: 1730,
+          h: 972,
+          alt: {
+            de: "Leyla im Unterricht, daneben die Smartwatch mit der Frage, ob der Nicht-stören-Modus eingeschaltet werden soll",
+            en: "Leyla in class, next to her the smartwatch asking whether to switch on do-not-disturb mode",
+          },
+        },
+        {
+          src: "/img/bubble/classroom-teacher.webp",
           w: 2000,
-          h: 1789,
+          h: 1125,
+          alt: {
+            de: "Klassenzimmer mit Hinweis an die Lehrerin: Leyla kann gerade nicht angesprochen werden",
+            en: "Classroom with a notice to the teacher: Leyla cannot be spoken to right now",
+          },
+        },
+        {
+          src: "/img/bubble/watch-screens.webp",
+          w: 2000,
+          h: 1333,
           alt: {
             de: "Drei Smartwatch-Screens: kritischer Moment erkannt, Nicht stören aktiviert, Umfeld informieren",
             en: "Three smartwatch screens: critical moment detected, do not disturb activated, inform someone",
@@ -168,28 +196,83 @@ const project: Project = {
       ],
     },
     {
-      id: "reflexion",
+      id: "skills",
       sub: true,
-      nav: { de: "Reflexion", en: "Reflection" },
-      title: { de: "Den Tag gemeinsam mit Bubble einordnen", en: "Making sense of the day with Bubble" },
+      nav: { de: "Skills", en: "Skills" },
+      title: { de: "Den Druck umleiten, bevor er überhandnimmt", en: "Redirecting the pressure before it takes over" },
       text: [
         {
-          de: "Abends erinnert die Uhr an die Reflexion. In der App fragt Bubble zuerst, wie man sich fühlt, und zeigt dann die kritischen Momente des Tages mit Uhrzeit und Anlass, etwa ein Gespräch mit einer Freundin. Wer möchte, kann sich einen Moment noch einmal anhören. Damit die Inhalte anonym bleiben, gibt Bubble Gespräche mit einer KI-Stimme wieder.",
-          en: "In the evening the watch reminds you of the reflection. In the app Bubble first asks how you feel and then shows the critical moments of the day with time and occasion, such as a conversation with a friend. If you want, you can listen to a moment again. To keep the content anonymous, Bubble plays conversations back in an AI voice.",
+          de: "Innerer Druck ist bei Borderline häufig und kann bis zur Selbstverletzung führen. Skills helfen, diesen Drang umzuleiten, etwa eine Atemübung oder ein Massageball. In der akuten Situation fallen sie einem aber oft nicht rechtzeitig ein.",
+          en: "Inner pressure is common with borderline and can lead to self-harm. Skills help to redirect this urge, for example a breathing exercise or a massage ball. In an acute situation, however, they often do not come to mind in time.",
         },
         {
-          de: "Bubble fragt nach, was schwierig war, was geholfen hätte und ob der eingesetzte Skill gewirkt hat. Am Ende entsteht ein Eintrag im Reflexions-Journal mit Zusammenfassung, Werten und angewendeten Skills. Über die Zeit werden so Muster sichtbar, die auch bei der Auswahl passender Skills helfen.",
-          en: "Bubble asks what was difficult, what would have helped and whether the skill you used worked. At the end, an entry is created in the reflection journal with a summary, values and the skills used. Over time this makes patterns visible that also help in choosing suitable skills.",
+          de: "Deshalb erinnert die Smartwatch im kritischen Moment an den eigenen Skill. Abends fragt Bubble in der Reflexion nach, ob er geholfen hat und wie er sich angefühlt hat. Weil Bubble sieht, wie schnell die Werte danach gesunken sind, lässt sich die Wirkung einschätzen. Mit diesen Daten lassen sich in der Therapie passende Skills auswählen.",
+          en: "That is why the smartwatch reminds you of your own skill in the critical moment. In the evening, Bubble asks in the reflection whether it helped and how it felt. Because Bubble sees how quickly the values dropped afterwards, the effect can be assessed. This data helps to choose suitable skills in therapy.",
         },
       ],
       images: [
         {
-          src: "/img/bubble/app.webp",
-          w: 1256,
-          h: 884,
+          src: "/img/bubble/skills.webp",
+          w: 2000,
+          h: 1527,
           alt: {
-            de: "Zwei Screens der App: Bubble startet die Reflexion und zeigt die kritischen Momente des Tages",
-            en: "Two app screens: Bubble starts the reflection and shows the critical moments of the day",
+            de: "Smartwatch erinnert an den Skill, in der App fragt Bubble, ob ein Skill beim Beruhigen geholfen hat",
+            en: "Smartwatch reminding of the skill, in the app Bubble asks whether a skill helped to calm down",
+          },
+        },
+      ],
+    },
+    {
+      id: "vertrauen",
+      sub: true,
+      nav: { de: "Bewusstsein & Vertrauen", en: "Awareness & trust" },
+      title: { de: "Den eigenen Körper verstehen und jemanden zum Reden haben", en: "Understanding your body and having someone to talk to" },
+      text: [
+        {
+          de: "Wer die eigene Erkrankung besser versteht, kommt im Alltag besser mit ihr zurecht. Deshalb setzt Bubble bei biometrischen Daten an. Die App zeigt, wie der Körper in kritischen Momenten reagiert, und macht Anspannung sichtbar, die Leyla sonst erst spät bemerkt.",
+          en: "Understanding your own illness makes it easier to cope with it in everyday life. That is why Bubble starts with biometric data. The app shows how the body reacts in critical moments and makes tension visible that Leyla would otherwise notice only late.",
+        },
+        {
+          de: "Viele Betroffene haben eine Vertrauensperson, der sie alles erzählen. Bubble soll diese Rolle unterstützen: Sie ist jederzeit ansprechbar und kennt die Erkrankung. Abends fragt Bubble, wie es einem geht, zeigt die kritischen Momente des Tages und spielt sie auf Wunsch noch einmal ab, mit einer KI-Stimme, damit die Inhalte anonym bleiben. Ob man spricht oder schreibt, entscheidet man selbst. Am Ende entsteht ein Eintrag im Reflexions-Journal.",
+          en: "Many affected people have one trusted person they tell everything. Bubble is meant to support this role: it is always available and knows the illness. In the evening Bubble asks how you are, shows the critical moments of the day and plays them back if you want, in an AI voice so the content stays anonymous. Whether you talk or write is up to you. At the end, an entry is created in the reflection journal.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/bubble/values.webp",
+          w: 2000,
+          h: 1527,
+          alt: {
+            de: "App mit den aktuellen Werten und drei kritischen Momenten, daneben die Smartwatch mit dem Hautleitwert",
+            en: "App with current values and three critical moments, next to it the smartwatch showing skin conductance",
+          },
+        },
+        {
+          src: "/img/bubble/reflection-phone.webp",
+          video: "/img/bubble/reflection-phone.mp4",
+          w: 1600,
+          h: 900,
+          alt: {
+            de: "Bildschirmaufnahme der App: Kalender, Reflexions-Journal und die Frage, wie man sich heute fühlt",
+            en: "Screen recording of the app: calendar, reflection journal and the question how you feel today",
+          },
+        },
+        {
+          src: "/img/bubble/reflection.webp",
+          w: 2000,
+          h: 1527,
+          alt: {
+            de: "Bubble startet die Reflexion und zeigt die kritischen Momente des Tages",
+            en: "Bubble starts the reflection and shows the critical moments of the day",
+          },
+        },
+        {
+          src: "/img/bubble/mood-evening.webp",
+          w: 2000,
+          h: 1121,
+          alt: {
+            de: "Abends im Dunkeln: Leyla startet auf dem Smartphone die Reflexion mit Bubble",
+            en: "In the dark in the evening: Leyla starts the reflection with Bubble on her smartphone",
           },
         },
       ],
@@ -197,22 +280,54 @@ const project: Project = {
     {
       id: "therapie",
       sub: true,
-      nav: { de: "Therapiemodus", en: "Therapy mode" },
-      title: { de: "Teilen, was man teilen möchte", en: "Sharing what you want to share" },
+      nav: { de: "Therapie & Verlauf", en: "Therapy & progress" },
+      title: { de: "Den Verlauf gemeinsam im Blick behalten", en: "Keeping an eye on progress together" },
       text: [
         {
-          de: "Zur Sitzung aktivieren Nutzer:innen in der App den Therapiemodus und legen selbst fest, welche Daten und Momente sie freigeben. Therapeut:innen sehen auf dem Tablet eine Übersicht seit der letzten Sitzung: kritische Momente, Stimmung, Werte und angewendete Skills. Die Ansicht lässt sich auf ein Whiteboard oder einen Beamer spiegeln, damit das Gespräch nicht unterbrochen wird. Nach der Sitzung wird der Modus deaktiviert, und die Daten sind wieder nur für die Nutzer:innen sichtbar.",
-          en: "For the session, users activate therapy mode in the app and decide for themselves which data and moments they share. Therapists see an overview since the last session on the tablet: critical moments, mood, values and skills used. The view can be mirrored onto a whiteboard or projector so the conversation is not interrupted. After the session the mode is deactivated, and the data is visible only to the users again.",
+          de: "Borderline verläuft bei jedem Menschen anders, und die wirksamste Behandlung ist die Therapie. Bubble ist deshalb so gebaut, dass sich alles, was im Alltag entsteht, in den therapeutischen Prozess einfügt.",
+          en: "Borderline progresses differently in every person, and the most effective treatment is therapy. That is why Bubble is built so that everything that comes up in everyday life fits into the therapeutic process.",
+        },
+        {
+          de: "Zur Sitzung aktivieren Nutzer:innen in der App den Therapiemodus und legen selbst fest, welche Daten und Momente sie freigeben. Therapeut:innen sehen auf dem Tablet eine Übersicht seit der letzten Sitzung: reflektierte und unreflektierte kritische Momente, Stimmung, angewendete Skills und Werte. Die Ansicht lässt sich auf ein Whiteboard oder einen Beamer spiegeln, damit das Gespräch nicht unterbrochen wird. Nach der Sitzung wird der Modus deaktiviert, und die Daten sind wieder nur für die Nutzer:innen sichtbar.",
+          en: "For the session, users activate therapy mode in the app and decide for themselves which data and moments they share. Therapists see an overview since the last session on the tablet: reflected and unreflected critical moments, mood, skills used and values. The view can be mirrored onto a whiteboard or projector so the conversation is not interrupted. After the session the mode is deactivated, and the data is visible only to the users again.",
         },
       ],
       images: [
         {
-          src: "/img/bubble/tablet.webp",
-          w: 1183,
-          h: 927,
+          src: "/img/bubble/therapy-tablet.webp",
+          video: "/img/bubble/therapy-tablet.mp4",
+          w: 1600,
+          h: 900,
           alt: {
-            de: "Therapiemodus auf dem Tablet mit Übersicht seit der letzten Sitzung",
-            en: "Therapy mode on the tablet with an overview since the last session",
+            de: "Bildschirmaufnahme des Therapiemodus auf dem Tablet: Auswahl der Person und Übersicht seit der letzten Sitzung",
+            en: "Screen recording of therapy mode on the tablet: choosing the person and the overview since the last session",
+          },
+        },
+        {
+          src: "/img/bubble/therapy-session.webp",
+          w: 2000,
+          h: 1123,
+          alt: {
+            de: "Therapiesitzung: Die Übersicht ist an die Wand projiziert, Leyla und die Therapeutin sprechen darüber",
+            en: "Therapy session: the overview is projected on the wall while Leyla and the therapist talk about it",
+          },
+        },
+        {
+          src: "/img/bubble/therapy-phone.webp",
+          w: 2000,
+          h: 1128,
+          alt: {
+            de: "Leyla aktiviert in der App den Therapiemodus",
+            en: "Leyla activates therapy mode in the app",
+          },
+        },
+        {
+          src: "/img/bubble/therapy-dashboard.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "Therapiemodus auf dem Tablet mit kritischen Momenten, Mood Tracker, angewendeten Skills und Werten",
+            en: "Therapy mode on the tablet with critical moments, mood tracker, skills used and values",
           },
         },
       ],
@@ -282,6 +397,15 @@ const project: Project = {
           alt: {
             de: "Wireframes der App mit Kalender, Messwerten, Reflexion und kritischen Momenten als Kreise",
             en: "App wireframes with calendar, measurements, reflection and critical moments as circles",
+          },
+        },
+        {
+          src: "/img/bubble/therapy-process.webp",
+          w: 2000,
+          h: 1333,
+          alt: {
+            de: "Therapieansicht auf dem Tablet: früher Entwurf mit Übersicht und finaler Therapiemodus",
+            en: "Therapy view on the tablet: early draft with overview and final therapy mode",
           },
         },
         {

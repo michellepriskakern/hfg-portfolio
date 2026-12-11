@@ -268,6 +268,7 @@ onBeforeUnmount(() => {
                 <div v-if="img.placeholder" class="img-placeholder" :style="{ aspectRatio: img.w + ' / ' + img.h }" role="img" :aria-label="t(img.alt)">
                   <span>{{ t(img.alt) }}</span>
                 </div>
+                <LoopVideo v-else-if="img.video" :src="img.video" :poster="img.src" :w="img.w" :h="img.h" :label="t(img.alt)" />
                 <img v-else :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" />
               </div>
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
@@ -325,7 +326,8 @@ onBeforeUnmount(() => {
           @touchstart.passive="onTouchStart"
           @touchend="onTouchEnd"
         >
-          <img :key="zoomImg.src" :src="zoomImg.src" :alt="t(zoomImg.alt)" draggable="false" />
+          <video v-if="zoomImg.video" :key="zoomImg.video" class="lightbox-video" :src="zoomImg.video" :poster="zoomImg.src" :aria-label="t(zoomImg.alt)" autoplay muted loop playsinline @click.stop />
+          <img v-else :key="zoomImg.src" :src="zoomImg.src" :alt="t(zoomImg.alt)" draggable="false" />
           <button type="button" class="lightbox-close" :aria-label="lang === 'de' ? 'Schließen' : 'Close'" @click.stop="zoom = null">
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 2 L18 18 M18 2 L2 18" /></svg>
           </button>
@@ -676,7 +678,8 @@ onBeforeUnmount(() => {
   cursor: zoom-out;
   touch-action: pan-y;
 }
-.lightbox img {
+.lightbox img,
+.lightbox-video {
   max-width: 100%;
   max-height: 100%;
   width: auto;

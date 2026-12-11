@@ -95,6 +95,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         >
           <span>{{ t(img.alt) }}</span>
         </div>
+        <LoopVideo v-else-if="img.video" class="slide-video" :src="img.video" :poster="img.src" :w="img.w" :h="img.h" :label="t(img.alt)" :style="{ width: 'min(100%, calc(78vh * ' + img.w / img.h + '))' }" />
         <img v-else :src="img.src" :width="img.w" :height="img.h" :alt="t(img.alt)" loading="lazy" draggable="false" />
       </div>
     </div>

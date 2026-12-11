@@ -8,6 +8,8 @@ export interface Img {
   caption?: L;
   /** Bild fehlt noch: zeigt einen grauen Platzhalter mit dem alt-Text */
   placeholder?: boolean;
+  /** Stummes Loop-Video (mp4); src ist dann das Standbild */
+  video?: string;
 }
 
 export interface Insight {
