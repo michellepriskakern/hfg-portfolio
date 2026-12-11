@@ -240,15 +240,6 @@ const project: Project = {
           },
         },
         {
-          src: "/img/cura/sketches.webp",
-          w: 2000,
-          h: 1500,
-          alt: {
-            de: "Skizzenblatt mit ersten Ideen zu Erkennung, Dispenser und Bildschirm",
-            en: "Sketch sheet with first ideas on recognition, dispenser and screen",
-          },
-        },
-        {
           src: "/img/cura/concept-sketch.webp",
           w: 630,
           h: 634,
