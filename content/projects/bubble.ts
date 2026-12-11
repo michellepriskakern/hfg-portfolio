@@ -24,9 +24,11 @@ const project: Project = {
   tools: ["Figma", "Miro", "Notion", "Premiere Pro", "After Effects"],
   focus: [
     { de: "Research", en: "Research" },
+    { de: "Experteninterviews", en: "Expert interviews" },
     { de: "Konzept", en: "Concept" },
+    { de: "UX/UI Design", en: "UX/UI design" },
     { de: "Wireframes", en: "Wireframes" },
-    { de: "Screen Design", en: "Screen design" },
+    { de: "Prototyping", en: "Prototyping" },
   ],
   disciplines: { de: "App · Wearable · KI", en: "App · Wearable · AI" },
   cover: {
