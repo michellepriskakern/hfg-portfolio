@@ -78,7 +78,7 @@ const nr = (i: number) => String(i + 1).padStart(2, "0");
 
 /*
  * Freie Komposition: jede Kachel hat eine eigene Zeile, Position und Format,
- * ein ruhiges eigenes Scroll-Tempo (drift) und ein Tempo für das Bild im Rahmen (speed).
+ * ein ruhiges eigenes Scroll-Tempo (drift). Das Bild im Rahmen bleibt statisch.
  * Ab dem 5. Projekt wiederholt sich das Muster.
  */
 const layouts = [
@@ -132,7 +132,6 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
             <div v-reveal class="tile-inner">
               <div class="img-frame tile-img" :style="{ aspectRatio: layoutFor(i).ratio }">
                 <img
-                  v-parallax="layoutFor(i).speed"
                   :src="p.cover.src"
                   :width="p.cover.w"
                   :height="p.cover.h"
@@ -284,8 +283,7 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
 }
 .tile-img img {
   width: 100%;
-  height: 120%;
-  translate: 0 -8.33%;
+  height: 100%;
   object-fit: cover;
   transition: scale 0.9s var(--ease-fluid);
 }
