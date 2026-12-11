@@ -76,16 +76,16 @@ const project: Project = {
   problem: {
     text: [
       {
-        de: "Menschen mit Borderline erleben oft einen starken inneren Druck, der bis zur Selbstverletzung führen kann. In der Therapie lernen sie sogenannte Skills, etwa Atemübungen, um diesen Druck umzuleiten. Im Alltag zwischen den Sitzungen sind sie damit aber allein: Körperliche Warnzeichen wie Herzklopfen werden oft erst spät bemerkt, Skills kommen nicht rechtzeitig zum Einsatz, und was eine Situation ausgelöst hat, ist in der nächsten Sitzung schwer nachzuvollziehen.",
-        en: "People with borderline often experience strong inner pressure that can lead to self-harm. In therapy they learn so-called skills, such as breathing exercises, to redirect this pressure. In everyday life between sessions, however, they are on their own: physical warning signs such as a racing heart are often noticed late, skills are not used in time, and what triggered a situation is hard to retrace in the next session.",
+        de: "Menschen mit Borderline erleben oft einen starken inneren Druck. In der Therapie lernen sie, damit umzugehen. Im Alltag zwischen den Sitzungen sind sie aber allein: Körperliche Warnzeichen wie Herzklopfen werden oft erst spät bemerkt, Gelerntes kommt nicht rechtzeitig zum Einsatz, und was eine Situation ausgelöst hat, ist in der nächsten Sitzung schwer nachzuvollziehen.",
+        en: "People with borderline often experience strong inner pressure. In therapy they learn how to deal with it. In everyday life between sessions, however, they are on their own: physical warning signs such as a racing heart are often noticed late, what they have learned is not used in time, and what triggered a situation is hard to retrace in the next session.",
       },
       {
         de: "Am Anfang stand eine offene Idee: ein persönlicher Assistent, der sich in überfordernden Situationen wie eine schützende Blase um einen legt. Wir recherchierten dazu Borderline, Schizophrenie und die narzisstische Persönlichkeitsstörung. Alle drei abzudecken wäre nicht seriös gewesen, dafür sind sie zu verschieden. Borderline bot das größte Potenzial für eine Unterstützung, die wirklich hilft.",
         en: "It started with an open idea: a personal assistant that wraps itself around you like a protective bubble in overwhelming situations. We researched borderline, schizophrenia and narcissistic personality disorder. Covering all three would not have been credible, they are too different. Borderline offered the greatest potential for support that really helps.",
       },
       {
-        de: "Weil das Thema so sensibel ist, sprachen wir mit einer Psychotherapeutin, einer ambulanten Familienhilfe, einer Diplom-Psychologin und einer Pflegefachkraft aus der Psychiatrie. Den Krankheitsverlauf zeichneten wir einmal aus Sicht der Betroffenen und einmal aus Sicht der Angehörigen nach. Dabei zeigte sich: Das Umfeld wird kaum einbezogen, viele Betroffene haben eine Vertrauensperson, der sie alles erzählen, und nach außen wollen sie ihr Leiden oft verbergen. Auf dem Markt fanden wir Apps zum Tracken und zum Lernen von Skills, aber keine Anwendung zur Reflexion.",
-        en: "Because the topic is so sensitive, we spoke to a psychotherapist, an outpatient family support worker, a psychologist and a psychiatric nurse. We traced the course of the illness once from the perspective of those affected and once from that of their relatives. What we saw: the people around them are hardly involved, many affected people have one trusted person they tell everything, and towards the outside world they often want to hide their suffering. On the market we found apps for tracking and for learning skills, but nothing for reflection.",
+        de: "Weil das Thema so sensibel ist, sprachen wir mit einer Psychotherapeutin, einer ambulanten Familienhilfe, einer Diplom-Psychologin und einer Pflegefachkraft aus der Psychiatrie. Den Krankheitsverlauf zeichneten wir einmal aus Sicht der Betroffenen und einmal aus Sicht der Angehörigen nach. Dabei zeigte sich: Das Umfeld wird kaum einbezogen, viele Betroffene haben eine Vertrauensperson, der sie alles erzählen, und nach außen wollen sie ihr Leiden oft verbergen. Auf dem Markt fanden wir Apps zum Tracken und zum Üben von Bewältigungsstrategien, aber keine Anwendung zur Reflexion.",
+        en: "Because the topic is so sensitive, we spoke to a psychotherapist, an outpatient family support worker, a psychologist and a psychiatric nurse. We traced the course of the illness once from the perspective of those affected and once from that of their relatives. What we saw: the people around them are hardly involved, many affected people have one trusted person they tell everything, and towards the outside world they often want to hide their suffering. On the market we found apps for tracking and for practising coping strategies, but nothing for reflection.",
       },
     ],
   },
@@ -105,8 +105,8 @@ const project: Project = {
           en: "Bubble grew out of this scenario. In our research we had come across early approaches in which AI predicts moods, analyses speech or acts as a conversation partner. Bubble takes this further and accompanies you through the whole day. The smartwatch notices when tension rises and helps in the moment itself. In the evening you make sense of what happened together with the AI in the app, and it is discussed in the next therapy session. What the interviews taught us applies throughout: Bubble should support, not provide therapy.",
         },
         {
-          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert.",
-          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use skills such as breathing exercises in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her.",
+          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, was sie in der Therapie gelernt hat, wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert.",
+          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use what she learned in therapy in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her.",
         },
       ],
       images: [
@@ -142,8 +142,8 @@ const project: Project = {
           en: "The AI is the core of Bubble. It continuously evaluates what the smartwatch measures: heart rate, stress level, body temperature and skin conductance. Technically we imagine a neural network that recognises patterns in the biometric data and adapts to the individual person through machine learning. Only when it detects a critical change does Bubble switch on and record the conversations in that situation. It replaces the voices of the other people with its own AI voice to protect their privacy.",
         },
         {
-          de: "Aus den Aufnahmen analysiert die KI, was den kritischen Moment ausgelöst hat, und erkennt emotionale Zustände an Sprachmustern. In der Reflexion wird sie zum virtuellen Helfer, der sich an der Dialektischen Verhaltenstherapie (DBT) orientiert, Übungen begleitet und Techniken zur Stabilisierung vorschlagen kann. Weil sie mit der Zeit sieht, welche Übungen und Skills wirken, kann sie helfen, die Behandlung zu personalisieren. Erkennt sie in den Biosignalen Hinweise auf eine akute Krise, kann sie Angehörige oder Therapeut:innen alarmieren.",
-          en: "From the recordings, the AI analyses what triggered the critical moment and recognises emotional states from speech patterns. In the reflection it becomes a virtual helper that is based on dialectical behaviour therapy (DBT), guides exercises and can suggest stabilisation techniques. Because over time it sees which exercises and skills work, it can help to personalise treatment. If it detects signs of an acute crisis in the biosignals, it can alert relatives or therapists.",
+          de: "Aus den Aufnahmen analysiert die KI, was den kritischen Moment ausgelöst hat, und erkennt emotionale Zustände an Sprachmustern. In der Reflexion wird sie zum virtuellen Helfer, der sich an der Dialektischen Verhaltenstherapie (DBT) orientiert, Übungen begleitet und Techniken zur Stabilisierung vorschlagen kann. Weil sie mit der Zeit sieht, welche Übungen wirken, kann sie helfen, die Behandlung zu personalisieren. Erkennt sie in den Biosignalen Hinweise auf eine akute Krise, kann sie Angehörige oder Therapeut:innen alarmieren.",
+          en: "From the recordings, the AI analyses what triggered the critical moment and recognises emotional states from speech patterns. In the reflection it becomes a virtual helper that is based on dialectical behaviour therapy (DBT), guides exercises and can suggest stabilisation techniques. Because over time it sees which exercises work, it can help to personalise treatment. If it detects signs of an acute crisis in the biosignals, it can alert relatives or therapists.",
         },
         {
           de: "Uns ist bewusst, dass das kritische Punkte sind. Aufnahmen im Alltag sind mit dem heutigen Datenschutz kaum vereinbar. Unser Konzept geht davon aus, dass es für Menschen mit Borderline, die ein solches System wirklich brauchen, Ausnahmen geben kann. Wir halten den Mehrwert für Betroffene für größer als das Risiko, aber nur unter strengen Regeln: Bubble hört nicht dauerhaft mit, sondern nur, wenn sich die Werte kritisch verändern, und die Aufnahmen dienen allein der Reflexion. Dazu kommen zwei weitere Risiken. Betroffene dürfen nicht so abhängig von der KI werden, dass sie professionelle Hilfe meiden, und KI-Systeme können Gefühle oder Verhaltensmuster falsch deuten. Deshalb wird alles, was die KI auswertet, in der Sitzung gemeinsam eingeordnet.",
@@ -224,8 +224,8 @@ const project: Project = {
       title: { de: "Den Druck umleiten, bevor er überhandnimmt", en: "Redirecting the pressure before it takes over" },
       text: [
         {
-          de: "Innerer Druck ist bei Borderline häufig und kann bis zur Selbstverletzung führen. Skills helfen, diesen Drang umzuleiten, etwa eine Atemübung oder ein Massageball.",
-          en: "Inner pressure is common with borderline and can lead to self-harm. Skills help to redirect this urge, for example a breathing exercise or a massage ball.",
+          de: "Innerer Druck ist bei Borderline häufig und kann bis zur Selbstverletzung führen. In der Therapie lernen Betroffene deshalb sogenannte Skills. Das sind Fähigkeiten, mit denen sie Gefühle regulieren, Anspannung abbauen und den Drang umleiten, etwa eine Atemübung oder ein Massageball.",
+          en: "Inner pressure is common with borderline and can lead to self-harm. That is why people learn so-called skills in therapy. These are abilities that help them regulate emotions, reduce tension and redirect the urge, for example a breathing exercise or a massage ball.",
         },
         {
           de: "Damit sie rechtzeitig zum Einsatz kommen, erinnert die Smartwatch im kritischen Moment an den eigenen Skill. Abends fragt Bubble in der Reflexion nach, ob er geholfen hat und wie er sich angefühlt hat. Weil Bubble sieht, wie schnell die Werte danach gesunken sind, lässt sich die Wirkung einschätzen. Mit diesen Daten lassen sich in der Therapie passende Skills auswählen.",
@@ -355,21 +355,25 @@ const project: Project = {
       ],
     },
     {
-      id: "entwicklung",
-      nav: { de: "Entwicklung", en: "Development" },
-      title: { de: "Von der schützenden Blase zur Uhr am Handgelenk", en: "From a protective bubble to a watch on the wrist" },
+      id: "iteration",
+      nav: { de: "Iteration", en: "Iteration" },
+      title: { de: "Von der schützenden Blase zum fertigen Konzept", en: "From a protective bubble to the finished concept" },
       text: [
         {
-          de: "Unser erstes Konzept nahm die Blase wörtlich. Mit Augmented oder Virtual Reality und Noise-Cancelling-Kopfhörern sollte man sich in überfordernden Situationen abschirmen können, darin Atemübungen machen, und Sensoren sollten Biofeedback liefern. In den Skizzen tauchten außerdem Ringe, Ohrringe und schwebende Bubbles im Therapieraum auf.",
-          en: "Our first concept took the bubble literally. Using augmented or virtual reality and noise-cancelling headphones, you would be able to shield yourself in overwhelming situations, do breathing exercises inside, and sensors would provide biofeedback. Our sketches also featured rings, earrings and floating bubbles in the therapy room.",
+          de: "Unser erstes Konzept nahm die Blase wörtlich. Mit Augmented oder Virtual Reality und Noise-Cancelling-Kopfhörern sollte man sich in überfordernden Situationen abschirmen und darin Atemübungen machen können. In den Skizzen tauchten außerdem Ringe, Ohrringe und schwebende Bubbles im Therapieraum auf. In den Besprechungen merkten wir, dass wir zu sehr an diesem Bild festhielten, und kamen zur alltagstauglicheren Kombination aus Smartwatch, App und Tablet. Die Blase blieb als Gestalt der KI erhalten.",
+          en: "Our first concept took the bubble literally. Using augmented or virtual reality and noise-cancelling headphones, you would be able to shield yourself in overwhelming situations and do breathing exercises inside. Our sketches also featured rings, earrings and floating bubbles in the therapy room. In our discussions we realised we were holding on to this image too much and arrived at the more everyday combination of smartwatch, app and tablet. The bubble survived as the shape of the AI.",
         },
         {
-          de: "In den Besprechungen merkten wir, dass wir zu sehr an diesem Bild festhielten. Vieles ließ sich einfacher und alltagstauglicher lösen. So kamen wir zur Kombination aus Smartwatch und App, ergänzt um eine Tablet-Ansicht für die Therapie. Die Blase blieb als Figur erhalten: Bubble wurde zur KI, die durch die Reflexion führt.",
-          en: "In our discussions we realised we were holding on to this image too much. Much of it could be solved more simply and in a way that fits everyday life. This brought us to the combination of smartwatch and app, plus a tablet view for therapy. The bubble survived as a character: Bubble became the AI that guides through the reflection.",
+          de: "Mit Userflow und Informationsarchitektur legten wir fest, wie die Geräte ineinandergreifen. Ein Storyboard erzählt einen Tag in Leylas Leben und wurde zur Grundlage für das Filmskript und die Liste der Screens. Im Feedback dazu stellte sich die Frage, ob schwebende Bubbles im Therapieraum wirklich nötig sind. Wir ersetzten sie durch einen Therapiemodus, der sich auf ein Whiteboard spiegeln lässt und alles Wichtige auf einen Blick zeigt, statt einzelne Punkte durchklicken zu lassen.",
+          en: "With a user flow and information architecture we defined how the devices interlock. A storyboard tells a day in Leyla's life and became the basis for the film script and the list of screens. Feedback on it raised the question of whether floating bubbles in the therapy room were really necessary. We replaced them with a therapy mode that can be mirrored onto a whiteboard and shows everything important at a glance instead of making you click through individual points.",
         },
         {
-          de: "Mit Userflow und Informationsarchitektur legten wir fest, wie Uhr, App und Therapie ineinandergreifen. Ein Storyboard erzählt einen Tag in Leylas Leben, vom kritischen Moment auf dem Pausenhof bis zur Reflexion am Abend. Daraus entstanden das Skript für den Film und die Liste der Screens, die wir in Figma gestalten mussten.",
-          en: "With a user flow and information architecture we defined how watch, app and therapy interlock. A storyboard tells a day in Leyla's life, from a critical moment in the schoolyard to the reflection in the evening. This became the script for the film and the list of screens we had to design in Figma.",
+          de: "Am schwierigsten waren in den Wireframes die kritischen Momente. Als Bubbles hätten sie mit der KI-Figur konkurriert, deshalb wurden es Kreise, die sich in Größe und Farbe unterscheiden. Auch die Messwerte waren anfangs zu unterschiedlich dargestellt und wurden nicht verstanden, deshalb vereinheitlichten wir ihre Darstellung.",
+          en: "The hardest part of the wireframes was the critical moments. As bubbles they would have competed with the AI character, so they became circles that differ in size and colour. The measurements were also displayed too inconsistently at first and were not understood, so we unified how they are shown.",
+        },
+        {
+          de: "Ein Styleguide hält Uhr, App und Tablet zusammen. Lilatöne stehen für Ruhe und Vertrauen, ein helles Grün für die Therapie, und kritische Momente sind rot, ohne alarmierend zu wirken. Zum Schluss bauten wir einen Klickdummy und drehten und schnitten den Film selbst.",
+          en: "A style guide holds watch, app and tablet together. Shades of purple stand for calm and trust, a light green for therapy, and critical moments are red without feeling alarming. Finally we built a click dummy and shot and edited the film ourselves.",
         },
       ],
       images: [
@@ -391,27 +395,6 @@ const project: Project = {
             en: "Storyboard in six frames from the critical moment at school to the reflection in the evening",
           },
         },
-      ],
-    },
-    {
-      id: "iteration",
-      nav: { de: "Iteration", en: "Iteration" },
-      title: { de: "Was sich auf dem Weg zum Prototyp verändert hat", en: "What changed on the way to the prototype" },
-      text: [
-        {
-          de: "Im Feedback zum Storyboard stellte sich die Frage, ob schwebende Bubbles im Therapieraum wirklich nötig sind. Wir verwarfen sie zugunsten eines Therapiemodus, der sich auf ein Whiteboard spiegeln lässt. Auch dort gingen wir weg vom Durchklicken einzelner Punkte hin zu einer Übersicht wie bei einem Dashboard, damit alles Wichtige auf einen Blick sichtbar ist.",
-          en: "Feedback on the storyboard raised the question of whether floating bubbles in the therapy room were really necessary. We dropped them in favour of a therapy mode that can be mirrored onto a whiteboard. There, too, we moved away from clicking through individual points towards a dashboard-like overview, so that everything important is visible at a glance.",
-        },
-        {
-          de: "Am schwierigsten waren in den Wireframes die kritischen Momente. Als Bubbles hätten sie mit der Figur Bubble konkurriert, deshalb wurden es Kreise, die sich in Größe und Farbe unterscheiden. Die Messwerte waren anfangs zu unterschiedlich dargestellt und wurden nicht verstanden, deshalb vereinheitlichten wir ihre Darstellung.",
-          en: "The hardest part of the wireframes was the critical moments. As bubbles they would have competed with the Bubble character, so they became circles that differ in size and colour. At first the measurements were displayed too inconsistently and were not understood, so we unified how they are shown.",
-        },
-        {
-          de: "Ein Styleguide hält Uhr, App und Tablet zusammen. Lilatöne stehen für Ruhe und Vertrauen, ein helles Grün für die Therapie, und kritische Momente sind rot, ohne alarmierend zu wirken. Zum Schluss bauten wir einen Klickdummy und drehten und schnitten den Film selbst.",
-          en: "A style guide holds watch, app and tablet together. Shades of purple stand for calm and trust, a light green for therapy, and critical moments are red without feeling alarming. Finally we built a click dummy and shot and edited the film ourselves.",
-        },
-      ],
-      images: [
         {
           src: "/img/bubble/wireframes.webp",
           w: 1030,
