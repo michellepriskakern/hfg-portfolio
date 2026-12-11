@@ -89,32 +89,20 @@ const project: Project = {
       },
     ],
   },
-  questionAfter: "zukunft",
-  questionParent: "zukunft",
+  questionLabel: { de: "Future Scenario", en: "Future Scenario" },
+  questionZero: {
+    de: "Was wäre, wenn eine KI, die mit Daten aus dem therapeutischen Kontext trainiert ist, Menschen mit Borderline im Alltag begleiten könnte, genau dann, wenn es kritisch wird?",
+    en: "What if an AI trained on data from a therapeutic context could accompany people with borderline in everyday life, exactly when things become critical?",
+  },
   chapters: [
-    {
-      id: "zukunft",
-      nav: { de: "Zukunftsszenario", en: "Future scenario" },
-      title: { de: "Was wäre, wenn KI die Therapie begleiten könnte?", en: "What if AI could accompany therapy?" },
-      text: [
-        {
-          de: "In unserer Recherche stießen wir auf erste Ansätze, in denen KI Stimmungen vorhersagt, Sprache analysiert oder als Gesprächspartner dient. Daraus entstand unser Zukunftsszenario: KI wird so weit sein, dass sie mit Trainingsdaten aus dem therapeutischen Kontext Menschen zwischen den Sitzungen begleiten kann. Sie kennt die Erkrankung, ist jederzeit ansprechbar und hilft, erlebte Situationen einzuordnen.",
-          en: "In our research we came across early approaches in which AI predicts moods, analyses speech or acts as a conversation partner. This led to our future scenario: AI will be advanced enough that, with training data from a therapeutic context, it can accompany people between sessions. It knows the illness, is always available and helps to make sense of what happened.",
-        },
-        {
-          de: "Die Interviews setzten dafür eine klare Grenze. Die persönliche Betreuung durch Therapeut:innen bleibt zentral. Eine KI soll unterstützen und nicht therapieren.",
-          en: "The interviews set a clear limit for this. Personal care by therapists remains central. An AI should support, not provide therapy.",
-        },
-      ],
-    },
     {
       id: "bubble",
       nav: { de: "Bubble", en: "Bubble" },
       title: { de: "Drei Geräte und eine Stimme, die zuhört", en: "Three devices and a voice that listens" },
       text: [
         {
-          de: "Bubble begleitet durch den ganzen Tag. Die Smartwatch bemerkt, wenn die Anspannung steigt, und hilft im Moment selbst. Abends ordnet man in der App gemeinsam mit der KI ein, was passiert ist, und in der nächsten Therapiesitzung wird es besprochen. Jede Funktion antwortet dabei auf eine Erkenntnis aus unserer Recherche.",
-          en: "Bubble accompanies you through the whole day. The smartwatch notices when tension rises and helps in the moment itself. In the evening you make sense of what happened together with the AI in the app, and it is discussed in the next therapy session. Every feature responds to an insight from our research.",
+          de: "Aus diesem Szenario entstand Bubble. In unserer Recherche waren wir auf erste Ansätze gestoßen, in denen KI Stimmungen vorhersagt, Sprache analysiert oder als Gesprächspartnerin dient. Bubble denkt das weiter und begleitet durch den ganzen Tag. Die Smartwatch bemerkt, wenn die Anspannung steigt, und hilft im Moment selbst. Abends ordnet man in der App gemeinsam mit der KI ein, was passiert ist, und in der nächsten Therapiesitzung wird es besprochen. Dabei gilt, was uns die Interviews mitgegeben haben: Bubble soll unterstützen und nicht therapieren.",
+          en: "Bubble grew out of this scenario. In our research we had come across early approaches in which AI predicts moods, analyses speech or acts as a conversation partner. Bubble takes this further and accompanies you through the whole day. The smartwatch notices when tension rises and helps in the moment itself. In the evening you make sense of what happened together with the AI in the app, and it is discussed in the next therapy session. What the interviews taught us applies throughout: Bubble should support, not provide therapy.",
         },
         {
           de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert.",
@@ -129,6 +117,16 @@ const project: Project = {
           alt: {
             de: "Bubble auf Tablet, Smartphone und Smartwatch",
             en: "Bubble on tablet, smartphone and smartwatch",
+          },
+        },
+        {
+          src: "/img/bubble/bubble-loop.webp",
+          video: "/img/bubble/bubble-loop.mp4",
+          w: 1600,
+          h: 900,
+          alt: {
+            de: "Animation: Die Bubble bewegt sich weich wie eine Seifenblase",
+            en: "Animation: the Bubble moves softly like a soap bubble",
           },
         },
       ],
@@ -148,25 +146,11 @@ const project: Project = {
           en: "From the recordings, the AI analyses what triggered the critical moment and recognises emotional states from speech patterns. In the reflection it becomes a virtual helper that is based on dialectical behaviour therapy (DBT), guides exercises and can suggest stabilisation techniques. Because over time it sees which exercises and skills work, it can help to personalise treatment. If it detects signs of an acute crisis in the biosignals, it can alert relatives or therapists.",
         },
         {
-          de: "Uns ist bewusst, dass das kritische Punkte sind. Aufnahmen im Alltag sind mit dem heutigen Datenschutz kaum vereinbar. Unser Konzept geht davon aus, dass es für Menschen mit Borderline, die ein solches System wirklich brauchen, Ausnahmen geben kann. Wir halten den Mehrwert für Betroffene für größer als das Risiko, aber nur unter strengen Regeln: Bubble hört nicht dauerhaft mit, sondern nur, wenn sich die Werte kritisch verändern, und die Aufnahmen dienen allein der Reflexion. Dazu kommen zwei weitere Risiken. Betroffene dürfen nicht so abhängig von der KI werden, dass sie professionelle Hilfe meiden, und KI-Systeme können Gefühle oder Verhaltensmuster falsch deuten. Deshalb ersetzt Bubble keine Therapeut:innen, und was die KI auswertet, wird in der Sitzung gemeinsam eingeordnet.",
-          en: "We are aware that these are critical points. Recordings in everyday life are hardly compatible with today's data protection. Our concept assumes that there could be exceptions for people with borderline who really need such a system. We believe the benefit for those affected outweighs the risk, but only under strict rules: Bubble does not listen all the time, only when the values change critically, and the recordings serve the reflection alone. Two further risks come on top. Affected people must not become so dependent on the AI that they avoid professional help, and AI systems can misinterpret feelings or behaviour patterns. That is why Bubble does not replace therapists, and what the AI evaluates is put into context together in the session.",
-        },
-        {
-          de: "Damit man Bubble als Gegenüber erkennt, hat sie eine eigene Gestalt mit drei Zuständen: ein ruhiges blaues Logo, ein Ring, wenn sie spricht, und Rot, wenn es um einen kritischen Moment geht.",
-          en: "So that Bubble can be recognised as a counterpart, it has its own shape with three states: a calm blue logo, a ring when it speaks and red when a critical moment is concerned.",
+          de: "Uns ist bewusst, dass das kritische Punkte sind. Aufnahmen im Alltag sind mit dem heutigen Datenschutz kaum vereinbar. Unser Konzept geht davon aus, dass es für Menschen mit Borderline, die ein solches System wirklich brauchen, Ausnahmen geben kann. Wir halten den Mehrwert für Betroffene für größer als das Risiko, aber nur unter strengen Regeln: Bubble hört nicht dauerhaft mit, sondern nur, wenn sich die Werte kritisch verändern, und die Aufnahmen dienen allein der Reflexion. Dazu kommen zwei weitere Risiken. Betroffene dürfen nicht so abhängig von der KI werden, dass sie professionelle Hilfe meiden, und KI-Systeme können Gefühle oder Verhaltensmuster falsch deuten. Deshalb wird alles, was die KI auswertet, in der Sitzung gemeinsam eingeordnet.",
+          en: "We are aware that these are critical points. Recordings in everyday life are hardly compatible with today's data protection. Our concept assumes that there could be exceptions for people with borderline who really need such a system. We believe the benefit for those affected outweighs the risk, but only under strict rules: Bubble does not listen all the time, only when the values change critically, and the recordings serve the reflection alone. Two further risks come on top. Affected people must not become so dependent on the AI that they avoid professional help, and AI systems can misinterpret feelings or behaviour patterns. That is why everything the AI evaluates is put into context together in the session.",
         },
       ],
       images: [
-        {
-          src: "/img/bubble/bubble-loop.webp",
-          video: "/img/bubble/bubble-loop.mp4",
-          w: 1600,
-          h: 900,
-          alt: {
-            de: "Animation: Die Bubble bewegt sich weich wie eine Seifenblase",
-            en: "Animation: the Bubble moves softly like a soap bubble",
-          },
-        },
         {
           src: "/img/bubble/bubble-states.webp",
           w: 2000,
@@ -175,6 +159,12 @@ const project: Project = {
             de: "Drei Zustände der Bubble: Logo, sprechende Bubble in der Reflexion und rote Bubble für kritische Momente",
             en: "Three states of the Bubble: logo, speaking Bubble in the reflection and red Bubble for critical moments",
           },
+        },
+      ],
+      after: [
+        {
+          de: "Je nach Situation verändert Bubble ihr Aussehen. Im Ruhezustand ist sie ein blaues Logo, wenn sie in der Reflexion spricht, legt sich ein Ring um sie, und geht es um einen kritischen Moment, wird sie rot, ohne alarmierend zu wirken. So erkennt man auf einen Blick, in welcher Rolle Bubble gerade da ist.",
+          en: "Depending on the situation, Bubble changes its appearance. At rest it is a blue logo, when it speaks in the reflection a ring forms around it, and when a critical moment is concerned it turns red without feeling alarming. This way you can see at a glance which role Bubble is in right now.",
         },
       ],
     },

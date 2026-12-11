@@ -27,10 +27,10 @@ const sections = computed(() => [
   /* Kurzfassung nur, wenn es keinen Problem-Abschnitt gibt – sonst doppelt */
   ...(project.intro || !project.problem ? [{ id: "intro", nav: t(project.intro ? site.ui.project : site.ui.summary) }] : []),
   ...(project.problem ? [{ id: "problem", nav: t(site.ui.problem) }] : []),
-  ...(!project.questionAfter && !project.questionParent ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
+  ...(!project.questionAfter && !project.questionParent ? [{ id: "question", nav: t(project.questionLabel ?? site.ui.questionZero) }] : []),
   ...project.chapters.flatMap((c) => [
     ...(c.sub ? [] : [{ id: c.id, nav: t(c.nav) }]),
-    ...(c.id === project.questionAfter && !project.questionParent ? [{ id: "question", nav: t(site.ui.questionZero) }] : []),
+    ...(c.id === project.questionAfter && !project.questionParent ? [{ id: "question", nav: t(project.questionLabel ?? site.ui.questionZero) }] : []),
   ]),
   ...(project.youtubeId && !project.heroVideo ? [{ id: "video", nav: t(site.ui.video) }] : []),
   ...(project.learnings?.length ? [{ id: "learnings", nav: t(site.ui.learningsLabel) }] : []),
@@ -220,8 +220,8 @@ onBeforeUnmount(() => {
         <!-- Leitfrage / Question Zero (ohne questionAfter direkt nach dem Problem) -->
         <section v-if="!project.questionAfter" id="question" data-chapter :data-parent="project.questionParent" class="blk">
           <header class="blk-head">
-            <p class="label bracket">{{ t(site.ui.questionZero) }}</p>
-            <h2 class="blk-title">{{ t(site.ui.questionTitle) }}</h2>
+            <p class="label bracket">{{ t(project.questionLabel ?? site.ui.questionZero) }}</p>
+            <h2 class="blk-title">{{ t(project.questionLabel ?? site.ui.questionTitle) }}</h2>
           </header>
           <p v-reveal class="blk-full statement">„{{ t(project.questionZero ?? project.challenge) }}“</p>
         </section>
@@ -273,11 +273,15 @@ onBeforeUnmount(() => {
               <figcaption v-if="img.caption" class="p-cap">{{ t(img.caption) }}</figcaption>
             </figure>
           </div>
+
+          <div v-if="c.after?.length" v-reveal class="blk-text blk-after">
+            <p v-for="(para, k) in c.after" :key="k">{{ t(para) }}</p>
+          </div>
         </section>
         <section v-if="c.id === project.questionAfter" id="question" data-chapter :data-parent="project.questionParent" class="blk">
           <header class="blk-head">
-            <p class="label bracket">{{ t(site.ui.questionZero) }}</p>
-            <h2 class="blk-title">{{ t(site.ui.questionTitle) }}</h2>
+            <p class="label bracket">{{ t(project.questionLabel ?? site.ui.questionZero) }}</p>
+            <h2 class="blk-title">{{ t(project.questionLabel ?? site.ui.questionTitle) }}</h2>
           </header>
           <p v-reveal class="blk-full statement">„{{ t(project.questionZero ?? project.challenge) }}“</p>
         </section>
@@ -524,6 +528,11 @@ onBeforeUnmount(() => {
   .blk-full {
     grid-column: 1 / -1;
   }
+}
+
+/* Text unter den Bildern, rechts ohne Überschrift */
+.blk-after {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* Leitsatz über die ganze Breite – Question Zero und Zitate */

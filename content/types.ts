@@ -29,6 +29,8 @@ export interface Chapter {
   /** eingesetzte Methoden – erscheinen als Chips */
   methods?: L[];
   insights?: Insight[];
+  /** Text unter den Bildern, ohne eigene Überschrift links (gehört noch zum Kapitel) */
+  after?: L[];
   /** hervorgehobene Aussage, z. B. Leitfrage oder Zitat */
   quote?: { text: L; source?: L };
   images?: Img[];
@@ -59,6 +61,8 @@ export interface Project {
   problem?: { text: L[]; fact?: L; factSource?: L };
   /** Leitfrage / Question Zero; ohne Angabe wird challenge genutzt */
   questionZero?: L;
+  /** Eigene Bezeichnung statt „Question Zero“, z. B. „Future Scenario“ (Index, Label und Überschrift) */
+  questionLabel?: L;
   /** Kapitel-id, nach dem die Question Zero erscheint; ohne Angabe direkt nach dem Problem */
   questionAfter?: string;
   /** Question Zero nicht im Index zeigen; beim Scrollen wird dieses Kapitel markiert */
