@@ -11,6 +11,7 @@ const { t, lang } = useLang();
 const track = ref<HTMLElement | null>(null);
 const active = ref(0);
 let raf = 0;
+let userMoved = false;
 
 const onScroll = () => {
   cancelAnimationFrame(raf);
@@ -22,21 +23,43 @@ const onScroll = () => {
 };
 
 const go = (i: number) => {
+  userMoved = true;
   const el = track.value;
   if (!el) return;
   const n = Math.max(0, Math.min(props.images.length - 1, i));
   el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
 };
 
-/* Immer beim ersten Bild starten, auch wenn der Browser eine alte Position wiederherstellt */
-onMounted(() => {
+/* Immer beim ersten Bild starten. Safari stellt beim Neuladen die alte Position
+   der Galerie wieder her, und zwar erst nach dem Laden. Deshalb wird die Galerie
+   in den ersten Sekunden zurückgesetzt, solange die Person sie nicht selbst bewegt. */
+let guardUntil = 0;
+const markUser = () => {
+  userMoved = true;
+};
+const resetStart = () => {
   const el = track.value;
-  if (!el) return;
-  el.scrollLeft = 0;
+  if (!el || userMoved) return;
+  if (el.scrollLeft !== 0) el.scrollLeft = 0;
   active.value = 0;
-  requestAnimationFrame(() => {
-    el.scrollLeft = 0;
-  });
+};
+const onTrackScroll = () => {
+  if (!userMoved && Date.now() < guardUntil) resetStart();
+  onScroll();
+};
+const timers: number[] = [];
+onMounted(() => {
+  guardUntil = Date.now() + 3000;
+  resetStart();
+  requestAnimationFrame(resetStart);
+  [100, 400, 1000, 2000].forEach((ms) => timers.push(window.setTimeout(resetStart, ms)));
+  window.addEventListener("load", resetStart);
+  window.addEventListener("pageshow", resetStart);
+});
+onBeforeUnmount(() => {
+  timers.forEach((t) => clearTimeout(t));
+  window.removeEventListener("load", resetStart);
+  window.removeEventListener("pageshow", resetStart);
 });
 
 onBeforeUnmount(() => cancelAnimationFrame(raf));
@@ -49,9 +72,12 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
       ref="track"
       class="slider-track"
       tabindex="0"
-      @scroll.passive="onScroll"
-      @keydown.left.prevent="go(active - 1)"
-      @keydown.right.prevent="go(active + 1)"
+      @scroll.passive="onTrackScroll"
+      @pointerdown="markUser"
+      @touchstart.passive="markUser"
+      @wheel.passive="markUser"
+      @keydown.left.prevent="markUser(); go(active - 1)"
+      @keydown.right.prevent="markUser(); go(active + 1)"
     >
       <div
         v-for="(img, i) in images"
