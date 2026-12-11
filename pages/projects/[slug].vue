@@ -151,8 +151,7 @@ onBeforeUnmount(() => {
           <dt class="label bracket">{{ t(site.ui.team) }}</dt>
           <dd>
             <template v-for="(m, i) in project.team" :key="m.name">
-              <a v-if="m.url" :href="m.url" target="_blank" rel="noopener" class="link-u">{{ m.name }}<HoverArrow class="hover-arrow--inline hover-arrow--text p-team-arrow" /></a>
-              <span v-else>{{ m.name }}</span><span v-if="i < project.team.length - 1">, </span>
+              <span class="p-member"><a v-if="m.url" :href="m.url" target="_blank" rel="noopener" class="link-u">{{ m.name }}<HoverArrow class="hover-arrow--inline hover-arrow--text p-team-arrow" /></a><span v-else>{{ m.name }}</span><span v-if="i < project.team.length - 1">,</span></span>{{ i < project.team.length - 1 ? " " : "" }}
             </template>
           </dd>
         </div>
@@ -407,6 +406,10 @@ onBeforeUnmount(() => {
   }
 }
 /* Pfeil direkt am Namen, mit etwas Luft zum Komma */
+/* Namen nie zwischen Vor- und Nachname umbrechen */
+.p-member {
+  white-space: nowrap;
+}
 .p-team-arrow {
   margin-left: 0.1em;
   margin-right: 0.2em;

@@ -62,8 +62,8 @@ const project: Project = {
     },
     text: [
       {
-        de: "Bubble unterstützt Menschen mit Borderline dabei, kritische Momente im Alltag früher zu bemerken und besser zu verstehen. Eine Smartwatch misst biometrische Daten und meldet sich, wenn die Anspannung steigt. Abends führt die KI Bubble in der App durch eine Reflexion des Tages, und im Therapiemodus entscheiden Nutzer:innen selbst, was sie in der Sitzung teilen.",
-        en: "Bubble helps people with borderline notice critical moments in everyday life earlier and understand them better. A smartwatch measures biometric data and reacts when tension rises. In the evening the AI Bubble guides through a reflection of the day in the app, and in therapy mode users decide for themselves what they share in the session.",
+        de: "Bubble unterstützt Menschen mit Borderline dabei, kritische Momente im Alltag früher zu bemerken und besser zu verstehen. Dafür greifen eine Smartwatch, eine App mit einer KI als Gesprächspartnerin und ein Therapiemodus ineinander.",
+        en: "Bubble helps people with borderline notice critical moments in everyday life earlier and understand them better. A smartwatch, an app with an AI as a conversation partner and a therapy mode work together to do this.",
       },
       {
         de: "Entstanden ist Bubble im Kurs Invention Design 1 im 3. Semester an der HfG Schwäbisch Gmünd. Der Kurs fragt, welche Probleme in Zukunft relevant werden und welche Erfindungen darauf antworten könnten. In vier Monaten haben wir das Thema erforscht, das Konzept entwickelt, die Screens für Smartwatch, App und Tablet gestaltet und einen Film gedreht.",
@@ -100,8 +100,8 @@ const project: Project = {
           en: "In our research we came across early approaches in which AI predicts moods, analyses speech or acts as a conversation partner. This led to our future scenario: AI will be advanced enough that, with training data from a therapeutic context, it can accompany people between sessions. It knows the illness, is always available and helps to make sense of what happened.",
         },
         {
-          de: "Die Interviews setzten dafür eine klare Grenze. Die persönliche Betreuung durch Therapeut:innen bleibt zentral. Eine KI soll unterstützen und nicht therapieren. Bubble ist deshalb so gedacht, dass alles, was im Alltag entsteht, in die Therapie zurückfließt.",
-          en: "The interviews set a clear limit for this. Personal care by therapists remains central. An AI should support, not provide therapy. That is why Bubble is designed so that everything that comes up in everyday life flows back into therapy.",
+          de: "Die Interviews setzten dafür eine klare Grenze. Die persönliche Betreuung durch Therapeut:innen bleibt zentral. Eine KI soll unterstützen und nicht therapieren.",
+          en: "The interviews set a clear limit for this. Personal care by therapists remains central. An AI should support, not provide therapy.",
         },
       ],
     },
@@ -111,12 +111,12 @@ const project: Project = {
       title: { de: "Drei Geräte und eine Stimme, die zuhört", en: "Three devices and a voice that listens" },
       text: [
         {
-          de: "Bubble besteht aus einer Smartwatch, einer App und einem Therapiemodus auf dem Tablet. Die Uhr erkennt kritische Momente im Alltag, die App hilft abends, sie zu verstehen, und in der Therapie werden sie gemeinsam besprochen. Im Mittelpunkt steht die KI Bubble. Sie führt durch die Reflexion, bezieht sich auf gemessene Werte und Momente und geht auf die Antworten ein. Als Logo ist sie blau, wenn sie spricht, legt sich ein Ring um sie, und bei kritischen Momenten wird sie rot.",
-          en: "Bubble consists of a smartwatch, an app and a therapy mode on the tablet. The watch recognises critical moments in everyday life, the app helps to understand them in the evening, and in therapy they are discussed together. At the centre is the AI Bubble. It guides through the reflection, refers to measured values and moments and responds to the answers. As a logo it is blue, when it speaks a ring forms around it, and for critical moments it turns red.",
+          de: "Bubble begleitet durch den ganzen Tag. Die Smartwatch bemerkt, wenn die Anspannung steigt, und hilft im Moment selbst. Abends ordnet man in der App gemeinsam mit der KI ein, was passiert ist, und in der nächsten Therapiesitzung wird es besprochen. Jede Funktion antwortet dabei auf eine Erkenntnis aus unserer Recherche.",
+          en: "Bubble accompanies you through the whole day. The smartwatch notices when tension rises and helps in the moment itself. In the evening you make sense of what happened together with the AI in the app, and it is discussed in the next therapy session. Every feature responds to an insight from our research.",
         },
         {
-          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert. Jede Funktion von Bubble antwortet auf eine Erkenntnis aus unserer Recherche.",
-          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use skills such as breathing exercises in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her. Every feature of Bubble responds to an insight from our research.",
+          de: "Gestaltet ist Bubble für Menschen mit diagnostizierter Borderline-Persönlichkeitsstörung, die bereits in Therapie sind. Unsere Persona Leyla ist 22, geht zur Schule und ist seit einem Jahr in ambulanter Therapie. Anspannung bemerkt sie erst spät, Skills wie Atemübungen wendet sie nicht immer rechtzeitig an, und regelmäßig über ihren Tag nachzudenken fällt ihr schwer. Sie wünscht sich ein Werkzeug, das diskret ist und sie nicht stigmatisiert.",
+          en: "Bubble is designed for people with a diagnosed borderline personality disorder who are already in therapy. Our persona Leyla is 22, goes to school and has been in outpatient therapy for a year. She notices tension late, does not always use skills such as breathing exercises in time, and finds it hard to reflect on her day regularly. She wants a tool that is discreet and does not stigmatise her.",
         },
       ],
       images: [
@@ -129,6 +129,28 @@ const project: Project = {
             en: "Bubble on tablet, smartphone and smartwatch",
           },
         },
+      ],
+    },
+    {
+      id: "ki",
+      sub: true,
+      nav: { de: "KI", en: "AI" },
+      title: { de: "Wann Bubble zuhört und wann nicht", en: "When Bubble listens and when it does not" },
+      text: [
+        {
+          de: "Die KI ist der Kern von Bubble. Sie wertet laufend aus, was die Smartwatch misst: Herzfrequenz, Stresslevel, Körpertemperatur und Hautleitwert. Erst wenn sie eine kritische Veränderung erkennt, schaltet sie sich ein und zeichnet die Gespräche in dieser Situation auf. So lässt sich abends in der Reflexion nachvollziehen, was den Moment ausgelöst hat. Die Stimmen der Gesprächspartner:innen ersetzt Bubble dabei durch ihre eigene KI-Stimme, damit deren Privatsphäre geschützt bleibt.",
+          en: "The AI is the core of Bubble. It continuously evaluates what the smartwatch measures: heart rate, stress level, body temperature and skin conductance. Only when it detects a critical change does it switch on and record the conversations in that situation. This makes it possible to understand in the evening reflection what triggered the moment. Bubble replaces the voices of the other people with its own AI voice to protect their privacy.",
+        },
+        {
+          de: "Uns ist bewusst, dass das ein kritischer Punkt ist. Aufnahmen im Alltag sind mit dem heutigen Datenschutz kaum vereinbar. Unser Konzept geht davon aus, dass es für Menschen mit Borderline, die ein solches System wirklich brauchen, Ausnahmen geben kann. Wir halten den Mehrwert für Betroffene für größer als das Risiko, aber nur unter strengen Regeln: Bubble hört nicht dauerhaft mit, sondern nur, wenn sich die Werte kritisch verändern, und die Aufnahmen dienen allein der Reflexion.",
+          en: "We are aware that this is a critical point. Recordings in everyday life are hardly compatible with today's data protection. Our concept assumes that there could be exceptions for people with borderline who really need such a system. We believe the benefit for those affected outweighs the risk, but only under strict rules: Bubble does not listen all the time, only when the values change critically, and the recordings serve the reflection alone.",
+        },
+        {
+          de: "Damit man Bubble als Gegenüber erkennt, hat sie eine eigene Gestalt mit drei Zuständen: ein ruhiges blaues Logo, ein Ring, wenn sie spricht, und Rot, wenn es um einen kritischen Moment geht.",
+          en: "So that Bubble can be recognised as a counterpart, it has its own shape with three states: a calm blue logo, a ring when it speaks and red when a critical moment is concerned.",
+        },
+      ],
+      images: [
         {
           src: "/img/bubble/bubble-loop.webp",
           video: "/img/bubble/bubble-loop.mp4",
@@ -157,12 +179,16 @@ const project: Project = {
       title: { de: "Diskret bleiben und trotzdem Hilfe holen", en: "Staying discreet and still getting help" },
       text: [
         {
-          de: "Vielen Betroffenen ist wichtig, dass ihr Umfeld nichts von ihrem Leiden mitbekommt, gerade in Schule oder Beruf. Gleichzeitig kann eine Vertrauensperson kritische Momente entschärfen. Die Smartwatch verbindet beides. Sie misst Herzfrequenz, Stresslevel, Körpertemperatur und Hautleitwert und erkennt, wenn sich ein kritischer Moment anbahnt.",
-          en: "Many affected people do not want those around them to notice their suffering, especially at school or work. At the same time, a trusted person can defuse critical moments. The smartwatch combines both. It measures heart rate, stress level, body temperature and skin conductance and recognises when a critical moment is building up.",
+          de: "In den Interviews erfuhren wir, dass sich Betroffene heute teils mit einfachen Hilfsmitteln behelfen, etwa einem Würfel auf dem Tisch im Klassenzimmer, den sie umdrehen, wenn sie nicht angesprochen werden wollen. Das bleibt nicht unbemerkt, und vielen ist es unangenehm.",
+          en: "In the interviews we learned that affected people today sometimes rely on simple aids, such as a die on the desk in the classroom that they turn over when they do not want to be spoken to. This does not go unnoticed, and many find it uncomfortable.",
         },
         {
-          de: "Dann fragt sie, ob der Nicht-stören-Modus aktiviert werden soll. Mit einem Tippen geht eine kurze Nachricht an eine Person, die vorher in der App hinterlegt wurde. Im Unterricht erfährt so die Lehrerin, dass Leyla gerade nicht angesprochen werden möchte, ohne dass die Klasse etwas davon merkt.",
-          en: "It then asks whether do-not-disturb mode should be switched on. With a tap, a short message goes to a person stored in the app beforehand. In class, the teacher learns that Leyla would rather not be spoken to right now, without the rest of the class noticing.",
+          de: "Bubble löst das digital. Erkennt die Smartwatch einen kritischen Moment, fragt sie, ob der Nicht-stören-Modus eingeschaltet werden soll. Die Uhr ist mit den Geräten der Lehrkraft verbunden, und nur sie bekommt eine kurze Benachrichtigung. Sie weiß dann, dass sie Leyla gerade nicht drannehmen sollte, und die Klasse bekommt davon nichts mit.",
+          en: "Bubble solves this digitally. When the smartwatch detects a critical moment, it asks whether do-not-disturb mode should be switched on. The watch is connected to the teacher's devices, and only the teacher receives a short notification. They then know not to call on Leyla right now, and the class notices nothing.",
+        },
+        {
+          de: "Unabhängig davon kann Leyla mit einem Klick ihre Bezugsperson informieren. Sie wird vorher in der App festgelegt und erfährt, dass es Leyla gerade nicht gut geht, ohne dass Leyla anrufen oder etwas erklären muss. Die Bezugsperson kann sich dann melden, anrufen, schreiben oder vorbeikommen.",
+          en: "Independently of this, Leyla can inform her trusted person with one click. They are set in the app beforehand and learn that Leyla is not doing well right now, without Leyla having to call or explain anything. The trusted person can then get in touch, call, write or come by.",
         },
       ],
       images: [
@@ -180,8 +206,8 @@ const project: Project = {
           w: 2000,
           h: 1125,
           alt: {
-            de: "Klassenzimmer mit Hinweis an die Lehrerin: Leyla kann gerade nicht angesprochen werden",
-            en: "Classroom with a notice to the teacher: Leyla cannot be spoken to right now",
+            de: "Klassenzimmer mit Benachrichtigung an die Lehrkraft: Leyla kann gerade nicht angesprochen werden",
+            en: "Classroom with a notification to the teacher: Leyla cannot be spoken to right now",
           },
         },
         {
@@ -202,12 +228,12 @@ const project: Project = {
       title: { de: "Den Druck umleiten, bevor er überhandnimmt", en: "Redirecting the pressure before it takes over" },
       text: [
         {
-          de: "Innerer Druck ist bei Borderline häufig und kann bis zur Selbstverletzung führen. Skills helfen, diesen Drang umzuleiten, etwa eine Atemübung oder ein Massageball. In der akuten Situation fallen sie einem aber oft nicht rechtzeitig ein.",
-          en: "Inner pressure is common with borderline and can lead to self-harm. Skills help to redirect this urge, for example a breathing exercise or a massage ball. In an acute situation, however, they often do not come to mind in time.",
+          de: "Innerer Druck ist bei Borderline häufig und kann bis zur Selbstverletzung führen. Skills helfen, diesen Drang umzuleiten, etwa eine Atemübung oder ein Massageball.",
+          en: "Inner pressure is common with borderline and can lead to self-harm. Skills help to redirect this urge, for example a breathing exercise or a massage ball.",
         },
         {
-          de: "Deshalb erinnert die Smartwatch im kritischen Moment an den eigenen Skill. Abends fragt Bubble in der Reflexion nach, ob er geholfen hat und wie er sich angefühlt hat. Weil Bubble sieht, wie schnell die Werte danach gesunken sind, lässt sich die Wirkung einschätzen. Mit diesen Daten lassen sich in der Therapie passende Skills auswählen.",
-          en: "That is why the smartwatch reminds you of your own skill in the critical moment. In the evening, Bubble asks in the reflection whether it helped and how it felt. Because Bubble sees how quickly the values dropped afterwards, the effect can be assessed. This data helps to choose suitable skills in therapy.",
+          de: "Damit sie rechtzeitig zum Einsatz kommen, erinnert die Smartwatch im kritischen Moment an den eigenen Skill. Abends fragt Bubble in der Reflexion nach, ob er geholfen hat und wie er sich angefühlt hat. Weil Bubble sieht, wie schnell die Werte danach gesunken sind, lässt sich die Wirkung einschätzen. Mit diesen Daten lassen sich in der Therapie passende Skills auswählen.",
+          en: "So that they are used in time, the smartwatch reminds you of your own skill in the critical moment. In the evening, Bubble asks in the reflection whether it helped and how it felt. Because Bubble sees how quickly the values dropped afterwards, the effect can be assessed. This data helps to choose suitable skills in therapy.",
         },
       ],
       images: [
@@ -233,8 +259,8 @@ const project: Project = {
           en: "Understanding your own illness makes it easier to cope with it in everyday life. That is why Bubble starts with biometric data. The app shows how the body reacts in critical moments and makes tension visible that Leyla would otherwise notice only late.",
         },
         {
-          de: "Viele Betroffene haben eine Vertrauensperson, der sie alles erzählen. Bubble soll diese Rolle unterstützen: Sie ist jederzeit ansprechbar und kennt die Erkrankung. Abends fragt Bubble, wie es einem geht, zeigt die kritischen Momente des Tages und spielt sie auf Wunsch noch einmal ab, mit einer KI-Stimme, damit die Inhalte anonym bleiben. Ob man spricht oder schreibt, entscheidet man selbst. Am Ende entsteht ein Eintrag im Reflexions-Journal.",
-          en: "Many affected people have one trusted person they tell everything. Bubble is meant to support this role: it is always available and knows the illness. In the evening Bubble asks how you are, shows the critical moments of the day and plays them back if you want, in an AI voice so the content stays anonymous. Whether you talk or write is up to you. At the end, an entry is created in the reflection journal.",
+          de: "Die Vertrauensperson, der sich Betroffene öffnen, ist nicht immer erreichbar. Bubble ergänzt diese Rolle, weil sie jederzeit ansprechbar ist und die Erkrankung kennt. Abends erinnert die Uhr an die Reflexion. Bubble fragt, wie es einem geht, geht die kritischen Momente des Tages durch und spielt die Aufnahmen auf Wunsch noch einmal ab. Ob man spricht oder schreibt, entscheidet man selbst. Am Ende entsteht ein Eintrag im Reflexions-Journal.",
+          en: "The trusted person that affected people open up to is not always available. Bubble complements this role because it is always there and knows the illness. In the evening the watch reminds you of the reflection. Bubble asks how you are, goes through the critical moments of the day and plays back the recordings if you want. Whether you talk or write is up to you. At the end, an entry is created in the reflection journal.",
         },
       ],
       images: [
@@ -284,8 +310,8 @@ const project: Project = {
       title: { de: "Den Verlauf gemeinsam im Blick behalten", en: "Keeping an eye on progress together" },
       text: [
         {
-          de: "Borderline verläuft bei jedem Menschen anders, und die wirksamste Behandlung ist die Therapie. Bubble ist deshalb so gebaut, dass sich alles, was im Alltag entsteht, in den therapeutischen Prozess einfügt.",
-          en: "Borderline progresses differently in every person, and the most effective treatment is therapy. That is why Bubble is built so that everything that comes up in everyday life fits into the therapeutic process.",
+          de: "Borderline verläuft bei jedem Menschen anders, und die wirksamste Behandlung bleibt die Therapie. Deshalb führt alles, was Bubble im Alltag sammelt, dorthin zurück.",
+          en: "Borderline progresses differently in every person, and the most effective treatment remains therapy. That is why everything Bubble collects in everyday life leads back there.",
         },
         {
           de: "Zur Sitzung aktivieren Nutzer:innen in der App den Therapiemodus und legen selbst fest, welche Daten und Momente sie freigeben. Therapeut:innen sehen auf dem Tablet eine Übersicht seit der letzten Sitzung: reflektierte und unreflektierte kritische Momente, Stimmung, angewendete Skills und Werte. Die Ansicht lässt sich auf ein Whiteboard oder einen Beamer spiegeln, damit das Gespräch nicht unterbrochen wird. Nach der Sitzung wird der Modus deaktiviert, und die Daten sind wieder nur für die Nutzer:innen sichtbar.",
@@ -381,8 +407,8 @@ const project: Project = {
           en: "Feedback on the storyboard raised the question of whether floating bubbles in the therapy room were really necessary. We dropped them in favour of a therapy mode that can be mirrored onto a whiteboard. There, too, we moved away from clicking through individual points towards a dashboard-like overview, so that everything important is visible at a glance.",
         },
         {
-          de: "Am schwierigsten waren in den Wireframes die kritischen Momente. Als Bubbles hätten sie mit der Figur Bubble konkurriert, deshalb wurden es Kreise, die sich in Größe und Farbe unterscheiden. Die Messwerte waren anfangs zu unterschiedlich dargestellt und wurden nicht verstanden. Auf der Smartwatch ersetzten wir Diagramme durch einzelne Werte, damit sie auf dem kleinen Display lesbar bleiben.",
-          en: "The hardest part of the wireframes was the critical moments. As bubbles they would have competed with the Bubble character, so they became circles that differ in size and colour. At first the measurements were displayed too inconsistently and were not understood. On the smartwatch we replaced charts with single values so they stay readable on the small display.",
+          de: "Am schwierigsten waren in den Wireframes die kritischen Momente. Als Bubbles hätten sie mit der Figur Bubble konkurriert, deshalb wurden es Kreise, die sich in Größe und Farbe unterscheiden. Die Messwerte waren anfangs zu unterschiedlich dargestellt und wurden nicht verstanden, deshalb vereinheitlichten wir ihre Darstellung.",
+          en: "The hardest part of the wireframes was the critical moments. As bubbles they would have competed with the Bubble character, so they became circles that differ in size and colour. At first the measurements were displayed too inconsistently and were not understood, so we unified how they are shown.",
         },
         {
           de: "Ein Styleguide hält Uhr, App und Tablet zusammen. Lilatöne stehen für Ruhe und Vertrauen, ein helles Grün für die Therapie, und kritische Momente sind rot, ohne alarmierend zu wirken. Zum Schluss bauten wir einen Klickdummy und drehten und schnitten den Film selbst.",
@@ -406,15 +432,6 @@ const project: Project = {
           alt: {
             de: "Therapieansicht auf dem Tablet: früher Entwurf mit Übersicht und finaler Therapiemodus",
             en: "Therapy view on the tablet: early draft with overview and final therapy mode",
-          },
-        },
-        {
-          src: "/img/bubble/watch-drafts.webp",
-          w: 785,
-          h: 960,
-          alt: {
-            de: "Entwürfe der Smartwatch im Darkmode mit Kontaktauswahl, Skill-Erinnerung und Messwerten",
-            en: "Smartwatch drafts in dark mode with contact selection, skill reminder and measurements",
           },
         },
       ],
