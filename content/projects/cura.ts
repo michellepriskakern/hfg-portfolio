@@ -141,8 +141,8 @@ const project: Project = {
           en: "As soon as a dispenser is placed on the sensor surface, the system recognises the resident and shows the current medication plan. While filling, an integrated camera checks the tablets and points out deviations straight away, for example missing, extra or misplaced medication.",
         },
         {
-          de: "Der Medikationsplan passt sich dem aktuellen Schritt an: Ein Medikament steht im Fokus, daneben zeigt ein digitales Abbild des Dispensers Fächer und Dosierung.",
-          en: "The medication plan adapts to the current step: one medication is in focus, and a digital twin of the dispenser shows compartments and dosage.",
+          de: "Der Medikationsplan passt sich dem aktuellen Schritt an. Ein Medikament steht im Fokus, und es erscheinen nur die Informationen, die gerade wichtig sind: Wirkstoff, Handelsname und Hersteller, Darreichungsform, Dosierung mit Zeitraum und wie die Tablette aussieht. Rechts zeigt ein digitaler Zwilling des Dispensers, wie viele Tabletten in welchen Becher gehören.",
+          en: "The medication plan adapts to the current step. One medication is in focus, and only the information that matters right now is shown: active ingredient, brand name and manufacturer, dosage form, dosage with its time period and what the tablet looks like. On the right, a digital twin of the dispenser shows how many tablets go into which cup.",
         },
       ],
       images: [
