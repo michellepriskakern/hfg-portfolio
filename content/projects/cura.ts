@@ -269,24 +269,24 @@ const project: Project = {
           en: "We tested in the staff room of a care home with a nurse who has filled dispensers for seven years. The prototype was built from foam board, the screens ran as a click dummy on a tablet, and we used M&M’s instead of tablets. The tasks came from her daily work, and one of us ran the prototype using the Wizard of Oz method.",
         },
         {
-          de: "Sie stellte den Dispenser sofort hochkant hin, weil sie reihenweise nach Einnahmezeit befüllt und so Name und Wochentage im Blick behält. Die Fehlermeldung verstand sie, suchte aber, wie man sie schließt. Nach einer Änderung war unklar, ob sie gespeichert ist, und den Scanner fand sie erst nach kurzem Suchen.",
-          en: "She immediately placed the dispenser upright, because she fills row by row by time of day and keeps name and weekdays in view that way. She understood the error message but looked for a way to close it. After a change it was unclear whether it was saved, and she only found the scanner after a short search.",
+          de: "Die wichtigsten Erkenntnisse: Der Dispenser gehört hochkant auf die Sensorfläche, weil im Alltag reihenweise nach Einnahmezeit befüllt wird und so Name und Wochentage im Blick bleiben. Fehlermeldungen brauchen einen klaren nächsten Schritt, jede Änderung eine sichtbare Bestätigung, und der Scanner muss auf Anhieb zu finden sein.",
+          en: "The key findings: the dispenser belongs upright on the sensor surface, because in daily work it is filled row by row by time of day, which keeps name and weekdays in view. Error messages need a clear next step, every change needs visible confirmation, and the scanner has to be easy to find.",
         },
         {
-          de: "Daraus wurde das finale Design: Der Dispenser liegt hochkant, der Plan zeigt statt einer langen Liste nur den aktuellen Schritt, Fehler führen direkt zur Korrektur, und jede Aktion bekommt eine klare Bestätigung. Aus dem Kappa-Modell wurde das 3D-gedruckte Gerät.",
-          en: "This shaped the final design: the dispenser lies upright, the plan shows only the current step instead of a long list, errors lead straight to the correction, and every action gets a clear confirmation. The foam board model became the 3D-printed device.",
+          de: "Darauf basierend haben wir Interface und Gehäuse angepasst. Im Interface steht der digitale Dispenser jetzt hochkant, der Plan zeigt nur den aktuellen Schritt, Fehler führen direkt zur Korrektur, und jede Aktion wird bestätigt. Beim Gehäuse sind die seitlichen Stützen weggefallen, damit beide Hände frei arbeiten können. Zum Einsortieren braucht es Platz zur Seite und nach oben, gleichzeitig muss die Kamera nah genug sein, um alle Tabletten zu erfassen. Das Display ist aus ergonomischen Gründen in einem passenden Winkel geneigt, damit es beim Befüllen gut lesbar bleibt. So wurde aus dem Kappa-Modell das 3D-gedruckte Gerät.",
+          en: "Based on this, we adapted both the interface and the housing. In the interface the digital dispenser now stands upright, the plan shows only the current step, errors lead straight to the correction, and every action is confirmed. On the housing we removed the side supports so both hands can work freely. Sorting tablets needs room to the sides and above, while the camera still has to be close enough to capture every tablet. For ergonomic reasons the display is tilted at a suitable angle so it stays easy to read while filling. This is how the foam board model became the 3D-printed device.",
         },
         {
-          de: "Keine dieser Beobachtungen hätten wir am Schreibtisch gemacht. Ein System muss sich in bestehende Routinen einfügen, nicht umgekehrt. Welche Routinen das sind, erfährt man nur, wenn man Nutzer:innen bei der Arbeit zusieht und mit ihnen spricht.",
-          en: "We would not have made any of these observations at our desks. A system has to fit into existing routines, not the other way round, and you only learn what those routines are by watching users at work and talking to them.",
+          de: "Keine dieser Erkenntnisse hätten wir am Schreibtisch gewonnen. Wie wirklich gearbeitet wird, erfährt man nur, wenn man Nutzer:innen bei der Arbeit zusieht und mit ihnen spricht.",
+          en: "We would not have gained any of these insights at our desks. You only learn how people really work by watching users at work and talking to them.",
         },
       ],
       quote: {
         text: {
-          de: "Da sieht man das auf einen Blick. Vor allem wenn man im Urlaub ist, weil solche Informationen gehen in der Übergabe unter.",
-          en: "You can see it at a glance. Especially when you've been on holiday, because that kind of information gets lost in the handover.",
+          de: "[…] es darf mir nicht mehr Zeit rauben, als die Tätigkeit sowieso schon tut. Ich muss durch die Nutzung einen Zeitgewinn haben.",
+          en: "[…] it must not take up more of my time than the task already does. Using it has to save me time.",
         },
-        source: { de: "Pflegefachkraft im Usability Test", en: "Nurse in the usability test" },
+        source: { de: "Pflegefachkraft im Interview vor dem Usability Test", en: "Nurse in the interview before the usability test" },
       },
       images: [
         {
