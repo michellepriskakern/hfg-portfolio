@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Bildergalerie für Projektkapitel: ein Bild pro Ansicht. Wischen oder Pfeile am Rand
-   blättern, Klick aufs Bild öffnet die große Ansicht. Bilder sitzen links,
+   blättern, Klick aufs Bild öffnet die große Ansicht. Schmale Bilder sitzen mittig,
    jede Galerie startet beim ersten Bild. Indikator unten: aktives Bild als langer Strich. */
 import type { Img } from "~/content/types";
 
@@ -139,7 +139,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 .slide {
   flex: 0 0 100%;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center; /* schmale Hochformate mittig, für ein ruhiges Gleichgewicht */
   scroll-snap-align: start;
   padding: 0;
   border: 0;
