@@ -156,15 +156,15 @@ const project: Project = {
           w: 2000,
           h: 633,
           alt: {
-            de: "Drei Zustände der Bubble: Logo, sprechende Bubble in der Reflexion und rote Bubble für kritische Momente",
-            en: "Three states of the Bubble: logo, speaking Bubble in the reflection and red Bubble for critical moments",
+            de: "Drei Zustände der KI Bubble: Grundform, sprechende Bubble in der Reflexion und rote Bubble für kritische Momente",
+            en: "Three states of the AI Bubble: basic form, speaking Bubble in the reflection and red Bubble for critical moments",
           },
         },
       ],
       after: [
         {
-          de: "Je nach Situation verändert Bubble ihr Aussehen. Im Ruhezustand ist sie ein blaues Logo, wenn sie in der Reflexion spricht, legt sich ein Ring um sie, und geht es um einen kritischen Moment, wird sie rot, ohne alarmierend zu wirken. So erkennt man auf einen Blick, in welcher Rolle Bubble gerade da ist.",
-          en: "Depending on the situation, Bubble changes its appearance. At rest it is a blue logo, when it speaks in the reflection a ring forms around it, and when a critical moment is concerned it turns red without feeling alarming. This way you can see at a glance which role Bubble is in right now.",
+          de: "Bubble ist die Gestalt unserer KI und verändert je nach Situation ihr Aussehen. In ihrer Grundform ist sie eine ruhige blaue Blase. Wenn sie in der Reflexion spricht, legt sich ein Ring um sie, und geht es um einen kritischen Moment, wird sie rot, ohne alarmierend zu wirken. So erkennt man auf einen Blick, in welcher Rolle Bubble gerade da ist.",
+          en: "Bubble is the shape of our AI and changes its appearance depending on the situation. In its basic form it is a calm blue bubble. When it speaks in the reflection, a ring forms around it, and when a critical moment is concerned it turns red without feeling alarming. This way you can see at a glance which role Bubble is in right now.",
         },
       ],
     },
