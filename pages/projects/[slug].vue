@@ -311,6 +311,8 @@ onBeforeUnmount(() => {
     <NextProjects :current="project.slug" />
 
 
+    <BackToTop />
+
     <Teleport to="body">
       <Transition name="lb">
         <div
