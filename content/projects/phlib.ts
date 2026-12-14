@@ -73,7 +73,7 @@ const project: Project = {
       },
     ],
   },
-  questionParent: "phlib",
+  hideQuestion: true,
   chapters: [
     {
       id: "phlib",
@@ -81,8 +81,8 @@ const project: Project = {
       title: { de: "Empfehlungen auf vielen Wegen", en: "Recommendations in many ways" },
       text: [
         {
-          de: "Aus dieser Frage entstand Phlib. Im Mittelpunkt stehen die Empfehlungen, und sie kommen aus mehreren Richtungen: aus dem eigenen Lesegeschmack, von Freund:innen, aus der Community und aus externen Rezensionen. Die App gliedert sich in vier Bereiche: Entdecken, Bibliothek, Deine Freunde und Profil.",
-          en: "Phlib grew out of this question. Recommendations are at its centre, and they come from several directions: from your own taste, from friends, from the community and from external reviews. The app is divided into four areas: discover, library, friends and profile.",
+          de: "Im Mittelpunkt von Phlib stehen die Empfehlungen, und sie kommen aus mehreren Richtungen: aus dem eigenen Lesegeschmack, von Freund:innen, aus der Community und aus externen Rezensionen. Die App gliedert sich in vier Bereiche: Entdecken, Bibliothek, Deine Freunde und Profil.",
+          en: "Recommendations are at the centre of Phlib, and they come from several directions: from your own taste, from friends, from the community and from external reviews. The app is divided into four areas: discover, library, friends and profile.",
         },
       ],
       images: [

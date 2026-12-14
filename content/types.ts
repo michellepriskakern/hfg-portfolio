@@ -65,6 +65,8 @@ export interface Project {
   questionLabel?: L;
   /** Kapitel-id, nach dem die Question Zero erscheint; ohne Angabe direkt nach dem Problem */
   questionAfter?: string;
+  /** Keine Question Zero auf der Seite zeigen */
+  hideQuestion?: boolean;
   /** Question Zero nicht im Index zeigen; beim Scrollen wird dieses Kapitel markiert */
   questionParent?: string;
   chapters: Chapter[];
