@@ -23,7 +23,6 @@ const isActive = (to: string) =>
       </ul>
 
       <div class="nav-right">
-        <NuxtLink to="/contact" class="nav-cta">{{ t(site.ui.getInTouch) }}</NuxtLink>
         <div class="nav-lang" role="group" :aria-label="t(site.ui.langSwitch)">
           <button type="button" :class="{ 'is-active': lang === 'de' }" :aria-pressed="lang === 'de'" @click="setLang('de')">DE</button>
           <span aria-hidden="true">/</span>
