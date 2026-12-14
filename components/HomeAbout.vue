@@ -37,7 +37,7 @@ const plainText = computed(() => t(site.home.aboutShort).replace(/\[\[(.+?)\|.+?
               />
             </div>
 
-            <NuxtLink to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
+            <NuxtLink to="/about" class="hs-more link-u">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
           </div>
         </div>
       </div>
@@ -127,6 +127,12 @@ const plainText = computed(() => t(site.home.aboutShort).replace(/\[\[(.+?)\|.+?
 }
 .hs-more {
   align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
 
@@ -174,7 +180,7 @@ const plainText = computed(() => t(site.home.aboutShort).replace(/\[\[(.+?)\|.+?
     container-type: size;
   }
   .hs-media-in {
-    --btn-h: 3.25rem;
+    --btn-h: 1.25rem;
     --media-gap: clamp(0.75rem, 1.8vh, 1.25rem);
     gap: var(--media-gap);
     width: min(100%, calc((100cqh - var(--btn-h) - var(--media-gap)) * 0.8));
