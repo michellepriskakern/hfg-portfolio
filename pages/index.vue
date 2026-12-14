@@ -148,7 +148,7 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
                 </div>
               </div>
               <p class="label tile-meta">
-                <span><span class="tile-nr">[{{ nr(i) }}]</span> {{ t(p.disciplines) }}</span>
+                <span><span class="tile-nr">[{{ nr(i) }}]</span> {{ t(p.disciplines).split(" · ").join(" | ") }}</span>
                 <span>{{ p.year }}</span>
               </p>
             </div>
@@ -369,7 +369,6 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
   margin-top: 0.7rem;
 }
 .tile-nr {
-  color: var(--color-ink);
   margin-right: 0.3rem;
 }
 @media (max-width: 767px) {
