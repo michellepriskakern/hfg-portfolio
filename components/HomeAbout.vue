@@ -9,23 +9,9 @@ import { site } from "~/content/site";
  */
 const { t, lang } = useLang();
 
-/* Statement in Text- und Hervorhebungs-Teile zerlegen: [[Wort|/bild.webp]] */
-type Part = { text: string; img?: string };
-const parts = computed<Part[]>(() => {
-  const src = t(site.home.aboutShort);
-  const out: Part[] = [];
-  const re = /\[\[(.+?)\|(.+?)\]\]/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src))) {
-    if (m.index > last) out.push({ text: src.slice(last, m.index) });
-    out.push({ text: m[1], img: m[2] });
-    last = m.index + m[0].length;
-  }
-  if (last < src.length) out.push({ text: src.slice(last) });
-  return out;
-});
-const activeImg = ref<string | null>(null);
+/* Kurzer Fließtext ohne Hervorhebungen: [[Wort|/bild.webp]] wird zu „Wort“.
+   Die Hover-Bilder gibt es nur auf der About-Seite. */
+const plainText = computed(() => t(site.home.aboutShort).replace(/\[\[(.+?)\|.+?\]\]/g, "$1"));
 </script>
 
 <template>
@@ -37,33 +23,23 @@ const activeImg = ref<string | null>(null);
 
         <p v-reveal class="hs-lead">{{ t(site.home.aboutTeaser) }}</p>
 
-        <p v-reveal class="hs-text">
-          <template v-for="(p, i) in parts" :key="i">
-            <span
-              v-if="p.img"
-              class="hl"
-              tabindex="0"
-              @mouseenter="activeImg = p.img"
-              @mouseleave="activeImg = null"
-              @focus="activeImg = p.img"
-              @blur="activeImg = null"
-            >{{ p.text }}</span>
-            <template v-else>{{ p.text }}</template>
-          </template>
-        </p>
-        <CursorImage :src="activeImg" />
+        <p v-reveal class="hs-text">{{ plainText }}</p>
 
-        <div v-reveal class="img-frame hs-photo">
-          <img
-            src="/img/about/portrait.webp"
-            width="1600"
-            height="2000"
-            :alt="lang === 'de' ? 'Porträt von Michelle Kern' : 'Portrait of Michelle Kern'"
-            loading="lazy"
-          />
+        <div class="hs-media">
+          <div class="hs-media-in">
+            <div v-reveal class="img-frame hs-photo">
+              <img
+                src="/img/about/portrait.webp"
+                width="1600"
+                height="2000"
+                :alt="lang === 'de' ? 'Porträt von Michelle Kern' : 'Portrait of Michelle Kern'"
+                loading="lazy"
+              />
+            </div>
+
+            <NuxtLink to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
+          </div>
         </div>
-
-        <NuxtLink to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
       </div>
     </section>
 
@@ -134,30 +110,23 @@ const activeImg = ref<string | null>(null);
   font-size: 1.125rem;
   line-height: 1.55;
 }
-.hl {
-  color: var(--color-accent);
-  cursor: default;
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-size: 100% 1px;
-  background-position: 0 96%;
-  background-repeat: no-repeat;
-  transition: background-size 0.4s var(--ease-fluid), color 0.3s var(--ease-fluid);
-  padding: 0 0.06em;
-}
-.hl:hover,
-.hl:focus-visible {
-  background-size: 100% 100%;
-  color: #fff;
-}
 .hs-photo img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
+.hs-media-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+.hs-media-in .hs-photo {
+  align-self: stretch;
+}
 .hs-more {
-  justify-self: start;
-  align-self: flex-start;
+  align-self: flex-end;
 }
 
 
@@ -196,16 +165,19 @@ const activeImg = ref<string | null>(null);
     flex-direction: column;
     gap: clamp(1rem, 2.4vh, 1.75rem);
   }
-  .hs-photo {
+  /* Bild + Button füllen den Rest des Bildschirms; das Bild wird so breit,
+     wie die verbleibende Höhe es im Format 4:5 erlaubt. Der Button endet bündig
+     mit der rechten Bildkante. */
+  .hs-media {
     flex: 1 1 auto;
     min-height: 0;
-    display: flex;
-    background: none;
+    container-type: size;
   }
-  .hs-photo img {
-    height: 100%;
-    width: auto;
-    max-width: 100%;
+  .hs-media-in {
+    --btn-h: 3.25rem;
+    --media-gap: clamp(0.75rem, 1.8vh, 1.25rem);
+    gap: var(--media-gap);
+    width: min(100%, calc((100cqh - var(--btn-h) - var(--media-gap)) * 0.8));
   }
   .hs--contact .hs-col {
     gap: clamp(1.5rem, 4vh, 2.5rem);
