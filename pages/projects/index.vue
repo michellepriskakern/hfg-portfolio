@@ -23,10 +23,10 @@ useSeoMeta({
 <style scoped>
 /* Seite füllt genau den Bildschirm: „Index“ oben, die Liste endet unten am Rand */
 .projects-page {
-  min-height: calc(100svh - var(--nav-h));
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: calc(var(--nav-h) + clamp(0.75rem, 2vw, 1.75rem));
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 .idx-head {
