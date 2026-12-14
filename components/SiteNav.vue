@@ -4,8 +4,7 @@ import { site } from "~/content/site";
 const { lang, t, setLang } = useLang();
 const route = useRoute();
 
-const isActive = (to: string) =>
-  to === "/" ? route.path === "/" || route.path.startsWith("/projects") : route.path.startsWith(to);
+const isActive = (to: string) => (to === "/" ? route.path === "/" : route.path.startsWith(to));
 </script>
 
 <template>

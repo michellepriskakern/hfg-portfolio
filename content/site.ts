@@ -12,8 +12,9 @@ export const site = {
   location: "Schwäbisch Gmünd",
 
   nav: [
-    { to: "/", label: { de: "Work", en: "Work" } as L },
+    { to: "/", label: { de: "Home", en: "Home" } as L },
     { to: "/about", label: { de: "About", en: "About" } as L },
+    { to: "/projects", label: { de: "Projects", en: "Projects" } as L },
   ],
 
   home: {
