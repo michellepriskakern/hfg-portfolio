@@ -7,10 +7,14 @@ const project: Project = {
   title: "zenzone",
   subtitle: { de: "Entspannung im Alltag", en: "Relaxation in everyday life" },
   year: "2024",
-  duration: { de: "März – Juli 2024", en: "March – July 2024" },
+  duration: { de: "März bis Juli 2024", en: "March to July 2024" },
+  youtubeId: "PNB309KE4Jc",
+  heroVideo: true,
+  videoPoster: "/img/zenzone/cover.webp",
+  color: "#8A7461",
   context: {
-    de: "Interface Design 1 · 2. Semester · Felix Cordes",
-    en: "Interface Design 1 · 2nd semester · Felix Cordes",
+    de: "Interface Design 1 · 2. Semester · HfG Schwäbisch Gmünd, bei Felix Cordes",
+    en: "Interface Design 1 · 2nd semester · HfG Schwäbisch Gmünd, with Felix Cordes",
   },
   team: [
     { name: "Yasmin Hähnel", url: "https://yasminhaehnel.com" },
@@ -44,136 +48,199 @@ const project: Project = {
     },
   },
   summary: {
-    de: "zenzone ist eine Klangbox für den Nachttisch, die sich ganz ohne Bildschirm bedienen lässt. Wer einen der drei Steine auflegt, startet Licht und Klang zum Einschlafen, Meditieren oder für den eigenen Modus – das Smartphone bleibt außer Reichweite.",
-    en: "zenzone is a sound box for the bedside table that works entirely without a screen. Placing one of three stones on it starts light and sound for falling asleep, meditating or a personal mode – the smartphone stays out of reach.",
+    de: "zenzone ist eine Klangbox für den Nachttisch, die sich ganz ohne Bildschirm bedienen lässt. Wer einen der drei Steine auflegt, startet Licht und Klang zum Einschlafen, Meditieren oder für den eigenen Modus. Das Smartphone bleibt außer Reichweite.",
+    en: "zenzone is a sound box for the bedside table that works entirely without a screen. Placing one of three stones on it starts light and sound for falling asleep, meditating or a personal mode. The smartphone stays out of reach.",
   },
   challenge: {
-    de: "Wie können wir das Einschlafen und Meditieren mit Klängen erleichtern – mit einer Bedienung, die im Dunkeln funktioniert und selbst Teil der Entspannung ist?",
-    en: "How might we make falling asleep and meditating with sound easier – with controls that work in the dark and are themselves part of relaxing?",
+    de: "Wie können wir das Einschlafen und Meditieren mit Klängen erleichtern, mit einer Bedienung, die im Dunkeln funktioniert und selbst Teil der Entspannung ist?",
+    en: "How might we make falling asleep and meditating with sound easier, with controls that work in the dark and are themselves part of relaxing?",
   },
+  intro: {
+    title: {
+      de: "zenzone, eine Klangbox, die man ohne Bildschirm bedient",
+      en: "zenzone, a sound box you use without a screen",
+    },
+    text: [
+      {
+        de: "zenzone hilft beim Einschlafen und Meditieren, ohne dass das Smartphone neben dem Bett liegen muss. Man legt einen Stein auf die Box, und Licht und Klang beginnen. Lautstärke und Licht regelt man mit zwei Holzkugeln, die man auch im Dunkeln ertasten kann.",
+        en: "zenzone helps you fall asleep and meditate without the smartphone having to lie next to the bed. You place a stone on the box, and light and sound begin. Volume and light are controlled with two wooden balls that you can feel even in the dark.",
+      },
+      {
+        de: "Entstanden ist zenzone im Kurs Interface Design 1 im 2. Semester an der HfG Schwäbisch Gmünd. Das Semesterthema waren haptische Interfaces im Alltag. Von März bis Juli haben wir die Idee entwickelt, Prototypen von Papier bis Arduino gebaut, eine App gestaltet und mit sechs Personen getestet.",
+        en: "zenzone was created in the Interface Design 1 course in the 2nd semester at HfG Schwäbisch Gmünd. The semester topic was haptic interfaces in everyday life. From March to July we developed the idea, built prototypes from paper to Arduino, designed an app and tested it with six people.",
+      },
+    ],
+  },
+  problem: {
+    text: [
+      {
+        de: "Im Alltag werden immer mehr Knöpfe und Regler durch Touchscreens ersetzt, oft auf Kosten der Barrierefreiheit. Als wir Ideen sammelten, hatten wir alle drei einen Lautsprecher notiert und merkten, dass uns dasselbe Problem verbindet: Zum Einschlafen brauchen wir Geräusche im Hintergrund, und die kommen vom Handy. Damit liegt es griffbereit neben dem Bett. Nachrichten, grelles Licht und der schnelle Blick auf Social Media stehen der Ruhe im Weg, und auch „Nicht stören“ ändert daran wenig. Wer YouTube nebenbei laufen lässt, wird außerdem von lauter Werbung wieder geweckt. In unseren Tests bestätigte sich das: Fünf von sechs Personen brauchen Geräusche zum Einschlafen, und alle finden, dass das Handy dabei stört.",
+        en: "In everyday life, more and more buttons and dials are being replaced by touchscreens, often at the expense of accessibility. When we collected ideas, all three of us had written down a speaker and realised that we share the same problem: to fall asleep we need background sounds, and they come from the phone. So it lies within reach next to the bed. Messages, bright light and a quick look at social media get in the way of rest, and do-not-disturb does little to change that. Anyone who lets YouTube run in the background is also woken up again by loud ads. Our tests confirmed this: five out of six people need sounds to fall asleep, and all of them find the phone disturbing.",
+      },
+    ],
+  },
+  hideQuestion: true,
   chapters: [
     {
-      id: "ausgangslage",
-      nav: { de: "Ausgangslage", en: "Starting point" },
-      title: { de: "Haptik statt Touchscreen", en: "Haptics instead of touchscreens" },
+      id: "zenzone",
+      nav: { de: "zenzone", en: "zenzone" },
+      title: { de: "Auflegen, antippen, abschalten", en: "Place, tap, switch off" },
       text: [
         {
-          de: "Das Semesterthema war Haptic User Interfaces im Alltag. Immer mehr haptische Bedienelemente werden durch Touchscreens ersetzt – oft auf Kosten der Barrierefreiheit.",
-          en: "The semester topic was haptic user interfaces in everyday life. More and more physical controls are being replaced by touchscreens – often at the expense of accessibility.",
+          de: "Mit zenzone wird das Handy im Schlafzimmer nicht mehr gebraucht. Die gesamte Bedienung passiert an der Box selbst. Legt man einen Stein auf, starten Licht und Klang, nimmt man ihn ab, schaltet sich die Box aus. Einmal antippen pausiert, doppelt antippen springt zum nächsten Titel. Aus der Mitte der Box scheint ein sanftes, pulsierendes Licht.",
+          en: "With zenzone, the phone is no longer needed in the bedroom. All controls are on the box itself. Placing a stone starts light and sound, removing it switches the box off. One tap pauses, a double tap skips to the next track. A soft, pulsing light shines from the centre of the box.",
         },
         {
-          de: "Bei der Ideensammlung fiel uns auf, dass wir alle drei Lautsprecher notiert hatten – und dasselbe Problem teilen: Zum Einschlafen brauchen wir das Handy für Hintergrundgeräusche. Genau dort steht es der Ruhe im Weg: Nachrichten, grelles Licht, der Griff zu Social Media.",
-          en: "While collecting ideas we noticed that all three of us had written down speakers – and that we share the same problem: we need our phones for background noise to fall asleep. That is exactly where it gets in the way of rest: messages, bright light, reaching for social media.",
+          de: "Form und Material sollen zur Ruhe passen: organisch, hell und weich, unten mit beigem Lautsprecherstoff bezogen. Die beiden Regler unterscheiden sich so, dass man sie blind findet. Die dunkle Holzkugel für die Lautstärke ist geriffelt wie eine Schallwelle, die helle Kugel aus Zirbenholz für das Licht ist glatt.",
+          en: "Shape and material are meant to suit calm: organic, light and soft, covered at the bottom with beige speaker fabric. The two controls differ so that you can find them blindly. The dark wooden ball for volume is ribbed like a sound wave, the light ball made of Swiss pine for the light is smooth.",
         },
       ],
-      methods: [
-        { de: "Ideensammlung", en: "Idea collection" },
-        { de: "Desk Research", en: "Desk research" },
-        { de: "Interviews", en: "Interviews" },
-      ],
-      insights: [
+      images: [
         {
-          title: { de: "Das Handy liegt griffbereit", en: "The phone is within reach" },
-          text: {
-            de: "„Nicht stören“ und Schlaf-Timer helfen wenig, solange das Gerät neben dem Bett liegt.",
-            en: "Do-not-disturb and sleep timers help little as long as the device lies next to the bed.",
+          src: "/img/zenzone/nachttisch.webp",
+          w: 805,
+          h: 815,
+          alt: {
+            de: "Der fertige Prototyp mit leuchtendem Stein auf einem Nachttisch neben einem Wecker",
+            en: "The finished prototype with a glowing stone on a bedside table next to an alarm clock",
           },
         },
         {
-          title: { de: "Stille ist für viele keine Option", en: "Silence is not an option for many" },
-          text: {
-            de: "Viele Befragte können ohne Hintergrundgeräusche nur schwer einschlafen.",
-            en: "Many of the people we asked find it hard to fall asleep without background noise.",
+          src: "/img/zenzone/box-render.webp",
+          w: 940,
+          h: 730,
+          alt: {
+            de: "3D-Modell der Box mit Stein in der Mitte, hellem und dunklem Regler und zwei Steinen auf dem Sockel",
+            en: "3D model of the box with a stone in the centre, light and dark controls and two stones on the base",
+          },
+        },
+        {
+          src: "/img/zenzone/bed.webp",
+          w: 1920,
+          h: 1080,
+          alt: { de: "zenzone auf einem Nachttisch neben dem Bett", en: "zenzone on a bedside table next to the bed" },
+        },
+      ],
+    },
+    {
+      id: "steine",
+      sub: true,
+      nav: { de: "Steine", en: "Stones" },
+      title: { de: "Drei Steine, die man im Dunkeln erkennt", en: "Three stones you can recognise in the dark" },
+      text: [
+        {
+          de: "Jeder Stein steht für einen Modus und hat eine eigene Oberfläche, damit man ihn auch ohne Licht unterscheiden kann. Die Steine sind aus lichtdurchlässigem Kunststoff, sodass das Licht der Box durchscheint und den Raum sanft erhellt.",
+          en: "Each stone stands for a mode and has its own surface, so you can tell them apart without light. The stones are made of translucent plastic, so the light of the box shines through and gently brightens the room.",
+        },
+        {
+          de: "Der Stein zum Einschlafen trägt viele konkave Kreise, die an Wellen erinnern. Der Stein zum Meditieren hat zwei fühlbare Kreise wie ein Regentropfen, und das Licht pulsiert im Rhythmus der Atemübung. Der dritte Stein ist für den eigenen Modus mit Hörspielen, Podcasts oder Musik und hebt sich durch einen Kreis und gebogene Linien ab.",
+          en: "The stone for falling asleep has many concave circles that recall waves. The stone for meditating has two tactile circles like a raindrop, and the light pulses in the rhythm of the breathing exercise. The third stone is for your own mode with audio plays, podcasts or music and stands out with a circle and curved lines.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/zenzone/stones.webp",
+          w: 2000,
+          h: 1428,
+          alt: {
+            de: "Drei Steine mit unterschiedlichen Oberflächen für Einschlafen, Meditieren und den eigenen Modus",
+            en: "Three stones with different surfaces for falling asleep, meditating and your own mode",
           },
         },
       ],
     },
     {
-      id: "ideen",
-      nav: { de: "Ideenfindung", en: "Ideation" },
-      title: { de: "Ein gemeinsames Ziel finden", en: "Finding a shared goal" },
+      id: "app",
+      sub: true,
+      nav: { de: "App", en: "App" },
+      title: { de: "Die App nur zum Einrichten", en: "The app only for set-up" },
       text: [
         {
-          de: "Ein Moodboard, ein Long-Term-Goal mit How-Might-We-Fragen und klar benannte Nutzergruppen gaben die Richtung vor. Danach skizzierte jede von uns unabhängig – auch mit der Crazy-8-Methode – und wir hielten fest, was uns an den Entwürfen der anderen gefiel.",
-          en: "A mood board, a long-term goal with how-might-we questions and clearly defined user groups set the direction. Then each of us sketched independently – also using the crazy 8 method – and we noted what we liked about each other's designs.",
-        },
-        {
-          de: "Eine Focus Area ordnete alles nach Funktionen, Formgebung, Materialien und Bedienelementen und machte die Prioritäten auf einen Blick sichtbar: Entspannung, Licht, Musik.",
-          en: "A focus area sorted everything by functions, form, materials and controls and made the priorities visible at a glance: relaxation, light, music.",
+          de: "Für die Bedienung braucht man keine App. Sie kommt nur einmal zum Einsatz, um die Steine einzurichten. Man wählt einen Modus, stellt eine Playlist zusammen und legt Lichtfarbe und Dauer fest. Danach überträgt man alles per NFC auf den Stein, und das Handy kann aus dem Schlafzimmer bleiben.",
+          en: "You do not need an app to use zenzone. It is only used once to set up the stones. You choose a mode, put together a playlist and set the light colour and duration. Then you transfer everything to the stone via NFC, and the phone can stay out of the bedroom.",
         },
       ],
-      methods: [
-        { de: "Moodboard", en: "Mood board" },
-        { de: "Long-Term-Goal", en: "Long-term goal" },
-        { de: "How Might We", en: "How might we" },
-        { de: "Crazy 8", en: "Crazy 8" },
-        { de: "Focus Area", en: "Focus area" },
-      ],
-    },
-    {
-      id: "konzept",
-      nav: { de: "Konzept", en: "Concept" },
-      title: { de: "Ein Stein als Schalter", en: "A stone as a switch" },
-      text: [
+      images: [
         {
-          de: "Unsere drei besten Ideen bauten wir als Papierprototypen, um zu prüfen, wie die Bedienelemente in der Hand liegen. Daraus kristallisierte sich das Prinzip heraus: ein größerer Stein startet den Modus, zwei kleine Kugeln regeln Lautstärke und Licht.",
-          en: "We built our three best ideas as paper prototypes to check how the controls feel in the hand. The principle emerged from this: a larger stone starts the mode, two small balls control volume and light.",
+          src: "/img/zenzone/app-screens.webp",
+          w: 1084,
+          h: 1080,
+          alt: {
+            de: "Screens der App: Start, Modus wählen, Playlist, Lichtfarbe und Dauer, Stein synchronisieren",
+            en: "App screens: start, choose mode, playlist, light colour and duration, sync stone",
+          },
         },
         {
-          de: "Weil Einschlafen und Meditieren unterschiedliche Bedürfnisse sind, gibt es mehrere Steine mit eigener haptischer Oberfläche. Den Bedienablauf hielten wir in Flussdiagrammen fest – in mehreren Versionen, weil Pausieren und Skippen zunächst offen waren.",
-          en: "Because falling asleep and meditating are different needs, there are several stones, each with its own tactile surface. We recorded the interaction flow in flow charts – in several versions, because pausing and skipping were still open at first.",
+          src: "/img/zenzone/app.webp",
+          w: 2000,
+          h: 1428,
+          alt: { de: "Die zenzone-App auf zwei Smartphones", en: "The zenzone app on two smartphones" },
         },
-      ],
-      methods: [
-        { de: "Papierprototypen", en: "Paper prototypes" },
-        { de: "Skizzen", en: "Sketches" },
-        { de: "Flussdiagramm", en: "Flow chart" },
       ],
     },
     {
       id: "prototyp",
       nav: { de: "Prototyp", en: "Prototype" },
-      title: { de: "Von Styropor zu Arduino", en: "From styrofoam to Arduino" },
+      title: { de: "Von Papier und Styropor zum leuchtenden Prototyp", en: "From paper and styrofoam to a glowing prototype" },
       text: [
         {
-          de: "Den Low-Fi-Prototyp formten wir aus einer Styroporkugel und Modelliermasse, die Regler waren Holzperlen. Mit Blender und Photoshop visualisierten wir das Erscheinungsbild für die Zwischenpräsentation.",
-          en: "We shaped the low-fi prototype from a styrofoam ball and modelling clay; the controls were wooden beads. With Blender and Photoshop we visualised the appearance for the interim presentation.",
+          de: "Nach Moodboard, Skizzen und Crazy 8 bauten wir unsere drei besten Ideen als Papierprototypen, um zu prüfen, wie die Bedienelemente in der Hand liegen. Bei zweien sollte eine Murmel durch eine Spirale rollen. Durchgesetzt hat sich der dritte Entwurf: ein Stein in der Mitte und zwei kleine Kugeln in Rillen für Lautstärke und Licht.",
+          en: "After a mood board, sketches and crazy 8, we built our three best ideas as paper prototypes to check how the controls feel in the hand. In two of them a marble was to roll through a spiral. The third design won: a stone in the middle and two small balls in grooves for volume and light.",
         },
         {
-          de: "Für die Tests bauten wir einen funktionsfähigen Prototyp mit Arduino und Neopixel-Ring, um Licht nach dem Wizard-of-Oz-Prinzip zu simulieren. Parallel entstand die App, mit der Playlists per NFC auf einen Stein übertragen werden.",
-          en: "For the tests we built a working prototype with an Arduino and a Neopixel ring to simulate light using the Wizard of Oz method. In parallel we designed the app, which transfers playlists to a stone via NFC.",
+          de: "Den Low-Fi-Prototyp formten wir aus einer Styroporkugel und Modelliermasse, die Regler waren Holzperlen. Für den funktionsfähigen Prototyp druckten wir das Oberteil in 3D, mit Bahnen für die Kugeln und einer Mulde für den Stein. Darunter leuchtet ein Neopixel-Ring, gesteuert von einem Arduino. Das Gehäuse ist ein weiß gestrichener Blumentopf mit Lautsprecherstoff, und die Musik kam für die Tests nach dem Wizard-of-Oz-Prinzip aus einer versteckten Bluetooth-Box.",
+          en: "We shaped the low-fi prototype from a styrofoam ball and modelling clay; the controls were wooden beads. For the working prototype we 3D-printed the top, with tracks for the balls and a hollow for the stone. Underneath, a Neopixel ring controlled by an Arduino lights up. The housing is a flower pot painted white and covered with speaker fabric, and for the tests the music came from a hidden Bluetooth speaker using the Wizard of Oz method.",
         },
       ],
-      methods: [
-        { de: "Low-Fi-Prototyp", en: "Low-fi prototype" },
-        { de: "3D-Visualisierung", en: "3D visualisation" },
-        { de: "Arduino", en: "Arduino" },
-        { de: "Wizard of Oz", en: "Wizard of Oz" },
-      ],
       images: [
+        {
+          src: "/img/zenzone/papierprototypen.webp",
+          w: 617,
+          h: 922,
+          alt: {
+            de: "Drei Papierprototypen, zwei davon mit Spirale aus Alufolie",
+            en: "Three paper prototypes, two of them with a spiral made of foil",
+          },
+        },
+        {
+          src: "/img/zenzone/lowfi.webp",
+          w: 1168,
+          h: 761,
+          alt: {
+            de: "Bau des Low-Fi-Prototyps aus Styropor und Modelliermasse, daneben der Stein mit Wellenrillen",
+            en: "Building the low-fi prototype from styrofoam and modelling clay, next to it the stone with wave grooves",
+          },
+        },
         {
           src: "/img/zenzone/render.webp",
           w: 2000,
           h: 1268,
-          alt: { de: "3D-Visualisierung der zenzone-Box", en: "3D visualisation of the zenzone box" },
-          caption: { de: "3D-Visualisierung des Konzepts.", en: "3D visualisation of the concept." },
+          alt: { de: "Erste 3D-Visualisierung der Box", en: "First 3D visualisation of the box" },
+        },
+        {
+          src: "/img/zenzone/prototyp.webp",
+          w: 978,
+          h: 920,
+          alt: {
+            de: "Der funktionsfähige Prototyp: 3D-gedrucktes Oberteil, Lautsprecherstoff, leuchtender Stein und Arduino im Inneren",
+            en: "The working prototype: 3D-printed top, speaker fabric, glowing stone and Arduino inside",
+          },
         },
       ],
     },
     {
-      id: "testing",
-      nav: { de: "Testing", en: "Testing" },
-      title: { de: "Sechs Tests, klare Antworten", en: "Six tests, clear answers" },
+      id: "test",
+      nav: { de: "Usability Test", en: "Usability test" },
+      title: { de: "Sechs Tests und ein neuer Weg zu pausieren", en: "Six tests and a new way to pause" },
       text: [
         {
-          de: "Vor den Tests definierten wir Benutzergruppen, Anwendungskontext und Ziele. Mit sechs Personen testeten wir die Bedienung der Box und der App. Die Insights bestätigten Teile des Konzepts – und führten bei Pausieren und Skippen zum Umdenken: Statt den Stein anzuheben, wird er nun angetippt.",
-          en: "Before testing we defined user groups, context of use and goals. We tested the operation of the box and the app with six people. The insights confirmed parts of the concept – and made us rethink pausing and skipping: instead of lifting the stone, users now tap it.",
+          de: "An drei Tagen testeten wir Box und App mit sechs Personen und wechselten uns als Moderation, Protokoll und Technik ab. Wir wollten wissen, ob die Regler verständlich und unterscheidbar sind und ob klar ist, wofür der Stein da ist.",
+          en: "Over three days we tested the box and the app with six people, taking turns as moderator, note-taker and technician. We wanted to know whether the controls are understandable and distinguishable and whether it is clear what the stone is for.",
         },
-      ],
-      methods: [
-        { de: "6 Usability-Tests", en: "6 usability tests" },
-        { de: "Testleitfaden", en: "Test guide" },
-        { de: "Beobachtung", en: "Observation" },
+        {
+          de: "Alle erkannten, dass der Stein die Box startet und die Playlist nach dem Synchronisieren darauf liegt. Gelobt wurde, dass man die Box im Dunkeln bedienen kann und es keine Knöpfe gibt, die man aus Versehen drückt. Die geriffelte Kugel erkannten die meisten als Lautstärke, die helle Farbe verbanden sie mit Licht. Unklar waren Pausieren und Skippen: Die Hälfte nahm zum Pausieren den Stein ab, die andere tippte darauf, zum Skippen drehten einige den Stein, waren dabei aber unsicher. Deshalb pausiert man jetzt mit einmal Tippen und springt mit doppeltem Tippen weiter. In der App trennten wir außerdem Lichtfarbe und Dauer deutlicher, weil sie oft als eine Einstellung gelesen wurden.",
+          en: "Everyone recognised that the stone starts the box and that the playlist is on it after syncing. People liked that the box can be used in the dark and that there are no buttons to press by accident. Most identified the ribbed ball as volume and associated the light colour with light. Pausing and skipping were unclear: half took the stone off to pause, the other half tapped it, and to skip some turned the stone but felt unsure. That is why you now pause with a single tap and skip with a double tap. In the app we also separated light colour and duration more clearly, because they were often read as one setting.",
+        },
       ],
       images: [
         {
@@ -181,54 +248,10 @@ const project: Project = {
           w: 2000,
           h: 1127,
           alt: { de: "Testpersonen bedienen den Prototyp", en: "Participants operating the prototype" },
-          caption: { de: "Usability-Tests mit dem funktionsfähigen Prototyp.", en: "Usability tests with the working prototype." },
-        },
-      ],
-    },
-    {
-      id: "ergebnis",
-      nav: { de: "Ergebnis", en: "Result" },
-      title: { de: "Auflegen, antippen, abschalten", en: "Place, tap, switch off" },
-      text: [
-        {
-          de: "Box: Wird ein Stein aufgelegt, starten Licht und Klang. Einmal antippen pausiert, doppelt antippen springt zum nächsten Titel. Wird der Stein abgenommen, schaltet sich die Box aus.",
-          en: "Box: placing a stone on it starts light and sound. One tap pauses, a double tap skips to the next track. Removing the stone switches the box off.",
-        },
-        {
-          de: "Steine: Drei Steine stehen für drei Modi und sind an ihrer Oberfläche zu ertasten – Einschlafen, Meditieren (das Licht pulsiert im Rhythmus der Atemübung) und Dein Modus für Hörspiele, Podcasts oder Musik.",
-          en: "Stones: three stones stand for three modes and can be told apart by touch – falling asleep, meditating (the light pulses in the rhythm of the breathing exercise) and your mode for audio plays, podcasts or music.",
-        },
-        {
-          de: "App: Sie wird nur zur Einrichtung gebraucht. Playlists, Lichttemperatur und die Zeit bis zum Standby werden festgelegt und per NFC auf den Stein übertragen.",
-          en: "App: it is only needed for set-up. Playlists, light temperature and the time until standby are defined and transferred to the stone via NFC.",
-        },
-      ],
-      images: [
-        {
-          src: "/img/zenzone/bed.webp",
-          w: 1920,
-          h: 1080,
-          alt: { de: "zenzone auf einem Nachttisch neben dem Bett", en: "zenzone on a bedside table next to the bed" },
-          caption: { de: "zenzone auf dem Nachttisch.", en: "zenzone on the bedside table." },
-        },
-        {
-          src: "/img/zenzone/stones.webp",
-          w: 2000,
-          h: 1428,
-          alt: { de: "Drei Steine mit unterschiedlichen Oberflächen", en: "Three stones with different surfaces" },
-          caption: { de: "Drei Steine, drei Modi.", en: "Three stones, three modes." },
-        },
-        {
-          src: "/img/zenzone/app.webp",
-          w: 2000,
-          h: 1428,
-          alt: { de: "Die zenzone-App auf einem Smartphone", en: "The zenzone app on a smartphone" },
-          caption: { de: "Die App zur Einrichtung.", en: "The set-up app." },
         },
       ],
     },
   ],
-  youtubeId: "PNB309KE4Jc",
   seoDescription: {
     de: "zenzone ist eine Klangbox mit haptischem Interface: Steine auflegen statt Bildschirm. Konzept, Prototyping mit Arduino und Usability-Tests.",
     en: "zenzone is a sound box with a haptic interface: place stones instead of using a screen. Concept, prototyping with Arduino and usability tests.",
