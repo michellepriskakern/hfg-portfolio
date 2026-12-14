@@ -217,10 +217,10 @@ const project: Project = {
           },
         },
         {
-          src: "/img/zenzone/render.webp",
-          w: 2000,
-          h: 1268,
-          alt: { de: "Erste 3D-Visualisierung der Box", en: "First 3D visualisation of the box" },
+          src: "/img/zenzone/bed.webp",
+          w: 1920,
+          h: 1080,
+          alt: { de: "Erste 3D-Visualisierung: zenzone auf einem Nachttisch neben dem Bett", en: "First 3D visualisation: zenzone on a bedside table next to the bed" },
         },
         {
           src: "/img/zenzone/prototyp.webp",
