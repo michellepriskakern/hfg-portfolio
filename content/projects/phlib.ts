@@ -87,22 +87,13 @@ const project: Project = {
       ],
       images: [
         {
-          src: "/img/phlib/uebersicht.webp",
-          w: 2000,
-          h: 1100,
+          src: "/img/phlib/bookmatch.webp",
+          video: "/img/phlib/bookmatch.mp4",
+          w: 1600,
+          h: 1040,
           alt: {
-            de: "Übersicht der Phlib-Screens: Anmeldung, Bibliothek, Statistiken, Buchübersicht, Profil, Genre-Auswahl, Suche, BookMatch und Deine Freunde",
-            en: "Overview of the Phlib screens: sign-in, library, statistics, book overview, profile, genre selection, search, BookMatch and friends",
-          },
-        },
-        {
-          src: "/img/phlib/logo.webp",
-          video: "/img/phlib/logo.mp4",
-          w: 1080,
-          h: 1440,
-          alt: {
-            de: "Animation des Phlib-Logos",
-            en: "Animation of the Phlib logo",
+            de: "Bildschirmaufnahme: Im BookMatch werden Bücher per Swipe aussortiert oder gemerkt",
+            en: "Screen recording: in BookMatch, books are swiped away or saved",
           },
         },
         {
@@ -139,16 +130,6 @@ const project: Project = {
           alt: {
             de: "Entdecken-Seite mit Match des Tages, BookMatch und den BookMatch-Einstellungen",
             en: "Discover page with match of the day, BookMatch and the BookMatch settings",
-          },
-        },
-        {
-          src: "/img/phlib/bookmatch.webp",
-          video: "/img/phlib/bookmatch.mp4",
-          w: 1600,
-          h: 1040,
-          alt: {
-            de: "Bildschirmaufnahme: Im BookMatch werden Bücher per Swipe aussortiert oder gemerkt",
-            en: "Screen recording: in BookMatch, books are swiped away or saved",
           },
         },
       ],
@@ -334,6 +315,25 @@ const project: Project = {
           alt: {
             de: "Farbschema: Primärfarbe Blau-Lila, abgeschwächte Sekundärfarbe, drei Grautöne und drei Akzentfarben",
             en: "Colour scheme: blue-purple primary colour, softened secondary colour, three greys and three accent colours",
+          },
+        },
+        {
+          src: "/img/phlib/uebersicht.webp",
+          w: 2000,
+          h: 1100,
+          alt: {
+            de: "Übersicht der Phlib-Screens: Anmeldung, Bibliothek, Statistiken, Buchübersicht, Profil, Genre-Auswahl, Suche, BookMatch und Deine Freunde",
+            en: "Overview of the Phlib screens: sign-in, library, statistics, book overview, profile, genre selection, search, BookMatch and friends",
+          },
+        },
+        {
+          src: "/img/phlib/logo.webp",
+          video: "/img/phlib/logo.mp4",
+          w: 1080,
+          h: 1440,
+          alt: {
+            de: "Animation des Phlib-Logos",
+            en: "Animation of the Phlib logo",
           },
         },
       ],
