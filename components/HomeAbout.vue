@@ -8,12 +8,11 @@ import { site } from "~/content/site";
  * Auf kleinen Bildschirmen steht die Überschrift stattdessen über dem Inhalt.
  */
 const { t, lang } = useLang();
-const about = site.about;
 
 /* Statement in Text- und Hervorhebungs-Teile zerlegen: [[Wort|/bild.webp]] */
 type Part = { text: string; img?: string };
 const parts = computed<Part[]>(() => {
-  const src = t(about.statement);
+  const src = t(site.home.aboutShort);
   const out: Part[] = [];
   const re = /\[\[(.+?)\|(.+?)\]\]/g;
   let last = 0;
@@ -56,72 +55,15 @@ const activeImg = ref<string | null>(null);
 
         <div v-reveal class="img-frame hs-photo">
           <img
-            src="/img/about/skydiving.webp"
-            width="2000"
-            height="1016"
-            :alt="lang === 'de' ? 'Michelle Kern beim Fallschirmsprung' : 'Michelle Kern skydiving'"
+            src="/img/about/portrait.webp"
+            width="1600"
+            height="2000"
+            :alt="lang === 'de' ? 'Porträt von Michelle Kern' : 'Portrait of Michelle Kern'"
             loading="lazy"
           />
         </div>
 
-        <div class="hs-blocks">
-          <article v-for="(s, i) in about.sections" :key="i" v-reveal class="hs-block">
-            <h3 class="label bracket">{{ t(s.title) }}</h3>
-            <p>{{ t(s.text) }}</p>
-          </article>
-        </div>
-
-        <div id="cv" class="hs-cv">
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.education.title) }}</h3>
-            <ul class="cv-list">
-              <li v-for="(e, i) in about.education.items" :key="i">
-                <span class="label">{{ t(e.time) }}</span>
-                <strong>{{ t(e.title) }}</strong>
-                <span class="cv-place">{{ t(e.place) }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.experience.title) }}</h3>
-            <ul class="cv-list">
-              <li v-for="(e, i) in about.experience.items" :key="i">
-                <span class="label">{{ t(e.time) }}</span>
-                <strong>{{ t(e.title) }}</strong>
-                <span class="cv-place">{{ t(e.place) }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.skills.title) }}</h3>
-            <ul class="chips">
-              <li v-for="s in about.skills.items" :key="s" class="chip">{{ s }}</li>
-            </ul>
-          </div>
-
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.tools.title) }}</h3>
-            <ul class="chips">
-              <li v-for="s in about.tools.items" :key="s" class="chip">{{ s }}</li>
-            </ul>
-          </div>
-
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.languages.title) }}</h3>
-            <ul class="cv-plain">
-              <li v-for="(s, i) in about.languages.items" :key="i">{{ t(s) }}</li>
-            </ul>
-          </div>
-
-          <div v-reveal>
-            <h3 class="label bracket">{{ t(about.interests.title) }}</h3>
-            <ul class="chips">
-              <li v-for="(s, i) in about.interests.items" :key="i" class="chip chip--quiet">{{ t(s) }}</li>
-            </ul>
-          </div>
-        </div>
+        <NuxtLink v-reveal to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
       </div>
     </section>
 
@@ -212,56 +154,12 @@ const activeImg = ref<string | null>(null);
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 40%;
+}
+.hs-more {
+  justify-self: start;
 }
 
-.hs-blocks {
-  display: grid;
-  gap: 2rem;
-}
-.hs-block {
-  display: grid;
-  gap: 0.6rem;
-  font-size: 1.05rem;
-  line-height: 1.55;
-}
 
-.hs-cv {
-  display: grid;
-  gap: 2.5rem;
-}
-.cv-list {
-  margin-top: 0.75rem;
-  border-top: 1px solid var(--color-ink);
-}
-.cv-list li {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--color-line);
-}
-.cv-list strong {
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.cv-place {
-  color: #3d3c39;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
-}
-.chip--quiet {
-  border-color: var(--color-line);
-}
-.cv-plain {
-  margin-top: 0.75rem;
-  display: grid;
-  gap: 0.25rem;
-}
 
 .hs-contact {
   display: grid;

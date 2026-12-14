@@ -13,7 +13,7 @@ export const site = {
 
   nav: [
     { to: "/", label: { de: "Home", en: "Home" } as L },
-    { to: "/#about", label: { de: "About", en: "About" } as L },
+    { to: "/about", label: { de: "About", en: "About" } as L },
     { to: "/projects", label: { de: "Projects", en: "Projects" } as L },
   ],
 
@@ -36,6 +36,11 @@ export const site = {
       en: "To me, design means thinking about function, material, use and context together and turning them into experiences.",
     } as L,
     aboutLink: { de: "Mehr über mich", en: "More about me" } as L,
+    /** kurzer Text im About-Abschnitt der Startseite, [[Wort|bild]] = Hover-Bild */
+    aboutShort: {
+      de: "Hi, ich bin Michelle. Ich gestalte mit [[Intention|/img/zenzone/cover.webp]], digital und zum Anfassen, und frage mich dabei immer, [[warum|/img/cura/sketches.webp]] wir Dinge so nutzen, wie wir sie nutzen.",
+      en: "Hi, I'm Michelle. I design with [[intention|/img/zenzone/cover.webp]], digital and tangible, and I keep asking [[why|/img/cura/sketches.webp]] we use things the way we do.",
+    } as L,
   },
 
   about: {
