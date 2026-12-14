@@ -7,10 +7,14 @@ const project: Project = {
   title: "Phlib",
   subtitle: { de: "Finde, was du wirklich lesen willst", en: "Find what you really want to read" },
   year: "2024–25",
-  duration: { de: "Oktober 2024 – Januar 2025", en: "October 2024 – January 2025" },
+  duration: { de: "Oktober 2024 bis Januar 2025", en: "October 2024 to January 2025" },
+  youtubeId: "3Qm4kqPUMQ0",
+  heroVideo: true,
+  videoPoster: "/img/phlib/cover.webp",
+  color: "#636BDB",
   context: {
-    de: "Application Design 1 · 3. Semester · Kai Wanschura",
-    en: "Application Design 1 · 3rd semester · Kai Wanschura",
+    de: "Application Design 1 · 3. Semester · HfG Schwäbisch Gmünd, bei Kai Wanschura",
+    en: "Application Design 1 · 3rd semester · HfG Schwäbisch Gmünd, with Kai Wanschura",
   },
   team: [
     { name: "Vanessa Hiller", url: "https://vanessahiller.de" },
@@ -38,181 +42,51 @@ const project: Project = {
     alt: { de: "Zwei Smartphones mit der Phlib-App", en: "Two smartphones showing the Phlib app" },
   },
   summary: {
-    de: "Phlib ist ein Redesign der Bücher-Plattform Goodreads für die Gen Z. Statt starrer Listen und allgemeiner Trends liefert die App Empfehlungen, die zu den eigenen Vorlieben passen – und manchmal bewusst aus der Komfortzone locken.",
-    en: "Phlib is a redesign of the book platform Goodreads for Gen Z. Instead of rigid lists and general trends, the app delivers recommendations that match personal taste – and sometimes deliberately tempt readers out of their comfort zone.",
+    de: "Phlib ist ein Redesign der Bücher-Plattform Goodreads für die Gen Z. Statt sich wiederholender Vorschläge bekommt man Empfehlungen auf vielen Wegen: aus dem eigenen Lesegeschmack, per Swipe im BookMatch, von Freund:innen und aus Rezensionen.",
+    en: "Phlib is a redesign of the book platform Goodreads for Gen Z. Instead of repetitive suggestions, readers get recommendations in many ways: from their own taste, by swiping in BookMatch, from friends and from reviews.",
   },
   challenge: {
     de: "Wie können wir die Buchsuche erleichtern und Empfehlungen so persönlich machen, dass Leser:innen schnell ihr nächstes Buch finden?",
     en: "How might we make searching for books easier and recommendations so personal that readers quickly find their next book?",
   },
+  intro: {
+    title: {
+      de: "Phlib, eine Bücher-App für persönliche Empfehlungen",
+      en: "Phlib, a book app for personal recommendations",
+    },
+    text: [
+      {
+        de: "Phlib hilft Leser:innen dabei, schneller ihr nächstes Buch zu finden. Die App verbindet persönliche Empfehlungen, die Verwaltung der eigenen Bücher und den Austausch mit Freund:innen und läuft auf dem Smartphone und im Browser.",
+        en: "Phlib helps readers find their next book faster. The app combines personal recommendations, managing your own books and exchanging with friends, and runs on the smartphone and in the browser.",
+      },
+      {
+        de: "Entstanden ist Phlib im Kurs Application Design 1 im 3. Semester an der HfG Schwäbisch Gmünd. Aufgabe war, eine bestehende App weiterzuentwickeln. Wir entschieden uns für Goodreads, weil wir die App selbst nutzen und ihre Zielgruppe gut erreichen konnten. In vier Monaten haben wir recherchiert, das Konzept entwickelt, die Screens für App und Web gestaltet, einen Klickdummy gebaut und ein Produktvideo gedreht.",
+        en: "Phlib was created in the Application Design 1 course in the 3rd semester at HfG Schwäbisch Gmünd. The task was to develop an existing app further. We chose Goodreads because we use it ourselves and could easily reach its target group. In four months we did the research, developed the concept, designed the screens for app and web, built a click dummy and shot a product video.",
+      },
+    ],
+  },
+  problem: {
+    text: [
+      {
+        de: "Die Gen Z entdeckt Bücher vor allem über Social Media. 2023 wurden in Deutschland über 12 Millionen Bücher verkauft, die auf BookTok empfohlen wurden, 56 Prozent mehr als im Vorjahr. Goodreads ist die bekannteste Plattform, um Bücher zu sammeln und zu bewerten, doch die Oberfläche wirkt veraltet und die Empfehlungen wiederholen sich. Eine Umfrage und sechs Interviews zeigten, dass sich die meisten beim Buchkauf auf Empfehlungen verlassen: von Freund:innen, aus Social Media oder aus der Buchhandlung. Ein Algorithmus allein reicht ihnen nicht, sie wünschen sich eine Mischung aus Rezensionen, Tipps von Freund:innen und Vorschlägen, die zu ihrem Geschmack passen. Die Apps, die wir uns angesehen haben, decken davon jeweils nur einen Teil ab: READO und The StoryGraph setzen auf Stimmungen, Bookly auf Statistiken. Hier setzt Phlib an.",
+        en: "Gen Z mainly discovers books through social media. In 2023, more than 12 million books recommended on BookTok were sold in Germany, 56 percent more than the year before. Goodreads is the best-known platform for collecting and rating books, but its interface feels dated and its recommendations repeat themselves. A survey and six interviews showed that most people rely on recommendations when buying books: from friends, from social media or from the bookshop. An algorithm alone is not enough for them; they want a mix of reviews, tips from friends and suggestions that match their taste. The apps we looked at each cover only part of this: READO and The StoryGraph focus on moods, Bookly on statistics. This is where Phlib comes in.",
+      },
+    ],
+  },
+  questionParent: "phlib",
   chapters: [
     {
-      id: "entscheidung",
-      nav: { de: "Entscheidung", en: "Decision" },
-      title: { de: "Welche App verdient ein Redesign?", en: "Which app deserves a redesign?" },
+      id: "phlib",
+      nav: { de: "Phlib", en: "Phlib" },
+      title: { de: "Empfehlungen auf vielen Wegen", en: "Recommendations in many ways" },
       text: [
         {
-          de: "Aufgabe war, eine bestehende App weiterzuentwickeln. Wir sammelten Kandidaten und diskutierten sie gemeinsam: Manche waren schon zu ausgereift, andere zu kommerziell. Übrig blieben Goodreads und LymphaTrack.",
-          en: "The task was to develop an existing app further. We collected candidates and discussed them together: some were already too mature, others too commercial. Goodreads and LymphaTrack remained.",
+          de: "Aus dieser Frage entstand Phlib. Im Mittelpunkt stehen die Empfehlungen, und sie kommen aus mehreren Richtungen: aus dem eigenen Lesegeschmack, von Freund:innen, aus der Community und aus externen Rezensionen. Die App gliedert sich in vier Bereiche: Entdecken, Bibliothek, Deine Freunde und Profil.",
+          en: "Phlib grew out of this question. Recommendations are at its centre, and they come from several directions: from your own taste, from friends, from the community and from external reviews. The app is divided into four areas: discover, library, friends and profile.",
         },
         {
-          de: "Eine Pro-und-Contra-Analyse und Gespräche mit Betroffenen gaben den Ausschlag: Für LymphaTrack wäre eine Website ausreichend gewesen. Bei Goodreads kannten wir die Schwächen aus eigener Nutzung, und die Zielgruppe war gut erreichbar.",
-          en: "A pros-and-cons analysis and conversations with those affected tipped the balance: for LymphaTrack a website would have been enough. With Goodreads we knew the weaknesses from our own use, and the target group was easy to reach.",
-        },
-      ],
-      methods: [
-        { de: "Brainstorming", en: "Brainstorming" },
-        { de: "Pro-/Contra-Analyse", en: "Pros and cons analysis" },
-      ],
-    },
-    {
-      id: "research",
-      nav: { de: "Research", en: "Research" },
-      title: { de: "Verstehen, wie die Gen Z liest", en: "Understanding how Gen Z reads" },
-      text: [
-        {
-          de: "Mit einem Value Proposition Canvas klärten wir das Wertversprechen. Eine Umfrage lieferte die Breite, sechs Interviews die Tiefe: Wie finden Leser:innen Bücher, was motiviert sie, was fehlt ihnen in bestehenden Apps?",
-          en: "A value proposition canvas clarified the value proposition. A survey provided breadth, six interviews depth: how do readers find books, what motivates them, what do they miss in existing apps?",
-        },
-        {
-          de: "Desk Research und eine Konkurrenzanalyse von READO, The StoryGraph und Bookly ergänzten das Bild.",
-          en: "Desk research and a competitor analysis of READO, The StoryGraph and Bookly completed the picture.",
-        },
-      ],
-      methods: [
-        { de: "Value Proposition Canvas", en: "Value proposition canvas" },
-        { de: "Umfrage", en: "Survey" },
-        { de: "6 Interviews", en: "6 interviews" },
-        { de: "Desk Research", en: "Desk research" },
-        { de: "Konkurrenzanalyse", en: "Competitor analysis" },
-      ],
-      insights: [
-        {
-          title: { de: "BookTok verändert den Buchkauf", en: "BookTok is changing how books are bought" },
-          text: {
-            de: "2023 wurden in Deutschland über 12 Millionen Bücher verkauft, die auf TikTok empfohlen wurden – 56 Prozent mehr als im Vorjahr.",
-            en: "In 2023 more than 12 million books recommended on TikTok were sold in Germany – 56 percent more than the year before.",
-          },
-        },
-        {
-          title: { de: "Empfehlungen sind zu allgemein", en: "Recommendations are too generic" },
-          text: {
-            de: "Bestehende Algorithmen wiederholen sich und treffen selten den persönlichen Geschmack.",
-            en: "Existing algorithms repeat themselves and rarely match personal taste.",
-          },
-        },
-        {
-          title: { de: "Das gedruckte Buch bleibt vorn", en: "The printed book stays ahead" },
-          text: {
-            de: "Trotz E-Books und Hörbüchern lesen die meisten weiterhin auf Papier.",
-            en: "Despite e-books and audiobooks, most people still read on paper.",
-          },
-        },
-      ],
-    },
-    {
-      id: "synthese",
-      nav: { de: "Synthese", en: "Synthesis" },
-      title: { de: "Drei Personas, ein Ziel", en: "Three personas, one goal" },
-      text: [
-        {
-          de: "Aus der Recherche entstanden drei Personas, die unsere Zielgruppe abbilden: Alina Klar will Ordnung in ihre Bücher bringen, Hazel Herz sucht Austausch, Romeo Review braucht verlässliche Empfehlungen für den nächsten Kauf. Mit How-Might-We-Fragen übersetzten wir ihre Probleme in Gestaltungschancen.",
-          en: "The research resulted in three personas representing our target group: Alina Klar wants to bring order to her books, Hazel Herz is looking for exchange, Romeo Review needs reliable recommendations for his next purchase. With how-might-we questions we translated their problems into design opportunities.",
-        },
-      ],
-      methods: [
-        { de: "Personas", en: "Personas" },
-        { de: "How Might We", en: "How might we" },
-        { de: "Zieldefinition", en: "Goal definition" },
-      ],
-      quote: {
-        text: {
-          de: "Unser Ziel ist eine App, die das Büchersuchen erleichtert und Vorschläge findet, die auf die Person zugeschnitten sind.",
-          en: "Our goal is an app that makes searching for books easier and finds suggestions tailored to the person.",
-        },
-        source: { de: "Zieldefinition", en: "Goal definition" },
-      },
-      images: [
-        {
-          src: "/img/phlib/persona.webp",
-          w: 2000,
-          h: 1125,
-          alt: { de: "Persona Romeo Review mit Zielen und Schmerzpunkten", en: "Persona Romeo Review with goals and pain points" },
-          caption: { de: "Persona Romeo Review.", en: "Persona Romeo Review." },
-        },
-      ],
-    },
-    {
-      id: "konzept",
-      nav: { de: "Konzept", en: "Concept" },
-      title: { de: "Struktur vor Oberfläche", en: "Structure before surface" },
-      text: [
-        {
-          de: "Ein High-Level User Flow zeigte für jede Persona den Weg zum Ziel. Daraus entwickelten wir in mehreren Runden die Informationsarchitektur mit vier Bereichen: Entdecken, Freunde, Bibliothek und Profil. Erste Wireframes verbanden wir zu einem Wireflow; ein Moodboard legte die Stilrichtung fest.",
-          en: "A high-level user flow showed the path to the goal for each persona. From this we developed the information architecture in several rounds, with four areas: discover, friends, library and profile. We connected the first wireframes into a wireflow; a mood board set the visual direction.",
-        },
-      ],
-      methods: [
-        { de: "High-Level User Flow", en: "High-level user flow" },
-        { de: "Informationsarchitektur", en: "Information architecture" },
-        { de: "Wireframes", en: "Wireframes" },
-        { de: "Wireflow", en: "Wireflow" },
-        { de: "Moodboard", en: "Mood board" },
-      ],
-      images: [
-        {
-          src: "/img/phlib/wireframes.webp",
-          w: 2000,
-          h: 1390,
-          alt: { de: "Handgezeichnete Wireframes der App", en: "Hand-drawn wireframes of the app" },
-          caption: { de: "Erste Wireframes.", en: "First wireframes." },
-        },
-        {
-          src: "/img/phlib/wireframes-2.webp",
-          w: 2000,
-          h: 1390,
-          alt: { de: "Weitere handgezeichnete Wireframes", en: "More hand-drawn wireframes" },
-          caption: { de: "Varianten für Home und Profil.", en: "Variants for home and profile." },
-        },
-      ],
-    },
-    {
-      id: "umsetzung",
-      nav: { de: "Umsetzung", en: "Implementation" },
-      title: { de: "Von Mid-Fidelity zu High-Fidelity", en: "From mid-fidelity to high-fidelity" },
-      text: [
-        {
-          de: "Mid-Fidelity-Wireframes zeigten den funktionalen Aufbau, ein Styleguide mit Logo, Farben, Typografie und Komponenten sorgte für Konsistenz. Daraus entstanden High-Fidelity-Screens und ein Klickdummy. Ein Storyboard und ein Video erklären das Konzept; eine Web-Ansicht rundet das Erlebnis ab.",
-          en: "Mid-fidelity wireframes showed the functional structure; a style guide with logo, colours, typography and components ensured consistency. This led to high-fidelity screens and a click dummy. A storyboard and a video explain the concept; a web view completes the experience.",
-        },
-      ],
-      methods: [
-        { de: "Styleguide", en: "Style guide" },
-        { de: "High-Fidelity Screens", en: "High-fidelity screens" },
-        { de: "Klickdummy", en: "Click dummy" },
-        { de: "Storyboard", en: "Storyboard" },
-      ],
-    },
-    {
-      id: "ergebnis",
-      nav: { de: "Ergebnis", en: "Result" },
-      title: { de: "Entdecken, matchen, gemeinsam lesen", en: "Discover, match, read together" },
-      text: [
-        {
-          de: "Entdecken: jeden Tag neue Inspiration mit dem Match des Tages, den Top-Büchern der Woche und Empfehlungen von Freund:innen.",
-          en: "Discover: new inspiration every day with the match of the day, the top books of the week and recommendations from friends.",
-        },
-        {
-          de: "BookMatch: der schnellste Weg zu neuen Büchern. Per Swipe entscheiden Nutzer:innen sofort, ob ein Buch interessant klingt; Filter machen die Suche gezielt.",
-          en: "BookMatch: the fastest way to new books. With a swipe users decide immediately whether a book sounds interesting; filters make the search targeted.",
-        },
-        {
-          de: "Bibliothek, Buddyreads und Social Feed: Leselisten organisieren, den Fortschritt verfolgen, gemeinsam lesen und sehen, was Freund:innen gerade lesen. Lesestatistiken, Streaks und Challenges motivieren.",
-          en: "Library, buddy reads and social feed: organise reading lists, track progress, read together and see what friends are reading. Reading statistics, streaks and challenges keep readers motivated.",
-        },
-        {
-          de: "Die Web-Ansicht bietet dieselben Kernfunktionen in einem Layout für größere Bildschirme.",
-          en: "The web view offers the same core functions in a layout for larger screens.",
+          de: "Gestaltet haben wir Phlib vor allem für Romeo, unsere Primary Persona. Er will sich weiterbilden, hat viel um die Ohren und möchte sein nächstes Buch gezielt finden, ohne lange zu suchen. Dafür braucht er verlässliche Empfehlungen und Rezensionen. Den Namen haben wir bewusst so gewählt, dass er nicht sofort verrät, worum es geht. Er erinnert an das englische „to flip a page“, eine Seite umblättern.",
+          en: "We designed Phlib mainly for Romeo, our primary persona. He wants to keep learning, has a lot on his plate and wants to find his next book without searching for long. For that he needs reliable recommendations and reviews. We deliberately chose a name that does not give away immediately what it is about. It is reminiscent of “to flip a page”.",
         },
       ],
       images: [
@@ -220,20 +94,223 @@ const project: Project = {
           src: "/img/phlib/discover.webp",
           w: 2000,
           h: 1334,
-          alt: { de: "Entdecken-Seite der Phlib-App", en: "Discover page of the Phlib app" },
-          caption: { de: "Entdecken und BookMatch.", en: "Discover and BookMatch." },
+          alt: {
+            de: "Zwei Smartphones mit der Entdecken-Seite und dem BookMatch",
+            en: "Two smartphones showing the discover page and BookMatch",
+          },
         },
+        {
+          src: "/img/phlib/persona.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "Persona Romeo Review mit Zielen und Schmerzpunkten",
+            en: "Persona Romeo Review with goals and pain points",
+          },
+        },
+      ],
+    },
+    {
+      id: "entdecken",
+      sub: true,
+      nav: { de: "Entdecken", en: "Discover" },
+      title: { de: "Jeden Tag ein neues Match", en: "A new match every day" },
+      text: [
+        {
+          de: "Auf der Entdecken-Seite wartet jeden Tag ein neues „Match des Tages“, ein kleiner Anreiz, die App regelmäßig zu öffnen. Darunter folgen Listen, die auf den eigenen Geschmack zugeschnitten sind, etwa die Top-Bücher der Woche, einzelne Genres oder Empfehlungen von Freund:innen. Damit es schon beim ersten Start passende Vorschläge gibt, wählt man bei der Registrierung seine Lieblingsgenres.",
+          en: "On the discover page, a new “match of the day” is waiting every day, a small incentive to open the app regularly. Below it are lists tailored to your own taste, such as the top books of the week, individual genres or recommendations from friends. So that there are suitable suggestions from the very first start, you choose your favourite genres when signing up.",
+        },
+        {
+          de: "Der schnellste Weg zu neuen Büchern ist das BookMatch. Ähnlich wie bei Tinder entscheidet man anhand von Cover und Tags, ob ein Buch interessant klingt. Über die Einstellungen lässt sich die Auswahl auf Genres, Seitenzahl oder Erzähltempo eingrenzen. Gemerkte Bücher landen in der Bibliothek.",
+          en: "The fastest way to new books is BookMatch. Similar to Tinder, you decide based on the cover and tags whether a book sounds interesting. The settings let you narrow the selection down by genre, page count or pace. Saved books end up in the library.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/phlib/entdecken.webp",
+          w: 1110,
+          h: 790,
+          alt: {
+            de: "Entdecken-Seite mit Match des Tages, BookMatch und den BookMatch-Einstellungen",
+            en: "Discover page with match of the day, BookMatch and the BookMatch settings",
+          },
+        },
+      ],
+    },
+    {
+      id: "bibliothek",
+      sub: true,
+      nav: { de: "Bibliothek", en: "Library" },
+      title: { de: "Den Überblick behalten und dranbleiben", en: "Keeping track and keeping going" },
+      text: [
+        {
+          de: "In der Bibliothek liegen die Bücher, die man gerade liest, in einem Karussell ganz oben, darunter folgen Listen wie Leseliste, Kürzlich gelesen, Gelesen und BookMatch. Den Fortschritt aktualisiert man über die Seitenzahl. So weiß man auch nach einer Lesepause, wo man aufgehört hat.",
+          en: "In the library, the books you are currently reading sit in a carousel at the top, followed by lists such as reading list, recently read, read and BookMatch. You update your progress by page number. That way you know where you left off, even after a break from reading.",
+        },
+        {
+          de: "Die Statistiken sollen motivieren. Eine Lese-Streak erinnert daran, heute noch ein paar Seiten zu lesen, und für das Jahr lässt sich eine Lese-Challenge setzen. Dazu kommen gelesene Bücher und Seiten, die meistgelesenen Autor:innen und eine Bücher-Aura, die die Stimmungen der gelesenen Bücher zeigt.",
+          en: "The statistics are meant to motivate. A reading streak reminds you to read a few more pages today, and you can set a reading challenge for the year. On top of that come books and pages read, most-read authors and a book aura that shows the moods of the books you have read.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/phlib/bibliothek.webp",
+          w: 1115,
+          h: 800,
+          alt: {
+            de: "Bibliothek mit aktuellen Büchern und Leseliste, die BookMatch-Liste und die Statistiken mit Lese-Streak und Lesechallenge",
+            en: "Library with current books and reading list, the BookMatch list and the statistics with reading streak and reading challenge",
+          },
+        },
+      ],
+    },
+    {
+      id: "freunde",
+      sub: true,
+      nav: { de: "Freunde & Profil", en: "Friends & profile" },
+      title: { de: "Sehen, was Freund:innen lesen", en: "Seeing what friends are reading" },
+      text: [
+        {
+          de: "Weil Empfehlungen von Freund:innen für viele am meisten zählen, haben sie in Phlib einen eigenen Bereich. Im Feed erscheinen automatisch Leseupdates, die man liken und kommentieren kann, darüber Storys wie bei Instagram. Bei Buddyreads liest man ein Buch gemeinsam und sieht jederzeit, wie weit die anderen sind. Das motiviert, dranzubleiben, und bringt einen ins Gespräch.",
+          en: "Because recommendations from friends matter most to many people, they have their own area in Phlib. Reading updates appear automatically in the feed, where you can like and comment on them, with stories like on Instagram above. In buddy reads you read a book together and can always see how far the others have got. This motivates you to keep going and gets you talking.",
+        },
+        {
+          de: "Das Profil sieht für einen selbst genauso aus wie für Freund:innen. Es zeigt den Lesegeschmack mit drei Lieblingsgenres, den Top 3 Büchern, einem Lieblingszitat und Satzvorlagen wie „Zieht dich in den Bann“, denen man ein Buch zuordnet.",
+          en: "Your profile looks the same to you as it does to your friends. It shows your taste with three favourite genres, your top 3 books, a favourite quote and sentence templates such as “Pulls you in”, to which you assign a book.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/phlib/freunde.webp",
+          w: 960,
+          h: 920,
+          alt: {
+            de: "Deine Freunde mit Storys und Feed, daneben die Buddyreads mit einer Einladung",
+            en: "Friends page with stories and feed, next to it buddy reads with an invitation",
+          },
+        },
+      ],
+    },
+    {
+      id: "buch",
+      sub: true,
+      nav: { de: "Buch & Bewertung", en: "Book & rating" },
+      title: { de: "Alles zu einem Buch an einem Ort", en: "Everything about a book in one place" },
+      text: [
+        {
+          de: "Tippt man auf ein Buch, öffnet sich eine Übersicht mit Beschreibung, Seitenzahl und Tags. Die Rezensionen lassen sich nach eigenen, Community, Freund:innen und externen Quellen wie Thalia oder Hugendubel filtern. Darunter zeigt Phlib, bei welchen Anbietern das Buch erhältlich ist, eine Funktion, die wir in keiner anderen Bücher-App gefunden haben. Mit dem Lesezeichen legt man es in eine Liste.",
+          en: "Tapping a book opens an overview with description, page count and tags. Reviews can be filtered by your own, the community's, your friends' and external sources such as Thalia or Hugendubel. Below that, Phlib shows which retailers have the book, a feature we did not find in any other book app. The bookmark adds it to a list.",
+        },
+        {
+          de: "Hat man ein Buch beendet, kann man es bewerten. Neben Sternen beschreibt man das Buch mit Stimmungen wie spannend oder reflektierend. Diese Tags machen die Empfehlungen für alle genauer. Außerdem lässt sich das Buch gezielt Freund:innen empfehlen, bei denen es dann auf der Entdecken-Seite und im Feed erscheint.",
+          en: "Once you have finished a book, you can rate it. Besides stars, you describe the book with moods such as gripping or reflective. These tags make recommendations more accurate for everyone. You can also recommend the book to specific friends, where it then appears on their discover page and in their feed.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/phlib/buch.webp",
+          w: 1145,
+          h: 730,
+          alt: {
+            de: "Buchübersicht von „The Hobbit“ mit Rezensionen, Verfügbarkeit bei Anbietern und dem Hinzufügen zu einer Liste",
+            en: "Book overview of “The Hobbit” with reviews, availability at retailers and adding it to a list",
+          },
+        },
+        {
+          src: "/img/phlib/bewertung.webp",
+          w: 960,
+          h: 920,
+          alt: {
+            de: "Fortschritt aktualisieren und das Buch bewerten mit Sternen und Stimmungen",
+            en: "Updating progress and rating the book with stars and moods",
+          },
+        },
+      ],
+    },
+    {
+      id: "web",
+      sub: true,
+      nav: { de: "Web-App", en: "Web app" },
+      title: { de: "Phlib im Browser", en: "Phlib in the browser" },
+      text: [
+        {
+          de: "Phlib lässt sich auch im Browser nutzen. Die Inhalte bleiben gleich, das Layout nutzt aber die Breite: Die Navigation sitzt mittig im Header, die Suchleiste ist vollständig sichtbar, und in der Bibliothek sieht man bis zu drei aktuelle Bücher auf einen Blick.",
+          en: "Phlib can also be used in the browser. The content stays the same, but the layout makes use of the width: the navigation sits in the centre of the header, the search bar is fully visible, and in the library you can see up to three current books at a glance.",
+        },
+      ],
+      images: [
         {
           src: "/img/phlib/website.webp",
           w: 1323,
           h: 828,
-          alt: { de: "Phlib als Web-Anwendung auf einem Laptop", en: "Phlib as a web application on a laptop" },
-          caption: { de: "Die Web-Ansicht.", en: "The web view." },
+          alt: { de: "Phlib als Web-App auf einem Laptop", en: "Phlib as a web app on a laptop" },
+        },
+      ],
+    },
+    {
+      id: "iteration",
+      nav: { de: "Iteration", en: "Iteration" },
+      title: { de: "Einfach bleiben und trotzdem mehr bieten", en: "Staying simple while offering more" },
+      text: [
+        {
+          de: "Aus der Recherche leiteten wir viele How-Might-We-Fragen ab, von besseren Empfehlungen bis zu einer Community-Funktion. Wir priorisierten sie und hielten die übrigen für spätere Ideen fest. Ein User Flow zeigt Romeos Weg vom fertigen Buch zum nächsten, die Informationsarchitektur ordnet alle Funktionen den vier Bereichen zu. Auch die Persona änderte sich unterwegs: Lange war Alina unsere Primary Persona, die vor allem Ordnung in ihre Bücher bringen will. Wir merkten aber, dass unsere Ideen besser zu Romeo passten.",
+          en: "From the research we derived many how-might-we questions, from better recommendations to a community feature. We prioritised them and kept the rest as ideas for later. A user flow shows Romeo's path from a finished book to the next one, and the information architecture assigns every feature to one of the four areas. The persona also changed along the way: for a long time Alina, who mainly wants to bring order to her books, was our primary persona. But we realised that our ideas fitted Romeo better.",
+        },
+        {
+          de: "Am schwierigsten war die Balance zwischen Einfachheit und Funktionsumfang. Phlib sollte nicht überfordern und trotzdem genug bieten, um sich von anderen Apps abzuheben. Deshalb gingen die Wireframes durch viele Runden, von ersten Skizzen über einen Wireflow bis zu den finalen Screens.",
+          en: "The hardest part was the balance between simplicity and range of features. Phlib should not overwhelm and still offer enough to stand out from other apps. That is why the wireframes went through many rounds, from first sketches and a wireflow to the final screens.",
+        },
+        {
+          de: "Im Styleguide setzen wir vor allem auf Weißraum, weil die Buchcover schon bunt genug sind. Ein Blau-Lila kennzeichnet nur aktive Elemente, die drei Akzentfarben erscheinen allein in den Statistiken, wo keine Cover zu sehen sind. Als Schrift nutzen wir die Rubik. Zum Schluss bauten wir einen Klickdummy und drehten in einem Zimmer und einer Buchhandlung das Produktvideo, das einen Tag mit Romeo und Phlib zeigt.",
+          en: "In the style guide we rely mainly on white space, because the book covers are colourful enough already. A blue-purple marks only active elements, and the three accent colours appear only in the statistics, where no covers are shown. The typeface is Rubik. Finally we built a click dummy and shot the product video in a bedroom and a bookshop, showing a day with Romeo and Phlib.",
+        },
+      ],
+      images: [
+        {
+          src: "/img/phlib/skizzen.webp",
+          w: 1130,
+          h: 740,
+          alt: {
+            de: "Erste Skizzen der App-Screens, unter anderem zu BookMatch, Feed und Buddyreads",
+            en: "First sketches of the app screens, including BookMatch, feed and buddy reads",
+          },
+        },
+        {
+          src: "/img/phlib/informationsarchitektur.webp",
+          w: 1740,
+          h: 810,
+          alt: {
+            de: "Informationsarchitektur mit den vier Bereichen Entdecken, Bibliothek, Deine Freunde und Profil",
+            en: "Information architecture with the four areas discover, library, friends and profile",
+          },
+        },
+        {
+          src: "/img/phlib/wireframes.webp",
+          w: 2000,
+          h: 1390,
+          alt: { de: "Handgezeichnete Wireframes der App", en: "Hand-drawn wireframes of the app" },
+        },
+        {
+          src: "/img/phlib/wireframes-2.webp",
+          w: 2000,
+          h: 1390,
+          alt: {
+            de: "Weitere handgezeichnete Wireframes für Feed, Profil und Entdecken",
+            en: "More hand-drawn wireframes for feed, profile and discover",
+          },
+        },
+        {
+          src: "/img/phlib/farben.webp",
+          w: 865,
+          h: 420,
+          alt: {
+            de: "Farbschema: Primärfarbe Blau-Lila, abgeschwächte Sekundärfarbe, drei Grautöne und drei Akzentfarben",
+            en: "Colour scheme: blue-purple primary colour, softened secondary colour, three greys and three accent colours",
+          },
         },
       ],
     },
   ],
-  youtubeId: "3Qm4kqPUMQ0",
   seoDescription: {
     de: "Phlib ist ein Goodreads-Redesign für die Gen Z: persönliche Buchempfehlungen, BookMatch und Buddyreads. Research, Konzept, UI Design und Prototyp.",
     en: "Phlib is a Goodreads redesign for Gen Z: personal book recommendations, BookMatch and buddy reads. Research, concept, UI design and prototype.",
