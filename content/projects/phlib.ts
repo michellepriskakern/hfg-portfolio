@@ -97,15 +97,6 @@ const project: Project = {
           },
         },
         {
-          src: "/img/phlib/discover.webp",
-          w: 2000,
-          h: 1334,
-          alt: {
-            de: "Zwei Smartphones mit der Entdecken-Seite und dem BookMatch",
-            en: "Two smartphones showing the discover page and BookMatch",
-          },
-        },
-        {
           src: "/img/phlib/entdecken.webp",
           w: 1110,
           h: 790,
