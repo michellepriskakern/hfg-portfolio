@@ -175,6 +175,7 @@ export const site = {
     imprint: { de: "Impressum", en: "Imprint" } as L,
     skip: { de: "Zum Inhalt springen", en: "Skip to content" } as L,
     langSwitch: { de: "Sprache wechseln", en: "Change language" } as L,
+    getInTouch: { de: "Get in touch", en: "Get in touch" } as L,
     notFound: { de: "Diese Seite gibt es nicht.", en: "This page does not exist." } as L,
   },
 };

@@ -22,10 +22,13 @@ const isActive = (to: string) =>
         </li>
       </ul>
 
-      <div class="nav-lang" :class="{ 'is-en': lang === 'en' }" role="group" :aria-label="t(site.ui.langSwitch)">
-        <span class="nav-lang-pill" aria-hidden="true" />
-        <button type="button" :class="{ 'is-active': lang === 'de' }" :aria-pressed="lang === 'de'" @click="setLang('de')">DE</button>
-        <button type="button" :class="{ 'is-active': lang === 'en' }" :aria-pressed="lang === 'en'" @click="setLang('en')">EN</button>
+      <div class="nav-right">
+        <NuxtLink to="/contact" class="nav-cta">{{ t(site.ui.getInTouch) }}</NuxtLink>
+        <div class="nav-lang" role="group" :aria-label="t(site.ui.langSwitch)">
+          <button type="button" :class="{ 'is-active': lang === 'de' }" :aria-pressed="lang === 'de'" @click="setLang('de')">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" :class="{ 'is-active': lang === 'en' }" :aria-pressed="lang === 'en'" @click="setLang('en')">EN</button>
+        </div>
       </div>
     </nav>
   </header>
@@ -40,13 +43,41 @@ const isActive = (to: string) =>
   /* gleicher Grund wie die Seite, ohne Linie oder Schatten – keine sichtbare Kante */
   background: var(--color-paper);
 }
+/* Name links, Hauptnavigation in der Mitte, rechts Kontakt-Button und Sprache */
 .nav-inner {
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   font-size: 0.95rem;
+}
+.nav-name {
+  justify-self: start;
+}
+.nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  white-space: nowrap;
+  transition: background 0.3s var(--ease-fluid), transform 0.3s var(--ease-fluid);
+}
+.nav-cta:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+.nav-cta:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 .nav-name {
   font-weight: 600;
@@ -55,8 +86,7 @@ const isActive = (to: string) =>
 }
 .nav-links {
   display: flex;
-  gap: clamp(1rem, 2.4vw, 2rem);
-  margin-left: auto;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 .nav-link {
   position: relative;
@@ -84,57 +114,22 @@ const isActive = (to: string) =>
 .nav-link.is-active::after {
   transform: scaleX(1);
 }
-/* Sprachumschalter: Kapsel mit Rahmen, die aktive Sprache sitzt auf einer
-   schwarzen Pille, die beim Wechsel weich hinübergleitet */
+/* Sprachumschalter: schlicht als Text, gleiche Größe wie die Navigation */
 .nav-lang {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-left: clamp(1rem, 2.4vw, 2rem);
-  padding: 3px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-}
-.nav-lang-pill {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc(50% - 3px);
-  border-radius: 999px;
-  background: var(--color-ink);
-  transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1.25);
-}
-.nav-lang.is-en .nav-lang-pill {
-  transform: translateX(100%);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
 }
 .nav-lang button {
-  position: relative;
-  z-index: 1;
-  min-width: 2.6rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  padding: 0.4rem 0;
   cursor: pointer;
   color: var(--color-muted);
-  transition: color 0.35s var(--ease-fluid);
+  transition: color 0.3s var(--ease-fluid);
 }
-.nav-lang button:hover {
-  color: var(--color-ink);
-}
+.nav-lang button:hover,
 .nav-lang button.is-active {
-  color: var(--color-paper);
-}
-.nav-lang button:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-lang-pill,
-  .nav-lang button {
-    transition: none;
-  }
+  color: var(--color-ink);
 }
 .skip {
   position: absolute;
@@ -148,6 +143,11 @@ const isActive = (to: string) =>
 }
 .skip:focus {
   top: 0.75rem;
+}
+@media (max-width: 640px) {
+  .nav-cta {
+    display: none;
+  }
 }
 @media (max-width: 420px) {
   .nav-inner {
