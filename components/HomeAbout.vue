@@ -63,7 +63,7 @@ const activeImg = ref<string | null>(null);
           />
         </div>
 
-        <NuxtLink v-reveal to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
+        <NuxtLink to="/about" class="btn hs-more">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
       </div>
     </section>
 
