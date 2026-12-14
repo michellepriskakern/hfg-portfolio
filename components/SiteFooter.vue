@@ -5,11 +5,14 @@ const { t } = useLang();
 const year = new Date().getFullYear();
 /* auf der Startseite steht der Kontakt schon im Abschnitt „contact“ */
 const route = useRoute();
+/* auf der Projektübersicht nur die schmale Zeile mit Impressum und Datenschutz,
+   damit die Seite genau auf einen Bildschirm passt */
+const compact = computed(() => route.path === "/projects" || route.path === "/projects/");
 </script>
 
 <template>
-  <footer class="footer wrap">
-    <div v-if="route.path !== '/'" class="rule footer-top">
+  <footer class="footer wrap" :class="{ 'footer--compact': compact }">
+    <div v-if="route.path !== '/' && !compact" class="rule footer-top">
       <p class="label bracket">{{ t(site.contact.title) }}</p>
       <a :href="'mailto:' + site.email" class="footer-cta">
         <span class="h-xl">{{ t(site.contact.cta) }}</span>
@@ -58,6 +61,12 @@ const route = useRoute();
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+}
+.footer--compact {
+  margin-top: 0;
+}
+.footer--compact .footer-bottom {
+  margin-top: 0;
 }
 .footer-legal {
   display: flex;

@@ -23,7 +23,8 @@ useSeoMeta({
 <style scoped>
 /* Seite füllt genau den Bildschirm: „Index“ oben, die Liste endet unten am Rand */
 .projects-page {
-  min-height: 100svh;
+  /* abzüglich der schmalen Fußzeile, damit alles auf einen Bildschirm passt */
+  min-height: calc(100svh - var(--footer-compact-h, 2.75rem));
   display: flex;
   flex-direction: column;
   padding-top: calc(var(--nav-h) + clamp(0.75rem, 2vw, 1.75rem));
