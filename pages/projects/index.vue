@@ -22,14 +22,14 @@ useSeoMeta({
 
 <style scoped>
 .projects-page {
-  padding-top: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(1rem, 2.5vw, 2rem);
   min-height: 70vh;
 }
 .idx-head {
-  margin-bottom: clamp(4rem, 12vw, 10rem);
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .idx-title {
-  font-size: clamp(5rem, 16vw, 14rem);
+  font-size: clamp(4rem, 11vw, 9.5rem);
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 0.85;

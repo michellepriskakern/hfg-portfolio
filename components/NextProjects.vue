@@ -82,9 +82,16 @@ const active = ref<string | null>(null);
   padding-left: 0.75rem;
   color: var(--row-color, var(--color-accent));
 }
-/* Index auf /projects: Spaltenköpfe wie in einem Inhaltsverzeichnis */
+/* Index auf /projects: Spaltenköpfe wie in einem Inhaltsverzeichnis,
+   kompakter, damit alle Projekte ohne Scrollen sichtbar sind */
 .next--index {
   margin-top: 0;
+}
+.next--index .next-row {
+  padding: 0.85rem 0;
+}
+.next--index .next-title {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
 }
 .next-head {
   display: none;
@@ -98,6 +105,9 @@ const active = ref<string | null>(null);
   }
   .next-head-year {
     text-align: right;
+  }
+  .next--index .next-row {
+    padding: 0.9rem 0;
   }
 }
 @media (min-width: 900px) {
