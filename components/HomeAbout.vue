@@ -157,6 +157,7 @@ const activeImg = ref<string | null>(null);
 }
 .hs-more {
   justify-self: start;
+  align-self: flex-start;
 }
 
 
