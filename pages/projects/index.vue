@@ -21,17 +21,24 @@ useSeoMeta({
 </template>
 
 <style scoped>
+/* Seite füllt genau den Bildschirm: „Index“ oben, die Liste endet unten am Rand */
 .projects-page {
-  padding-top: clamp(1rem, 2.5vw, 2rem);
-  min-height: 70vh;
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 .idx-head {
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 .idx-title {
-  font-size: clamp(4rem, 11vw, 9.5rem);
+  font-size: clamp(4.5rem, 13vw, 11rem);
   font-weight: 600;
   letter-spacing: -0.05em;
-  line-height: 0.85;
+  line-height: 0.9;
+}
+.projects-page :deep(.next) {
+  margin-top: auto;
 }
 </style>
