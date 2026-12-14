@@ -105,7 +105,7 @@ const project: Project = {
         {
           src: "/img/bubble/devices.webp",
           w: 1600,
-          h: 1600,
+          h: 1356,
           alt: {
             de: "Bubble auf Tablet, Smartphone und Smartwatch",
             en: "Bubble on tablet, smartphone and smartwatch",
@@ -146,7 +146,7 @@ const project: Project = {
         {
           src: "/img/bubble/bubble-states.webp",
           w: 2000,
-          h: 633,
+          h: 539,
           alt: {
             de: "Drei Zustände der KI Bubble: Grundform, sprechende Bubble in der Reflexion und rote Bubble für kritische Momente",
             en: "Three states of the AI Bubble: basic form, speaking Bubble in the reflection and red Bubble for critical moments",

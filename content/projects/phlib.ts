@@ -279,13 +279,13 @@ const project: Project = {
         {
           src: "/img/phlib/wireframes.webp",
           w: 2000,
-          h: 1390,
+          h: 1256,
           alt: { de: "Handgezeichnete Wireframes der App", en: "Hand-drawn wireframes of the app" },
         },
         {
           src: "/img/phlib/wireframes-2.webp",
           w: 2000,
-          h: 1390,
+          h: 1144,
           alt: {
             de: "Weitere handgezeichnete Wireframes für Feed, Profil und Entdecken",
             en: "More hand-drawn wireframes for feed, profile and discover",

@@ -119,7 +119,7 @@ const project: Project = {
         {
           src: "/img/zenzone/steine.webp",
           w: 1652,
-          h: 420,
+          h: 220,
           alt: {
             de: "Drei Steine mit unterschiedlichen Oberflächen für Einschlafen, Meditieren und den eigenen Modus",
             en: "Three stones with different surfaces for falling asleep, meditating and your own mode",
@@ -148,7 +148,7 @@ const project: Project = {
         {
           src: "/img/zenzone/app-phones.webp",
           w: 727,
-          h: 947,
+          h: 883,
           alt: { de: "Die zenzone-App auf zwei Smartphones", en: "The zenzone app on two smartphones" },
         },
         {
