@@ -513,7 +513,7 @@ onBeforeUnmount(() => {
   }
 }
 .blk-full {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(0.25rem, 1vw, 0.75rem);
 }
 @media (min-width: 900px) {
   .blk {
@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
 
 /* Text unter den Bildern, rechts ohne Überschrift */
 .blk-after {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(0.25rem, 1vw, 0.75rem);
 }
 
 /* Leitsatz über die ganze Breite – Question Zero und Zitate */

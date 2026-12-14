@@ -146,6 +146,12 @@ const project: Project = {
       ],
       images: [
         {
+          src: "/img/zenzone/app-phones.webp",
+          w: 727,
+          h: 947,
+          alt: { de: "Die zenzone-App auf zwei Smartphones", en: "The zenzone app on two smartphones" },
+        },
+        {
           src: "/img/zenzone/app-screens.webp",
           w: 1084,
           h: 1080,
@@ -153,12 +159,6 @@ const project: Project = {
             de: "Screens der App: Start, Modus wählen, Playlist, Lichtfarbe und Dauer, Stein synchronisieren",
             en: "App screens: start, choose mode, playlist, light colour and duration, sync stone",
           },
-        },
-        {
-          src: "/img/zenzone/app.webp",
-          w: 2000,
-          h: 1428,
-          alt: { de: "Die zenzone-App auf zwei Smartphones", en: "The zenzone app on two smartphones" },
         },
       ],
     },
