@@ -22,9 +22,9 @@ const isActive = (to: string) =>
         </li>
       </ul>
 
-      <div class="nav-lang" role="group" :aria-label="t(site.ui.langSwitch)">
+      <div class="nav-lang" :class="{ 'is-en': lang === 'en' }" role="group" :aria-label="t(site.ui.langSwitch)">
+        <span class="nav-lang-pill" aria-hidden="true" />
         <button type="button" :class="{ 'is-active': lang === 'de' }" :aria-pressed="lang === 'de'" @click="setLang('de')">DE</button>
-        <span aria-hidden="true">/</span>
         <button type="button" :class="{ 'is-active': lang === 'en' }" :aria-pressed="lang === 'en'" @click="setLang('en')">EN</button>
       </div>
     </nav>
@@ -84,23 +84,57 @@ const isActive = (to: string) =>
 .nav-link.is-active::after {
   transform: scaleX(1);
 }
+/* Sprachumschalter: Kapsel mit Rahmen, die aktive Sprache sitzt auf einer
+   schwarzen Pille, die beim Wechsel weich hinübergleitet */
 .nav-lang {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-left: clamp(1rem, 2.4vw, 2rem);
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
   font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+.nav-lang-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--color-ink);
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1.25);
+}
+.nav-lang.is-en .nav-lang-pill {
+  transform: translateX(100%);
 }
 .nav-lang button {
-  padding: 0.4rem 0.15rem;
+  position: relative;
+  z-index: 1;
+  min-width: 2.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
   cursor: pointer;
   color: var(--color-muted);
+  transition: color 0.35s var(--ease-fluid);
+}
+.nav-lang button:hover {
+  color: var(--color-ink);
 }
 .nav-lang button.is-active {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--color-paper);
+}
+.nav-lang button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-lang-pill,
+  .nav-lang button {
+    transition: none;
+  }
 }
 .skip {
   position: absolute;
