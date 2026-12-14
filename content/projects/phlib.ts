@@ -18,7 +18,7 @@ const project: Project = {
   },
   team: [
     { name: "Vanessa Hiller", url: "https://vanessahiller.de" },
-    { name: "Hope Sikuade" },
+    { name: "Hope Sikuade", url: "http://hopesikuade.de" },
   ],
   tools: ["Figma", "Miro", "Notion", "Premiere Pro", "After Effects"],
   focus: [
