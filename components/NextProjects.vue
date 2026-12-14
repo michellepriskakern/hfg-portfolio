@@ -2,8 +2,9 @@
 import { projects } from "~/content/projects";
 import { site } from "~/content/site";
 
-/** Liste weiterer Projekte am Ende einer Projektseite – beim Hover erscheint das Bild. */
-const props = defineProps<{ current?: string }>();
+/** Projektliste: am Ende einer Projektseite („Weitere Arbeiten“) und als Index auf /projects.
+ *  Beim Hover erscheint das Bild, der Titel färbt sich in der Projektfarbe. */
+const props = defineProps<{ current?: string; index?: boolean }>();
 const { t } = useLang();
 
 const list = computed(() => projects.filter((p) => p.slug !== props.current));
@@ -12,13 +13,21 @@ const active = ref<string | null>(null);
 </script>
 
 <template>
-  <section class="wrap next" aria-labelledby="next-title">
-    <h2 id="next-title" class="label bracket">{{ t(site.ui.next) }}</h2>
+  <section class="wrap next" :class="{ 'next--index': index }" aria-labelledby="next-title">
+    <h2 v-if="!index" id="next-title" class="label bracket">{{ t(site.ui.next) }}</h2>
+    <div v-else id="next-title" class="next-head label" aria-hidden="true">
+      <span>Nr</span>
+      <span>{{ t(site.ui.indexProject) }}</span>
+      <span class="next-head-sub">{{ t(site.ui.indexTopic) }}</span>
+      <span class="next-head-year">{{ t(site.ui.indexYear) }}</span>
+      <span />
+    </div>
     <ul class="next-list">
       <li v-for="p in list" :key="p.slug">
         <NuxtLink
           :to="`/projects/${p.slug}`"
           class="next-row"
+          :style="p.color ? { '--row-color': p.color } : undefined"
           @mouseenter="active = p.cover.src"
           @mouseleave="active = null"
           @focus="active = p.cover.src"
@@ -71,7 +80,25 @@ const active = ref<string | null>(null);
 .next-row:hover,
 .next-row:focus-visible {
   padding-left: 0.75rem;
-  color: var(--color-accent);
+  color: var(--row-color, var(--color-accent));
+}
+/* Index auf /projects: Spaltenköpfe wie in einem Inhaltsverzeichnis */
+.next--index {
+  margin-top: 0;
+}
+.next-head {
+  display: none;
+}
+@media (min-width: 900px) {
+  .next-head {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr) 6rem 2rem;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.2rem;
+  }
+  .next-head-year {
+    text-align: right;
+  }
 }
 @media (min-width: 900px) {
   .next-row {
