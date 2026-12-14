@@ -60,7 +60,7 @@ const active = ref<string | null>(null);
   gap: 0.25rem 1rem;
   padding: 1.1rem 0;
   border-bottom: 1px solid var(--color-line);
-  transition: padding 0.4s var(--ease-fluid), color 0.3s var(--ease-fluid);
+  transition: color 0.3s var(--ease-fluid);
 }
 .next-title {
   font-size: clamp(1.9rem, 5vw, 4.25rem);
@@ -77,9 +77,9 @@ const active = ref<string | null>(null);
 .next-arrow {
   display: none;
 }
+/* Beim Hover bleibt der Titel an seinem Platz, nur die Farbe wechselt */
 .next-row:hover,
 .next-row:focus-visible {
-  padding-left: 0.75rem;
   color: var(--row-color, var(--color-accent));
 }
 /* Index auf /projects: Spaltenköpfe wie in einem Inhaltsverzeichnis,
