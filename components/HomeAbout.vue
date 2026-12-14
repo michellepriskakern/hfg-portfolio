@@ -180,6 +180,35 @@ const activeImg = ref<string | null>(null);
   .hs {
     padding-left: var(--col-x, 53.3vw);
   }
+  /* Desktop: About und Kontakt füllen je genau einen Bildschirm.
+     Text oben, das Porträt nimmt den restlichen Platz, der Button sitzt unten. */
+  .hs--about,
+  .hs--contact {
+    height: 100svh;
+    min-height: 0;
+    padding-top: calc(var(--nav-h) + clamp(1rem, 2.5vh, 2rem));
+    padding-bottom: clamp(1.5rem, 4vh, 3rem);
+  }
+  .hs--about .hs-col {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.4vh, 1.75rem);
+  }
+  .hs-photo {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    background: none;
+  }
+  .hs-photo img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+  .hs--contact .hs-col {
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+  }
   .hs-word {
     /* nur für Screenreader: sichtbar ist das feste Wort links */
     position: absolute;
@@ -195,6 +224,10 @@ const activeImg = ref<string | null>(null);
   .hs-lead,
   .hs-contact-link {
     font-size: 1.6vw;
+  }
+  .hs-text {
+    font-size: 1.05rem;
+    line-height: 1.5;
   }
 }
 </style>

@@ -327,3 +327,15 @@ button:focus-visible .hover-arrow {
 p {
   text-wrap: pretty;
 }
+
+/* Startseite: About und Kontakt rasten beim Scrollen sanft als ganzer Bildschirm ein (nur Desktop) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html.snap-home {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 0;
+  }
+  html.snap-home #about,
+  html.snap-home #contact {
+    scroll-snap-align: start;
+  }
+}

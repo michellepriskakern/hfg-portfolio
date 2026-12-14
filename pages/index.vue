@@ -62,6 +62,7 @@ let io: IntersectionObserver | undefined;
 let sectionIo: IntersectionObserver | undefined;
 
 onMounted(() => {
+  document.documentElement.classList.add("snap-home");
   window.addEventListener("scroll", onFade, { passive: true });
   window.addEventListener("resize", onFade, { passive: true });
   onFade();
@@ -87,6 +88,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   homeSection.value = "intro";
+  document.documentElement.classList.remove("snap-home");
   window.removeEventListener("scroll", onFade);
   window.removeEventListener("resize", onFade);
   io?.disconnect();
