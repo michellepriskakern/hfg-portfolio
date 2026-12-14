@@ -16,10 +16,10 @@ const active = ref<string | null>(null);
   <section class="wrap next" :class="{ 'next--index': index }" aria-labelledby="next-title">
     <h2 v-if="!index" id="next-title" class="label bracket">{{ t(site.ui.next) }}</h2>
     <div v-else id="next-title" class="next-head label" aria-hidden="true">
-      <span>Nr</span>
-      <span>{{ t(site.ui.indexProject) }}</span>
-      <span class="next-head-sub">{{ t(site.ui.indexTopic) }}</span>
-      <span class="next-head-year">{{ t(site.ui.indexYear) }}</span>
+      <span><span class="bracket">Nr</span></span>
+      <span><span class="bracket">{{ t(site.ui.indexProject) }}</span></span>
+      <span class="next-head-sub"><span class="bracket">{{ t(site.ui.indexTopic) }}</span></span>
+      <span class="next-head-year"><span class="bracket">{{ t(site.ui.indexYear) }}</span></span>
       <span />
     </div>
     <ul class="next-list">
