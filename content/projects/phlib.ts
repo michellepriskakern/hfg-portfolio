@@ -84,10 +84,6 @@ const project: Project = {
           de: "Aus dieser Frage entstand Phlib. Im Mittelpunkt stehen die Empfehlungen, und sie kommen aus mehreren Richtungen: aus dem eigenen Lesegeschmack, von Freund:innen, aus der Community und aus externen Rezensionen. Die App gliedert sich in vier Bereiche: Entdecken, Bibliothek, Deine Freunde und Profil.",
           en: "Phlib grew out of this question. Recommendations are at its centre, and they come from several directions: from your own taste, from friends, from the community and from external reviews. The app is divided into four areas: discover, library, friends and profile.",
         },
-        {
-          de: "Gestaltet haben wir Phlib vor allem für Romeo, unsere Primary Persona. Er will sich weiterbilden, hat viel um die Ohren und möchte sein nächstes Buch gezielt finden, ohne lange zu suchen. Dafür braucht er verlässliche Empfehlungen und Rezensionen. Den Namen haben wir bewusst so gewählt, dass er nicht sofort verrät, worum es geht. Er erinnert an das englische „to flip a page“, eine Seite umblättern.",
-          en: "We designed Phlib mainly for Romeo, our primary persona. He wants to keep learning, has a lot on his plate and wants to find his next book without searching for long. For that he needs reliable recommendations and reviews. We deliberately chose a name that does not give away immediately what it is about. It is reminiscent of “to flip a page”.",
-        },
       ],
       images: [
         {
@@ -97,15 +93,6 @@ const project: Project = {
           alt: {
             de: "Zwei Smartphones mit der Entdecken-Seite und dem BookMatch",
             en: "Two smartphones showing the discover page and BookMatch",
-          },
-        },
-        {
-          src: "/img/phlib/persona.webp",
-          w: 2000,
-          h: 1125,
-          alt: {
-            de: "Persona Romeo Review mit Zielen und Schmerzpunkten",
-            en: "Persona Romeo Review with goals and pain points",
           },
         },
       ],
@@ -253,8 +240,8 @@ const project: Project = {
       title: { de: "Einfach bleiben und trotzdem mehr bieten", en: "Staying simple while offering more" },
       text: [
         {
-          de: "Aus der Recherche leiteten wir viele How-Might-We-Fragen ab, von besseren Empfehlungen bis zu einer Community-Funktion. Wir priorisierten sie und hielten die übrigen für spätere Ideen fest. Ein User Flow zeigt Romeos Weg vom fertigen Buch zum nächsten, die Informationsarchitektur ordnet alle Funktionen den vier Bereichen zu. Auch die Persona änderte sich unterwegs: Lange war Alina unsere Primary Persona, die vor allem Ordnung in ihre Bücher bringen will. Wir merkten aber, dass unsere Ideen besser zu Romeo passten.",
-          en: "From the research we derived many how-might-we questions, from better recommendations to a community feature. We prioritised them and kept the rest as ideas for later. A user flow shows Romeo's path from a finished book to the next one, and the information architecture assigns every feature to one of the four areas. The persona also changed along the way: for a long time Alina, who mainly wants to bring order to her books, was our primary persona. But we realised that our ideas fitted Romeo better.",
+          de: "Aus der Recherche leiteten wir viele How-Might-We-Fragen ab, von besseren Empfehlungen bis zu einer Community-Funktion. Wir priorisierten sie und hielten die übrigen für spätere Ideen fest. Ein User Flow zeigt den Weg unserer Primary Persona Romeo vom fertigen Buch zum nächsten, die Informationsarchitektur ordnet alle Funktionen den vier Bereichen zu. Romeo will sein nächstes Buch gezielt finden, ohne lange zu suchen, und braucht dafür verlässliche Empfehlungen. Lange war allerdings Alina unsere Primary Persona, die vor allem Ordnung in ihre Bücher bringen will. Wir merkten aber, dass unsere Ideen besser zu Romeo passten.",
+          en: "From the research we derived many how-might-we questions, from better recommendations to a community feature. We prioritised them and kept the rest as ideas for later. A user flow shows the path of our primary persona Romeo from a finished book to the next one, and the information architecture assigns every feature to one of the four areas. Romeo wants to find his next book without searching for long and needs reliable recommendations to do so. For a long time, however, Alina, who mainly wants to bring order to her books, was our primary persona. But we realised that our ideas fitted Romeo better.",
         },
         {
           de: "Am schwierigsten war die Balance zwischen Einfachheit und Funktionsumfang. Phlib sollte nicht überfordern und trotzdem genug bieten, um sich von anderen Apps abzuheben. Deshalb gingen die Wireframes durch viele Runden, von ersten Skizzen über einen Wireflow bis zu den finalen Screens.",
@@ -266,6 +253,15 @@ const project: Project = {
         },
       ],
       images: [
+        {
+          src: "/img/phlib/persona.webp",
+          w: 2000,
+          h: 1125,
+          alt: {
+            de: "Persona Romeo Review mit Zielen und Schmerzpunkten",
+            en: "Persona Romeo Review with goals and pain points",
+          },
+        },
         {
           src: "/img/phlib/skizzen.webp",
           w: 1130,

@@ -594,6 +594,26 @@ onBeforeUnmount(() => {
 .figures img {
   width: 100%;
 }
+/* Einzelbilder passen immer ganz auf den Bildschirm (wie in der Galerie):
+   höchstens 78 % der Fensterhöhe, hohe Bilder sitzen mittig */
+.figures--single figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.figures--single .img-frame {
+  max-width: 100%;
+}
+.figures--single .img-frame:has(.img-placeholder),
+.figures--single .img-frame:has(video) {
+  width: 100%;
+}
+.figures--single img {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  height: auto;
+}
 .p-cap {
   margin-top: 0.6rem;
   color: var(--color-muted);
