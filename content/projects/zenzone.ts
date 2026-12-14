@@ -114,20 +114,22 @@ const project: Project = {
           de: "Jeder Stein steht für einen Modus und hat eine eigene Oberfläche, damit man ihn auch ohne Licht unterscheiden kann. Die Steine sind aus lichtdurchlässigem Kunststoff, sodass das Licht der Box durchscheint und den Raum sanft erhellt.",
           en: "Each stone stands for a mode and has its own surface, so you can tell them apart without light. The stones are made of translucent plastic, so the light of the box shines through and gently brightens the room.",
         },
-        {
-          de: "Der Stein zum Einschlafen trägt viele konkave Kreise, die an Wellen erinnern. Der Stein zum Meditieren hat zwei fühlbare Kreise wie ein Regentropfen, und das Licht pulsiert im Rhythmus der Atemübung. Der dritte Stein ist für den eigenen Modus mit Hörspielen, Podcasts oder Musik und hebt sich durch einen Kreis und gebogene Linien ab.",
-          en: "The stone for falling asleep has many concave circles that recall waves. The stone for meditating has two tactile circles like a raindrop, and the light pulses in the rhythm of the breathing exercise. The third stone is for your own mode with audio plays, podcasts or music and stands out with a circle and curved lines.",
-        },
       ],
       images: [
         {
-          src: "/img/zenzone/stones.webp",
-          w: 2000,
-          h: 1428,
+          src: "/img/zenzone/steine.webp",
+          w: 1652,
+          h: 420,
           alt: {
             de: "Drei Steine mit unterschiedlichen Oberflächen für Einschlafen, Meditieren und den eigenen Modus",
             en: "Three stones with different surfaces for falling asleep, meditating and your own mode",
           },
+        },
+      ],
+      after: [
+        {
+          de: "Der Stein zum Einschlafen trägt viele konkave Kreise, die an Wellen erinnern. Der Stein zum Meditieren hat zwei fühlbare Kreise wie ein Regentropfen, und das Licht pulsiert im Rhythmus der Atemübung. Der dritte Stein ist für den eigenen Modus mit Hörspielen, Podcasts oder Musik und hebt sich durch einen Kreis und gebogene Linien ab.",
+          en: "The stone for falling asleep has many concave circles that recall waves. The stone for meditating has two tactile circles like a raindrop, and the light pulses in the rhythm of the breathing exercise. The third stone is for your own mode with audio plays, podcasts or music and stands out with a circle and curved lines.",
         },
       ],
     },
