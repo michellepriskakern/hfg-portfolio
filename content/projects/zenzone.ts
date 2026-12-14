@@ -97,24 +97,6 @@ const project: Project = {
       ],
       images: [
         {
-          src: "/img/zenzone/nachttisch.webp",
-          w: 805,
-          h: 815,
-          alt: {
-            de: "Der fertige Prototyp mit leuchtendem Stein auf einem Nachttisch neben einem Wecker",
-            en: "The finished prototype with a glowing stone on a bedside table next to an alarm clock",
-          },
-        },
-        {
-          src: "/img/zenzone/box-render.webp",
-          w: 940,
-          h: 730,
-          alt: {
-            de: "3D-Modell der Box mit Stein in der Mitte, hellem und dunklem Regler und zwei Steinen auf dem Sockel",
-            en: "3D model of the box with a stone in the centre, light and dark controls and two stones on the base",
-          },
-        },
-        {
           src: "/img/zenzone/bed.webp",
           w: 1920,
           h: 1080,
