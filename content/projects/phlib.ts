@@ -87,6 +87,25 @@ const project: Project = {
       ],
       images: [
         {
+          src: "/img/phlib/uebersicht.webp",
+          w: 2000,
+          h: 1100,
+          alt: {
+            de: "Übersicht der Phlib-Screens: Anmeldung, Bibliothek, Statistiken, Buchübersicht, Profil, Genre-Auswahl, Suche, BookMatch und Deine Freunde",
+            en: "Overview of the Phlib screens: sign-in, library, statistics, book overview, profile, genre selection, search, BookMatch and friends",
+          },
+        },
+        {
+          src: "/img/phlib/logo.webp",
+          video: "/img/phlib/logo.mp4",
+          w: 1080,
+          h: 1440,
+          alt: {
+            de: "Animation des Phlib-Logos",
+            en: "Animation of the Phlib logo",
+          },
+        },
+        {
           src: "/img/phlib/discover.webp",
           w: 2000,
           h: 1334,
@@ -120,6 +139,16 @@ const project: Project = {
           alt: {
             de: "Entdecken-Seite mit Match des Tages, BookMatch und den BookMatch-Einstellungen",
             en: "Discover page with match of the day, BookMatch and the BookMatch settings",
+          },
+        },
+        {
+          src: "/img/phlib/bookmatch.webp",
+          video: "/img/phlib/bookmatch.mp4",
+          w: 1600,
+          h: 1040,
+          alt: {
+            de: "Bildschirmaufnahme: Im BookMatch werden Bücher per Swipe aussortiert oder gemerkt",
+            en: "Screen recording: in BookMatch, books are swiped away or saved",
           },
         },
       ],
@@ -227,10 +256,13 @@ const project: Project = {
       ],
       images: [
         {
-          src: "/img/phlib/website.webp",
-          w: 1323,
-          h: 828,
-          alt: { de: "Phlib als Web-App auf einem Laptop", en: "Phlib as a web app on a laptop" },
+          src: "/img/phlib/web.webp",
+          w: 2000,
+          h: 1663,
+          alt: {
+            de: "Phlib als Web-App auf zwei Laptops: Entdecken mit Match des Tages und Bibliothek mit drei aktuellen Büchern und Regalen",
+            en: "Phlib as a web app on two laptops: discover with match of the day and library with three current books and shelves",
+          },
         },
       ],
     },
