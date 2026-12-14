@@ -30,21 +30,21 @@ const project: Project = {
   ],
   disciplines: { de: "Haptic UI · Hardware · App", en: "Haptic UI · Hardware · App" },
   cover: {
-    src: "/img/zenzone/cover.webp",
-    w: 2000,
-    h: 1334,
+    src: "/img/zenzone/cover-3d.webp",
+    w: 1800,
+    h: 1200,
     alt: {
-      de: "Die zenzone-Box mit leuchtendem Stein auf einem Holztisch",
-      en: "The zenzone box with a glowing stone on a wooden table",
+      de: "3D-Modell von zenzone vor hellem Hintergrund: weißer Deckel mit leuchtendem Stein, Lautsprecherstoff und Sockel mit zwei Steinen",
+      en: "3D model of zenzone on a light background: white lid with a glowing stone, speaker fabric and a base with two stones",
     },
   },
   hero: {
-    src: "/img/zenzone/cover.webp",
-    w: 2000,
-    h: 1334,
+    src: "/img/zenzone/cover-3d.webp",
+    w: 1800,
+    h: 1200,
     alt: {
-      de: "Die zenzone-Box mit leuchtendem Stein auf einem Holztisch",
-      en: "The zenzone box with a glowing stone on a wooden table",
+      de: "3D-Modell von zenzone vor hellem Hintergrund: weißer Deckel mit leuchtendem Stein, Lautsprecherstoff und Sockel mit zwei Steinen",
+      en: "3D model of zenzone on a light background: white lid with a glowing stone, speaker fabric and a base with two stones",
     },
   },
   summary: {
@@ -97,10 +97,31 @@ const project: Project = {
       ],
       images: [
         {
-          src: "/img/zenzone/bed.webp",
-          w: 1920,
-          h: 1080,
-          alt: { de: "zenzone auf einem Nachttisch neben dem Bett", en: "zenzone on a bedside table next to the bed" },
+          src: "/img/zenzone/3d-schlafzimmer.webp",
+          w: 1600,
+          h: 1067,
+          alt: {
+            de: "zenzone am Abend auf dem Nachttisch neben dem Bett, der Stein leuchtet warm",
+            en: "zenzone in the evening on the bedside table next to the bed, the stone glows warmly",
+          },
+        },
+        {
+          src: "/img/zenzone/3d-detail.webp",
+          w: 1800,
+          h: 1200,
+          alt: {
+            de: "Nahaufnahme der Oberseite: leuchtender Stein in der Mitte, helle und dunkle Kugel in ihren Rillen, darunter der Lautsprecherstoff",
+            en: "Close-up of the top: glowing stone in the centre, light and dark ball in their grooves, speaker fabric below",
+          },
+        },
+        {
+          src: "/img/zenzone/cover-3d.webp",
+          w: 1800,
+          h: 1200,
+          alt: {
+            de: "3D-Modell von zenzone mit Sockel und zwei Steinen vor hellem Hintergrund",
+            en: "3D model of zenzone with base and two stones on a light background",
+          },
         },
       ],
     },
