@@ -13,7 +13,7 @@ export const site = {
 
   nav: [
     { to: "/", label: { de: "Home", en: "Home" } as L },
-    { to: "/about", label: { de: "About", en: "About" } as L },
+    { to: "/#about", label: { de: "About", en: "About" } as L },
     { to: "/projects", label: { de: "Projects", en: "Projects" } as L },
   ],
 

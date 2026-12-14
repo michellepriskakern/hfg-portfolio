@@ -3,11 +3,13 @@ import { site } from "~/content/site";
 
 const { t } = useLang();
 const year = new Date().getFullYear();
+/* auf der Startseite steht der Kontakt schon im Abschnitt „contact“ */
+const route = useRoute();
 </script>
 
 <template>
   <footer class="footer wrap">
-    <div class="rule footer-top">
+    <div v-if="route.path !== '/'" class="rule footer-top">
       <p class="label bracket">{{ t(site.contact.title) }}</p>
       <a :href="'mailto:' + site.email" class="footer-cta">
         <span class="h-xl">{{ t(site.contact.cta) }}</span>

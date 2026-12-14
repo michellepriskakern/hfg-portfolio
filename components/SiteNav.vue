@@ -4,7 +4,13 @@ import { site } from "~/content/site";
 const { lang, t, setLang } = useLang();
 const route = useRoute();
 
-const isActive = (to: string) => (to === "/" ? route.path === "/" : route.path.startsWith(to));
+/* Auf der Startseite zeigt die Navigation, ob man gerade bei den Projekten oder bei About ist */
+const homeSection = useState<string>("homeSection", () => "intro");
+const isActive = (to: string) => {
+  if (to === "/") return route.path === "/" && homeSection.value === "intro";
+  if (to.startsWith("/#")) return route.path === "/" && homeSection.value === to.slice(2);
+  return route.path.startsWith(to);
+};
 </script>
 
 <template>

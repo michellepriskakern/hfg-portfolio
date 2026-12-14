@@ -21,10 +21,14 @@ const workSection = ref<HTMLElement | null>(null);
 
 /*
  * Intro (Name + Text) steht fest unten links. Sobald man scrollt, wird es grau und
- * tritt in den Hintergrund, die Projekte gleiten darüber. Vor dem About-Teaser verschwindet es ganz.
+ * tritt in den Hintergrund, die Projekte gleiten darüber. Danach bleibt es als großes,
+ * hellgraues Wort links stehen und wechselt je nach Abschnitt sanft:
+ * „michelle priska kern“ → „about“ → „contact“. Kurz vor dem Footer blendet es aus.
+ * Auf kleinen Bildschirmen steht das Wort stattdessen über dem Inhalt (HomeAbout).
  */
 const intro = ref<HTMLElement | null>(null);
-const teaser = ref<HTMLElement | null>(null);
+const section = ref<"intro" | "about" | "contact">("intro");
+const homeSection = useState<string>("homeSection", () => "intro");
 let fadeTicking = false;
 const onFade = () => {
   if (fadeTicking) return;
@@ -32,12 +36,26 @@ const onFade = () => {
   requestAnimationFrame(() => {
     fadeTicking = false;
     const vh = window.innerHeight;
+    const wide = window.innerWidth >= 1024;
     const p = Math.min(1, Math.max(0, window.scrollY / (vh * 0.55)));
+
+    const aboutTop = document.getElementById("about")?.getBoundingClientRect().top ?? Infinity;
+    const contactTop = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity;
+    const sec = contactTop < vh * 0.55 ? "contact" : aboutTop < vh * 0.55 ? "about" : "intro";
+    section.value = sec;
+    homeSection.value = sec;
+
     let o = 1 - p * 0.92; // bis auf 8 % – grau im Hintergrund
-    const tTop = teaser.value?.getBoundingClientRect().top ?? Infinity;
-    if (tTop < vh) o *= Math.max(0, (tTop - vh * 0.4) / (vh * 0.6));
+    if (sec !== "intro") o = wide ? 0.1 : 0;
+    else if (!wide && aboutTop < vh) o *= Math.max(0, (aboutTop - vh * 0.4) / (vh * 0.6));
+    const footTop = document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity;
+    if (footTop < vh) o *= Math.max(0, (footTop - vh * 0.75) / (vh * 0.25));
     intro.value?.style.setProperty("opacity", o.toFixed(3));
     intro.value?.classList.toggle("is-back", p > 0.5);
+
+    /* rechte Spalte von About/Kontakt startet genau beim Text neben dem Namen */
+    const side = intro.value?.querySelector(".hero-side") as HTMLElement | null;
+    if (wide && side) document.documentElement.style.setProperty("--col-x", `${Math.round(side.getBoundingClientRect().left)}px`);
   });
 };
 let io: IntersectionObserver | undefined;
@@ -68,6 +86,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  homeSection.value = "intro";
   window.removeEventListener("scroll", onFade);
   window.removeEventListener("resize", onFade);
   io?.disconnect();
@@ -95,10 +114,14 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
   <div>
     <!-- ============ Hero: ruhig, nur Name + Haltung ============ -->
     <!-- ============ Intro: fest unten links, tritt beim Scrollen zurück ============ -->
-    <section ref="intro" class="intro">
+    <section ref="intro" class="intro" :class="`is-${section}`">
       <h1 class="hero-name">
-        <span class="block">michelle</span>
-        <span class="block">priska kern</span>
+        <span class="hero-word hero-word--name">
+          <span class="block">michelle</span>
+          <span class="block">priska kern</span>
+        </span>
+        <span class="hero-word hero-word--about" aria-hidden="true">about</span>
+        <span class="hero-word hero-word--contact" aria-hidden="true">contact</span>
       </h1>
       <div class="hero-side">
         <p class="hero-role">{{ t(site.home.role) }}</p>
@@ -169,16 +192,8 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
       </nav>
     </section>
 
-    <!-- ============ About-Teaser ============ -->
-    <section ref="teaser" class="teaser wrap">
-      <div class="rule teaser-grid">
-        <p class="label bracket">{{ t(site.about.title) }}</p>
-        <div v-reveal>
-          <p class="h-lg teaser-text">{{ t(site.home.aboutTeaser) }}</p>
-          <NuxtLink to="/about" class="btn teaser-btn">{{ t(site.home.aboutLink) }} <HoverArrow class="hover-arrow--inline hover-arrow--text" /></NuxtLink>
-        </div>
-      </div>
-    </section>
+    <!-- ============ About und Kontakt: rechte Spalte, links das feste Wort ============ -->
+    <HomeAbout />
   </div>
 </template>
 
@@ -455,26 +470,42 @@ const chars = (s: string) => [...s].map((c) => (c === " " ? "\u00A0" : c));
   }
 }
 
-/* ---------- About-Teaser ---------- */
-.teaser {
-  position: relative;
-  z-index: 1;
-  padding-top: clamp(3rem, 6vw, 6rem);
-}
-.teaser-grid {
-  padding-top: 1rem;
+/* ---------- Großes Wort links: Name → about → contact ---------- */
+.hero-name {
   display: grid;
-  gap: 1.5rem;
 }
-.teaser-text {
-  max-width: min(46rem, 100%);
+.hero-word {
+  grid-area: 1 / 1;
+  align-self: end;
+  transition: opacity 0.8s var(--ease-fluid), transform 0.9s var(--ease-fluid);
 }
-.teaser-btn {
-  margin-top: 2rem;
+.hero-word--about,
+.hero-word--contact {
+  opacity: 0;
+  transform: translateY(0.12em);
 }
-@media (min-width: 768px) {
-  .teaser-grid {
-    grid-template-columns: 1fr 2fr;
+.intro.is-about .hero-word--name,
+.intro.is-contact .hero-word--name,
+.intro.is-contact .hero-word--about {
+  opacity: 0;
+  transform: translateY(-0.08em);
+}
+.intro.is-about .hero-word--about,
+.intro.is-contact .hero-word--contact {
+  opacity: 1;
+  transform: none;
+}
+.hero-side {
+  transition: opacity 0.6s var(--ease-fluid);
+}
+.intro.is-about .hero-side,
+.intro.is-contact .hero-side {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-side {
+    transition: none;
   }
 }
 </style>
