@@ -105,24 +105,6 @@ const project: Project = {
             en: "Two smartphones showing the discover page and BookMatch",
           },
         },
-      ],
-    },
-    {
-      id: "entdecken",
-      sub: true,
-      nav: { de: "Entdecken", en: "Discover" },
-      title: { de: "Jeden Tag ein neues Match", en: "A new match every day" },
-      text: [
-        {
-          de: "Auf der Entdecken-Seite wartet jeden Tag ein neues „Match des Tages“, ein kleiner Anreiz, die App regelmäßig zu öffnen. Darunter folgen Listen, die auf den eigenen Geschmack zugeschnitten sind, etwa die Top-Bücher der Woche, einzelne Genres oder Empfehlungen von Freund:innen. Damit es schon beim ersten Start passende Vorschläge gibt, wählt man bei der Registrierung seine Lieblingsgenres.",
-          en: "On the discover page, a new “match of the day” is waiting every day, a small incentive to open the app regularly. Below it are lists tailored to your own taste, such as the top books of the week, individual genres or recommendations from friends. So that there are suitable suggestions from the very first start, you choose your favourite genres when signing up.",
-        },
-        {
-          de: "Der schnellste Weg zu neuen Büchern ist das BookMatch. Ähnlich wie bei Tinder entscheidet man anhand von Cover und Tags, ob ein Buch interessant klingt. Über die Einstellungen lässt sich die Auswahl auf Genres, Seitenzahl oder Erzähltempo eingrenzen. Gemerkte Bücher landen in der Bibliothek.",
-          en: "The fastest way to new books is BookMatch. Similar to Tinder, you decide based on the cover and tags whether a book sounds interesting. The settings let you narrow the selection down by genre, page count or pace. Saved books end up in the library.",
-        },
-      ],
-      images: [
         {
           src: "/img/phlib/entdecken.webp",
           w: 1110,
@@ -131,6 +113,16 @@ const project: Project = {
             de: "Entdecken-Seite mit Match des Tages, BookMatch und den BookMatch-Einstellungen",
             en: "Discover page with match of the day, BookMatch and the BookMatch settings",
           },
+        },
+      ],
+      after: [
+        {
+          de: "Den Einstieg bildet die Entdecken-Seite. Dort wartet jeden Tag ein neues „Match des Tages“, ein kleiner Anreiz, die App regelmäßig zu öffnen. Darunter folgen Listen, die auf den eigenen Geschmack zugeschnitten sind, etwa die Top-Bücher der Woche, einzelne Genres oder Empfehlungen von Freund:innen. Damit es schon beim ersten Start passende Vorschläge gibt, wählt man bei der Registrierung seine Lieblingsgenres.",
+          en: "The starting point is the discover page. A new “match of the day” is waiting there every day, a small incentive to open the app regularly. Below it are lists tailored to your own taste, such as the top books of the week, individual genres or recommendations from friends. So that there are suitable suggestions from the very first start, you choose your favourite genres when signing up.",
+        },
+        {
+          de: "Der schnellste Weg zu neuen Büchern ist das BookMatch. Ähnlich wie bei Tinder entscheidet man anhand von Cover und Tags, ob ein Buch interessant klingt. Über die Einstellungen lässt sich die Auswahl auf Genres, Seitenzahl oder Erzähltempo eingrenzen. Gemerkte Bücher landen in der Bibliothek.",
+          en: "The fastest way to new books is BookMatch. Similar to Tinder, you decide based on the cover and tags whether a book sounds interesting. The settings let you narrow the selection down by genre, page count or pace. Saved books end up in the library.",
         },
       ],
     },
